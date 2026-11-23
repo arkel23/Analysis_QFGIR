@@ -63,18 +63,20 @@ def write_datasets():
         fp = groups[(groups.group == group) & (groups.gs == gs)].fp.iloc[0]
         cells = [f'{GROUP_LABELS[group]} mean', '', '', '', '', fmt(fp, 1)] + drop_cells(group_wide.loc[group])
         rows.append('\\midrule\n' + ' & '.join(cells) + ' \\\\\n\\midrule')
-    c = corr[(corr.bits == HEADLINE[0]) & (corr.gs == gs)].set_index(['population', 'property'])
-    for population, label in [('all', 'all 17'), ('other', 'other 12')]:
-        rho = [fmt(c.rho[population, prop], 2) for prop in PROPERTY_COLUMNS]
-        p = [fmt_p(c.p[population, prop]) for prop in PROPERTY_COLUMNS]
-        rows.append(' & '.join([f'$\\rho$, {label}'] + rho + ['', '', '', '']) + ' \\\\')
-        rows.append(' & '.join([f'$p$, {label}'] + p + ['', '', '', '']) + ' \\\\')
+    for bits in [HEADLINE[0], STRESS[0]]:
+        c = corr[(corr.bits == bits) & (corr.gs == gs)].set_index(['population', 'property'])
+        for population, label in [('all', 'all 17'), ('other', 'other 12')]:
+            rho = [fmt(c.rho[population, prop], 2) for prop in PROPERTY_COLUMNS]
+            p = [fmt_p(c.p[population, prop]) for prop in PROPERTY_COLUMNS]
+            rows.append(' & '.join([f'$\\rho$, W{bits:g}, {label}'] + rho + ['', '', '', '']) + ' \\\\')
+            rows.append(' & '.join([f'$p$, W{bits:g}, {label}'] + p + ['', '', '', '']) + ' \\\\')
     body = '\n'.join(rows)
     (TABLES / 'tab_datasets.tex').write_text(f"""\\begin{{table*}}[t]
 \\centering
-\\caption{{Dataset properties and accuracy drop at 5, 4 and 3 bits, group size 128, averaged over nine checkpoints. $C$: classes. $N$: training images. RIC: $N/C^2$. FP16: top-1 before quantization. Bottom: Spearman $\\rho$ with the 4-bit relative drop.}}
+\\caption{{Dataset properties and accuracy drop at 5, 4 and 3 bits, group size 128, averaged over nine checkpoints. $C$: classes. $N$: training images. RIC: $N/C^2$. FP16: top-1 before quantization. Bottom: Spearman $\\rho$ and $p$ with the 4-bit (W4) and 3-bit (W3) relative drop.}}
 \\label{{tab:datasets}}
-\\small
+\\footnotesize
+\\setlength{{\\tabcolsep}}{{5pt}}
 \\begin{{tabular}}{{lrrrrrrrrr}}
 \\toprule
  & & & & & & \\multicolumn{{3}}{{c}}{{Relative drop (\\%) $\\downarrow$}} & Abs. drop $\\downarrow$ \\\\

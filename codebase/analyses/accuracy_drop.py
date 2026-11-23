@@ -130,6 +130,10 @@ def numbers(grid, datasets, groups, pairs, groups_kept, corr):
     put('rho_fp_other', c.rho['other', 'fp'], 2)
     put('p_fp_other', c.p['other', 'fp'], 2)
     assert (c.p['other'].drop('fp') > 0.05).all()
+    c3 = at(corr, *STRESS).set_index(['population', 'property'])
+    put('rho_fp_all_w3', c3.rho['all', 'fp'], 2)
+    put('rho_fp_other_w3', c3.rho['other', 'fp'], 2)
+    put('p_fp_other_w3', c3.p['other', 'fp'], 2)
     return pd.DataFrame(out)
 
 

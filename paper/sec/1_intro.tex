@@ -34,6 +34,6 @@ This leads us to ask \textbf{RQ2: which basic properties of a dataset are associ
 Our contributions are as follows:
 \begin{enumerate}
   \item We show that, as in text and speech, the accuracy drop of PTQ depends on the dataset in FGIR (RQ1). With the same backbones and quantizer, the 4-bit relative drop ranges from \V{relOtherMin_w4g128}\% to \V{relLeafMax_w4g128}\%, and the leaf datasets drop more than the other datasets in all \V{pairsRelLeafHigher} combinations of backbone and strategy.
-  \item We show that accuracy before quantization is the dataset property most associated with the drop (RQ2), with a Spearman correlation of \V{rho_fp_all} over all datasets and \V{rho_fp_other} within the other \V{nOther} datasets.
+  \item We show that accuracy before quantization is the dataset property most associated with the drop (RQ2), with a Spearman correlation of \V{rho_fp_all} over all datasets and \V{rho_fp_other} within the other \V{nOther} datasets at 4 bits.
   \item We show that the leaf datasets need 5 bits, or groups of 8 weights at 4 bits, to reach the drop that the other datasets have at 4 bits with groups of 128 weights.
 \end{enumerate}

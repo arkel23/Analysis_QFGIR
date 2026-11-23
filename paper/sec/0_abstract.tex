@@ -6,6 +6,6 @@ We study this question in fine-grained image recognition (FGIR).
 We quantize the weights of \V{nCheckpoints} checkpoints, three backbones trained with three strategies on \V{nDatasets} FGIR datasets, with half-quadratic quantization (HQQ) at \V{nBits} bit widths and \V{nGroupSizes} group sizes.
 With the same backbones and quantizer, the relative accuracy drop at 4 bits ranges from \V{relOtherMin_w4g128}\% on \V{relOtherMinName_w4g128} to \V{relLeafMax_w4g128}\% on \V{relLeafMaxName_w4g128}.
 The \V{nLeaf} leaf cultivar datasets drop \V{relLeaf_w4g128}\% on average, against \V{relOther_w4g128}\% for the other \V{nOther} datasets, with every backbone and training strategy.
-Among basic dataset properties, accuracy before quantization is the most associated with the drop, also within the other \V{nOther} datasets.
+Among basic dataset properties, accuracy before quantization is the most associated with the drop, and at 4 bits also within the other \V{nOther} datasets.
 The number of classes and the number of training images are not associated with it.
 \end{abstract}

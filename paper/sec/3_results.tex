@@ -29,6 +29,7 @@ Images per class and RIC correlate more weakly, with $\rho={}$\V{rho_ipc_all} an
 The number of training images and the number of classes are not associated with the drop, with $p={}$\V{p_num_train_all} and $p={}$\V{p_classes_all}.
 Within the other \V{nOther} datasets, only the accuracy before quantization remains associated with the drop, with $\rho={}$\V{rho_fp_other} and $p$\,\V{p_fp_other}.
 This agrees with machine translation, where languages with lower baseline scores degrade more~\cite{marie2025uneven}.
+At 3 bits, the association holds over all datasets, with $\rho={}$\V{rho_fp_all_w3}, but not within the other datasets, with $\rho={}$\V{rho_fp_other_w3} and $p={}$\V{p_fp_other_w3}.
 
 The accuracy before quantization does not explain the difference between the leaf and the other datasets alone.
 Within the leaf datasets, the drop does not decrease with the accuracy before quantization: SoyAgeing has the highest accuracy of the five and one of the two largest drops.

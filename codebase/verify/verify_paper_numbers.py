@@ -124,11 +124,15 @@ def check_macros(grid, ckpt, per, group, stats):
 
     props = property_table(ckpt, stats)
     rel4 = pd.Series({d: per[d, 4.0, 128][1] for d in datasets})
+    rel3 = pd.Series({d: per[d, 3.0, 128][1] for d in datasets})
     for population, members in [('all', datasets), ('other', other)]:
         for prop in props.columns:
             rho, p = spearman(props.loc[members, prop], rel4.loc[members])
             want[f'rho_{prop}_{population}'] = r(rho, 2)
             want[f'p_{prop}_{population}'] = p_text(p)
+            rho, p = spearman(props.loc[members, prop], rel3.loc[members])
+            want[f'rho_{prop}_{population}_w3'] = r(rho, 2)
+            want[f'p_{prop}_{population}_w3'] = p_text(p)
 
     for key in sorted(macros):
         if key not in want:
@@ -170,13 +174,15 @@ def check_tables(grid, per, group, props, rel4):
             seen += 1
         elif cells[0].startswith(('$\\rho$', '$p$')):
             members = sorted(NAMES) if 'all' in cells[0] else [d for d in sorted(NAMES) if d not in LEAF]
+            bits = 3.0 if 'W3' in cells[0] else 4.0
+            drop = pd.Series({d: per[d, bits, 128][1] for d in NAMES})
             stat = []
             for prop in ['classes', 'num_train', 'ipc', 'ric', 'fp']:
-                rho, p = spearman(props.loc[members, prop], rel4.loc[members])
+                rho, p = spearman(props.loc[members, prop], drop.loc[members])
                 stat.append(r(rho, 2) if cells[0].startswith('$\\rho$') else p_text(p))
             expect(f'tab_datasets {cells[0]}', cells[1:6], stat)
             seen += 1
-    expect('tab_datasets row count', seen, 17 + 2 + 4)
+    expect('tab_datasets row count', seen, 17 + 2 + 8)
     leaf_rows = [c[0] for c in rows if c[0] in by_name][:5]
     expect('tab_datasets leaf block', sorted(by_name[n] for n in leaf_rows), sorted(LEAF))
 

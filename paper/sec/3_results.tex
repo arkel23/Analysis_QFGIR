@@ -13,24 +13,24 @@ At 3 bits the two ranges remain apart, \V{relLeafMin_w3g128}\% to \V{relLeafMax_
 \textbf{As across languages in text and speech, the dataset changes the accuracy drop of PTQ several-fold, at the bit widths where quantization starts to reduce accuracy.}
 
 \Cref{tab:pairs} shows that this difference holds for each backbone and strategy.
-The leaf datasets drop more than the other datasets with all \V{pairsRelLeafHigher} backbones and strategies in relative terms, and with \V{pairsAbsLeafHigher} of them in absolute terms.
+The leaf datasets drop more than the other datasets in all \V{pairsRelLeafHigher} combinations of backbone and strategy in relative terms, and in \V{pairsAbsLeafHigher} of them in absolute terms.
 Their larger relative drop is therefore not only a consequence of their lower accuracy before quantization.
 The backbone and strategy change the size of the drop.
 BEiTv2-B with FZ drops the most, \V{relLeafWorstPair}\% on the leaf datasets and \V{relOtherWorstPair}\% on the others.
-Smaller groups reduce the drop of both groups of datasets.
+Smaller groups of weights reduce the drop of the leaf and the other datasets alike.
 \textbf{The leaf datasets therefore need 5 bits, or groups of 8 weights at 4 bits, to match the \V{relOther_w4g128}\% drop of the other datasets at W4/G128.}
-Their drop is then \V{relLeaf_w5g128}\% and \V{relLeaf_w4g8}\%, respectively.
+The drop of the leaf datasets is then \V{relLeaf_w5g128}\% with 5 bits and \V{relLeaf_w4g8}\% with groups of 8.
 
 \subsection{Accuracy before quantization is the property most associated with the drop}
 
 We then ask which basic properties of a dataset are associated with its drop.
-Over all \V{nDatasets} datasets, the W4/G128 relative drop correlates most strongly with the accuracy before quantization, with $\rho=\V{rho_fp_all}$ and $p$\,\V{p_fp_all} (\cref{tab:datasets}, bottom).
-Images per class and RIC correlate more weakly, with $\rho=\V{rho_ipc_all}$ and $\rho=\V{rho_ric_all}$, and neither is associated with the drop within the other datasets.
-The number of training images and the number of classes are not associated with the drop, with $p=\V{p_num_train_all}$ and $p=\V{p_classes_all}$.
-Within the other \V{nOther} datasets, only the accuracy before quantization remains associated with the drop, with $\rho=\V{rho_fp_other}$ and $p$\,\V{p_fp_other}.
+Over all \V{nDatasets} datasets, the W4/G128 relative drop correlates most strongly with the accuracy before quantization, with $\rho={}$\V{rho_fp_all} and $p$\,\V{p_fp_all} (\cref{tab:datasets}, bottom).
+Images per class and RIC correlate more weakly, with $\rho={}$\V{rho_ipc_all} and $\rho={}$\V{rho_ric_all}, and neither is associated with the drop within the other datasets.
+The number of training images and the number of classes are not associated with the drop, with $p={}$\V{p_num_train_all} and $p={}$\V{p_classes_all}.
+Within the other \V{nOther} datasets, only the accuracy before quantization remains associated with the drop, with $\rho={}$\V{rho_fp_other} and $p$\,\V{p_fp_other}.
 This agrees with machine translation, where languages with lower baseline scores degrade more~\cite{marie2025uneven}.
 
-The accuracy before quantization does not explain the difference between the two groups alone.
+The accuracy before quantization does not explain the difference between the leaf and the other datasets alone.
 Within the leaf datasets, the drop does not decrease with the accuracy before quantization: SoyAgeing has the highest accuracy of the five and one of the two largest drops.
 Excluding the \V{nLowBaseline} checkpoints whose accuracy before quantization is below 15\% changes the mean drop of the leaf datasets from \V{relLeaf_w4g128}\% to \V{relLeafNoLow}\%, and leaves the other datasets at \V{relOtherNoLow}\%.
 \textbf{Low accuracy before quantization therefore indicates a large drop, but with these datasets its effect cannot be separated from that of the leaf image domain.}

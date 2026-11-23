@@ -26,9 +26,8 @@ The baseline is the same checkpoint evaluated in FP16 on the same test images.
 To compare datasets whose accuracy before quantization differs, we report the relative accuracy drop $100\,(a_{\mathrm{FP}} - a_{\mathrm{Q}}) / a_{\mathrm{FP}}$, as multilingual quantization studies do~\cite{marchisio2024how,rios_evaluating_2026}.
 Here $a_{\mathrm{FP}}$ and $a_{\mathrm{Q}}$ are the top-1 accuracy before and after quantization.
 We also report the absolute drop $a_{\mathrm{FP}} - a_{\mathrm{Q}}$ in percentage points.
-For a dataset, $a_{\mathrm{FP}}$ and $a_{\mathrm{Q}}$ are the means over its nine checkpoints, and for a group of datasets, the means over its datasets.
+For a dataset, $a_{\mathrm{FP}}$ and $a_{\mathrm{Q}}$ are the means over its nine checkpoints, and for the leaf or the other datasets, the means over those datasets.
 As dataset properties we use the accuracy before quantization, the number of training images $N$, the number of classes $C$ and the images per class $N/C$.
 We also use the ratio of images to classes, $\mathrm{RIC}=N/C^2$, which decreases with fewer images per class and with more classes.
 We measure their association with the drop by the Spearman rank correlation $\rho$ over datasets.
-Each dataset has its own checkpoints, and the leaf datasets combine leaf images with low accuracy before quantization.
-We therefore report associations, not causes.
+Each dataset has its own checkpoints, and the leaf datasets combine leaf images with low accuracy before quantization, so we report associations between the properties and the drop, not causes.

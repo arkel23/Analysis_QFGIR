@@ -30,7 +30,7 @@ def main():
     ax.grid(axis='y', color='#e4e4e0', lw=0.6)
     ax.legend(frameon=False, fontsize=7, handlelength=1.6)
     fig.tight_layout(pad=0.2)
-    fig.savefig(out / 'drop_bits.pdf')
+    fig.savefig(out / 'drop_bits.pdf', metadata={'CreationDate': None})
     fig.savefig(out / 'drop_bits.png', dpi=200)
 
 

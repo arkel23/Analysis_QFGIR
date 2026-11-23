@@ -1,0 +1,33 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[review,algorithms]{wacv}
+
+\input{preamble}
+
+\definecolor{wacvblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=wacvblue]{hyperref}
+
+\def\wacvPaperID{*****}
+\def\confName{WACV}
+\def\confYear{2027}
+
+\title{Evaluating the Impact of the Dataset on Post-Training Quantization\\for Fine-Grained Image Recognition}
+% Alternatives:
+% \title{Does the Accuracy Drop of Post-Training Quantization Depend on the Fine-Grained Dataset?}
+% \title{Quantifying the Impact of Post-Training Quantization on Fine-Grained Image Recognition}
+
+\author{Anonymous}
+
+\begin{document}
+\maketitle
+\input{sec/0_abstract}
+\input{sec/1_intro}
+\input{sec/2_setup}
+\input{sec/3_results}
+\input{sec/4_conclusion}
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{main}
+}
+\end{document}

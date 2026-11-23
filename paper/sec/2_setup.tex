@@ -1,0 +1,34 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\input{tables/tab_datasets}
+
+\paragraph{Datasets and checkpoints.}
+We use \V{nDatasets} FGIR datasets (\cref{tab:datasets}).
+The \V{nLeaf} leaf cultivar datasets are four soybean and one cotton leaf image datasets~\cite{yu2021benchmark}.
+The other \V{nOther} datasets cover aircraft~\cite{maji2013fine}, cars~\cite{krause2013cars}, birds~\cite{wah2011cub,vanhorn2015nabirds}, dogs~\cite{khosla2011dogs}, pets~\cite{parkhi2012pets}, flowers~\cite{nilsback2008flowers}, food~\cite{bossard2014food}, vegetables and fruit~\cite{hou2017vegfru}, natural species~\cite{vanhorn2018inat} and anime characters~\cite{rios2021dafre,rios2026largescale}.
+We quantize the checkpoints of a prior FGIR study~\cite{rios2026largescale} and refer to it for the training details.
+It trains ViT-B/16~\cite{dosovitskiy2021vit}, Swin-B~\cite{liu2021swin} and BEiTv2-B~\cite{peng2022beitv2} at 224 pixels with three strategies, listed here by training cost.
+Frozen-backbone training (FZ) trains only the classifier, and full fine-tuning (FT) updates all weights.
+Counterfactual attention learning (CAL)~\cite{rao2021cal} is an FGIR strategy that fine-tunes all weights and augments the training images by cropping and masking regions selected by attention maps.
+Each backbone and strategy gives one checkpoint per dataset, \V{nCheckpoints} in total.
+
+\paragraph{Quantization.}
+We quantize only the weights, which determine the stored size of the model.
+HQQ quantizes the weights of every linear layer of the backbone, while the classifier and the activations stay in 16-bit floating point (FP16).
+Each row of a weight matrix is split into groups of $g$ consecutive weights that share one scale and one zero point.
+Smaller groups therefore approximate the weights more closely, at a higher storage cost.
+We evaluate $b \in \{1, 1.58, 2, 3, 4, 5, 6, 8\}$ bits, where 1.58 bits gives three levels per weight, and $g \in \{8, 32, 128, 512\}$, for \V{nEvaluations} evaluations.
+We write W4/G128 for $b=4$ and $g=128$.
+The baseline is the same checkpoint evaluated in FP16 on the same test images.
+
+\paragraph{Metric and dataset properties.}
+To compare datasets whose accuracy before quantization differs, we report the relative accuracy drop $100\,(a_{\mathrm{FP}} - a_{\mathrm{Q}}) / a_{\mathrm{FP}}$, as multilingual quantization studies do~\cite{marchisio2024how,rios_evaluating_2026}.
+Here $a_{\mathrm{FP}}$ and $a_{\mathrm{Q}}$ are the top-1 accuracy before and after quantization.
+We also report the absolute drop $a_{\mathrm{FP}} - a_{\mathrm{Q}}$ in percentage points.
+For a dataset, $a_{\mathrm{FP}}$ and $a_{\mathrm{Q}}$ are the means over its nine checkpoints, and for a group of datasets, the means over its datasets.
+As dataset properties we use the accuracy before quantization, the number of training images $N$, the number of classes $C$ and the images per class $N/C$.
+We also use the ratio of images to classes, $\mathrm{RIC}=N/C^2$, which decreases with fewer images per class and with more classes.
+We measure their association with the drop by the Spearman rank correlation $\rho$ over datasets.
+Each dataset has its own checkpoints, and the leaf datasets combine leaf images with low accuracy before quantization.
+We therefore report associations, not causes.

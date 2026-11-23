@@ -1,0 +1,63 @@
+"""Check the built paper: clean log, body within 4 pages, no appendix, no banned terms, no British spellings,
+no template text, and no sentence over 40 words."""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+PAPER = Path(__file__).resolve().parents[2] / 'paper'
+BANNED = ['retention', 'difficulty', 'robustness', 'damage', 'gap', 'setting', 'context', 'conditions?', 'band',
+          'margins?', 'ultra-fine-grained', 'UFGIR', 'UFG', 'lose', 'loses', 'sits?', 'flips?', 'tracks?',
+          'follows?', 'CKA']
+BRITISH = r'\b\w+(isation|ise[sd]?|ising|our|ours)\b|\b(whilst|amongst|centre|behaviour|colour)\b'
+ALLOWED_OUR = {'our', 'ours', 'four', 'hour', 'hours', 'your', 'yours'}
+errors = []
+
+
+def pdf_text(page=None):
+    args = ['pdftotext'] + (['-f', str(page), '-l', str(page)] if page else []) + [str(PAPER / 'main.pdf'), '-']
+    return subprocess.run(args, capture_output=True, text=True, check=True).stdout
+
+
+def main():
+    log = (PAPER / 'main.log').read_text(errors='ignore')
+    for pattern in [r'^!', r'undefined', r'Overfull \\hbox']:
+        for line in re.findall(f'.*{pattern}.*', log, re.M):
+            errors.append(f'log: {line.strip()}')
+    pages = int(re.search(r'Pages:\s+(\d+)', subprocess.run(['pdfinfo', str(PAPER / 'main.pdf')],
+                                                             capture_output=True, text=True).stdout).group(1))
+    ref_page = next(p for p in range(1, pages + 1) if re.search(r'^References$', pdf_text(p), re.M))
+    if ref_page > 5:
+        errors.append(f'body runs past page 4: References start on page {ref_page}')
+    if '\\appendix' in (PAPER / 'main.tex').read_text():
+        errors.append('main.tex has an appendix')
+    text = pdf_text()
+    body = text[:text.index('\nReferences\n')]
+    if '[?]' in text or '??' in text:
+        errors.append('unresolved reference marker in the PDF')
+    for term in BANNED:
+        for match in re.findall(rf'\b{term}\b', body.replace('Track', '').replace('as follows', '')):
+            errors.append(f'banned term in body: {match}')
+    for match in re.finditer(BRITISH, body, re.I):
+        if match.group(0).lower() not in ALLOWED_OUR and not match.group(0).lower().endswith(('precise', 'wise')):
+            errors.append(f'possible British spelling: {match.group(0)}')
+    if 'Author Guidelines' in text:
+        errors.append('template text left in the PDF')
+    longest = 0
+    for name in sorted((PAPER / 'sec').glob('*.tex')):
+        source = re.sub(r'(?<!\\)%.*', '', name.read_text())
+        source = re.sub(r'\\begin\{(figure|table)\*?\}.*?\\end\{\1\*?\}', ' ', source, flags=re.S)
+        source = re.sub(r'\\(input|label|section|subsection|paragraph|cite|cref|Cref|V)\{[^}]*\}', ' x ', source)
+        for sentence in re.split(r'(?<=[.?!])\}?\s+', source.replace('\n', ' ')):
+            words = len(sentence.split())
+            longest = max(longest, words)
+            if words > 40:
+                errors.append(f'{name.name}: sentence of {words} words: {sentence[:80]}')
+    print(f'References start on page {ref_page} of {pages}; longest sentence {longest} words')
+    if errors:
+        print('\n'.join(errors))
+        sys.exit(f'{len(errors)} layout problems')
+
+
+if __name__ == '__main__':
+    main()

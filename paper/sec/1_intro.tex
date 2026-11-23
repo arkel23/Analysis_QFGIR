@@ -1,0 +1,39 @@
+\section{Introduction}
+\label{sec:intro}
+
+Fine-grained image recognition (FGIR) distinguishes visually similar subcategories, such as bird species, car models or plant cultivars~\cite{wah2011cub,krause2013cars,yu2021benchmark}.
+FGIR systems fine-tune large pretrained backbones~\cite{rios2026largescale}, whose weights take much of the memory of resource-constrained devices.
+Post-training quantization (PTQ) stores these weights with fewer bits without retraining the model~\cite{gholami2021survey}.
+In text and speech, the accuracy drop caused by PTQ is known to differ between languages.
+Quantized multilingual large language models degrade more on languages written in non-Latin scripts~\cite{marchisio2024how}.
+Quantized machine translation degrades more for low-resource languages, and more for languages with lower baseline scores~\cite{marie2025uneven}.
+In speech recognition, low-resource languages are the most affected~\cite{ferraz2024efficient}, although the drop relative to the baseline varies more between models than between languages~\cite{rios_evaluating_2026}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/drop_bits.pdf}
+  \caption{Relative accuracy drop after HQQ quantization against weight bit width, with group size 128, averaged over the nine checkpoints of each dataset. Colored: the five leaf cultivar datasets. Gray: the other twelve. Not shown: 1 to 2 bits and the other group sizes.}
+  \label{fig:teaser}
+\end{figure}
+
+In vision, studies of an uneven accuracy drop compare parts of one dataset, or datasets of one domain.
+Yuan \etal~\cite{yuan2023benchmarking} show that the drop of calibration-based PTQ differs between the classes of CIFAR-10 and ImageNet.
+Liu \etal~\cite{liu2025unfairness} relate unequal drops between classes and demographic groups to class imbalance.
+For zero-shot vision-language models, quantization improves accuracy on some benchmarks but not under covariate shift~\cite{bouguerra2025less}.
+INT8 quantization changes discrimination and calibration differently across three medical imaging datasets~\cite{ozdemir2026bridging}, and in hyperspectral image classification, Mars scenes drop less under PTQ than Earth observation scenes~\cite{sarker2026hsi}.
+However, to the best of our knowledge, whether the drop depends on the dataset across FGIR datasets, with the same backbones and the same quantizer, has not been studied systematically.
+This leads us to ask \textbf{RQ1: does the accuracy drop of PTQ depend on the dataset in FGIR?}
+
+To answer it, we quantize the checkpoints of a prior FGIR study~\cite{rios2026largescale}, three backbones trained with three strategies on \V{nDatasets} datasets.
+Because the drop depends strongly on the number of bits, we use half-quadratic quantization (HQQ)~\cite{badri2023hqq}, which supports 1 to 8 bits.
+HQQ also needs no calibration data, so no dataset is favored by a calibration set.
+\Cref{fig:teaser} shows that at 4 bits, every one of the \V{nLeaf} leaf cultivar datasets drops more than every other dataset.
+However, the leaf datasets also have the lowest accuracy before quantization, \V{fpLeaf}\% on average against \V{fpOther}\% for the other datasets.
+This leads us to ask \textbf{RQ2: which basic properties of a dataset are associated with its accuracy drop?}
+
+Our contributions are as follows:
+\begin{enumerate}
+  \item We show that, as in text and speech, the accuracy drop of PTQ depends on the dataset in FGIR (RQ1). With the same backbones and quantizer, the 4-bit relative drop ranges from \V{relOtherMin_w4g128}\% to \V{relLeafMax_w4g128}\%, and the leaf datasets drop more than the other datasets with all \V{pairsRelLeafHigher} backbones and strategies.
+  \item We show that accuracy before quantization is the dataset property most associated with the drop (RQ2), with a Spearman correlation of \V{rho_fp_all} over all datasets and \V{rho_fp_other} within the other \V{nOther} datasets.
+  \item We show that the leaf datasets need 5 bits, or groups of 8 weights at 4 bits, to reach the drop that the other datasets have at 4 bits with groups of 128 weights.
+\end{enumerate}

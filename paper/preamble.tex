@@ -1,0 +1,9 @@
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+% Printed numbers come from tables/macros.tex, written by codebase/build/build_numbers.py.
+\input{tables/macros}
+\newcommand{\V}[1]{\ifcsname V@#1\endcsname\csname V@#1\endcsname\else\errmessage{Undefined number #1}\fi}

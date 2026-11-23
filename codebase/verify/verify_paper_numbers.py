@@ -14,7 +14,7 @@ from scipy.stats import rankdata, t as student_t
 ROOT = Path(__file__).resolve().parents[2]
 PAPER = ROOT / 'paper'
 LEAF = {'soyageing', 'soygene', 'soyglobal', 'soylocal', 'cotton'}
-NAMES = {'aircraft': 'Aircraft', 'cars': 'Cars', 'cub': 'CUB', 'dafb': 'DAF:re', 'dogs': 'Dogs',
+NAMES = {'aircraft': 'Aircraft', 'cars': 'Cars', 'cub': 'CUB', 'dafb': 'DAFB', 'dogs': 'Dogs',
          'flowers': 'Flowers', 'food': 'Food', 'inat17': 'iNat17', 'moe': 'Moe', 'nabirds': 'NABirds',
          'pets': 'Pets', 'vegfru': 'VegFru', 'soyageing': 'SoyAgeing', 'soygene': 'SoyGene',
          'soyglobal': 'SoyGlobal', 'soylocal': 'SoyLocal', 'cotton': 'Cotton'}

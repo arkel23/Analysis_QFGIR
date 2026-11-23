@@ -12,7 +12,7 @@ DATASETS = LEAF + OTHER
 GROUPS = {'leaf': LEAF, 'other': OTHER}
 GROUP_LABELS = {'leaf': 'Leaf', 'other': 'Other'}
 DATASET_LABELS = {
-    'aircraft': 'Aircraft', 'cars': 'Cars', 'cub': 'CUB', 'dafb': 'DAF:re', 'dogs': 'Dogs', 'flowers': 'Flowers',
+    'aircraft': 'Aircraft', 'cars': 'Cars', 'cub': 'CUB', 'dafb': 'DAFB', 'dogs': 'Dogs', 'flowers': 'Flowers',
     'food': 'Food', 'inat17': 'iNat17', 'moe': 'Moe', 'nabirds': 'NABirds', 'pets': 'Pets', 'vegfru': 'VegFru',
     'soyageing': 'SoyAgeing', 'soygene': 'SoyGene', 'soyglobal': 'SoyGlobal', 'soylocal': 'SoyLocal',
     'cotton': 'Cotton',

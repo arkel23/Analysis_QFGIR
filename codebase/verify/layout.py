@@ -20,6 +20,22 @@ def pdf_text(page=None):
     return subprocess.run(args, capture_output=True, text=True, check=True).stdout
 
 
+def short_endings(last_page):
+    """Paragraph-ending lines of one or two words on the body pages; captions are exempt."""
+    html = subprocess.run(['pdftotext', '-bbox-layout', '-f', '1', '-l', str(last_page), str(PAPER / 'main.pdf'), '-'],
+                          capture_output=True, text=True, check=True).stdout
+    found = []
+    for page, body in enumerate(html.split('<page ')[1:], 1):
+        for block in re.findall(r'<block[^>]*>(.*?)</block>', body, re.S):
+            lines = [re.findall(r'>([^<]+)</word>', line) for line in re.findall(r'<line[^>]*>(.*?)</line>', block, re.S)]
+            lines = [line for line in lines if line]
+            if len(lines) < 2 or lines[0][0] in ('Figure', 'Table') or len(lines[-2]) < 6:
+                continue
+            if len(lines[-1]) <= 2 and lines[-1][-1].endswith('.'):
+                found.append((page, ' '.join(lines[-1])))
+    return found
+
+
 def main():
     log = (PAPER / 'main.log').read_text(errors='ignore')
     for pattern in [r'^!', r'undefined', r'Overfull \\hbox']:
@@ -49,6 +65,8 @@ def main():
     therefore = len(re.findall(r'\btherefore\b', body))
     if therefore > 2:
         errors.append(f'"therefore" used {therefore} times in the body')
+    for page, last in short_endings(ref_page):
+        errors.append(f'page {page}: paragraph ends on a short line: {last!r}')
     if 'Author Guidelines' in text:
         errors.append('template text left in the PDF')
     longest = 0

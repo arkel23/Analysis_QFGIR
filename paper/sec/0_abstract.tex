@@ -1,9 +1,10 @@
 \begin{abstract}
-Fine-grained image recognition (FGIR) distinguishes visually similar subcategories with large pretrained backbones, which post-training quantization (PTQ) compresses without retraining.
-In text and speech, the accuracy drop caused by PTQ differs between languages.
-Whether it also differs between FGIR datasets has not been studied systematically.
-We quantize the weights of three backbones, each trained with three strategies on \V{nDatasets} FGIR datasets, with half-quadratic quantization (HQQ) at bit widths from 1 to 8.
-With the same backbones and quantizer, the relative accuracy drop at 4 bits differs by more than an order of magnitude between datasets.
-The \V{nLeaf} leaf cultivar datasets drop \V{relLeaf_w4g128}\% on average, against \V{relOther_w4g128}\% for the other \V{nOther} datasets, with every backbone and training strategy.
-Among basic dataset properties, accuracy before quantization is the most associated with the drop, while the number of classes and the number of training images are not.
+Fine-grained image recognition (FGIR) distinguishes visually similar subcategories, such as bird species or plant cultivars, and relies on large pretrained backbones.
+Post-training quantization (PTQ) makes these backbones cheaper to deploy by storing their weights with fewer bits, without retraining.
+In text and speech, studies have found that the accuracy lost to quantization differs between languages.
+However, whether it also differs between datasets in FGIR has not been studied systematically.
+To answer this question, we quantize three backbones, each trained with three strategies on \V{nDatasets} FGIR datasets, using half-quadratic quantization (HQQ) at bit widths from 1 to 8.
+We find that the drop depends strongly on the dataset: at 4 bits, the relative accuracy drop differs by more than an order of magnitude between datasets.
+The \V{nLeaf} leaf cultivar datasets drop \V{relLeaf_w4g128}\% on average, against \V{relOther_w4g128}\% for the other \V{nOther}, and they drop more with every backbone and training strategy.
+Among basic dataset properties, the accuracy before quantization is the one most associated with this drop, while the numbers of classes and of training images are not associated with it.
 \end{abstract}

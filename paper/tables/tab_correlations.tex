@@ -1,0 +1,22 @@
+\begin{table}[!t]
+\centering
+\caption{Spearman $\rho$ and its $p$-value between each dataset property and the relative drop at 4 bits (W4) and 3 bits (W3) with group size 128, over all 17 datasets and over the 12 other datasets.}
+\label{tab:correlations}
+\setlength{\tabcolsep}{2pt}
+\footnotesize
+\begin{tabularx}{\linewidth}{lRRRRRRRR}
+\toprule
+ & \multicolumn{4}{c}{W4} & \multicolumn{4}{c}{W3} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & \multicolumn{2}{c}{All 17} & \multicolumn{2}{c}{Other 12} & \multicolumn{2}{c}{All 17} & \multicolumn{2}{c}{Other 12} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Property & $\rho$ & $p$ & $\rho$ & $p$ & $\rho$ & $p$ & $\rho$ & $p$ \\
+\midrule
+FP16 top-1 & $-$0.91 & $<$0.01 & $-$0.83 & $<$0.01 & $-$0.72 & $<$0.01 & $-$0.29 & 0.35 \\
+$N$ & $-$0.25 & 0.32 & 0.32 & 0.31 & $-$0.45 & 0.07 & $-$0.03 & 0.93 \\
+$C$ & 0.20 & 0.44 & 0.17 & 0.59 & $-$0.01 & 0.96 & $-$0.15 & 0.63 \\
+$N/C$ & $-$0.55 & 0.02 & 0.08 & 0.80 & $-$0.53 & 0.03 & 0.17 & 0.60 \\
+RIC & $-$0.60 & 0.01 & $-$0.18 & 0.57 & $-$0.36 & 0.16 & 0.31 & 0.32 \\
+\bottomrule
+\end{tabularx}
+\end{table}

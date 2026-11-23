@@ -32,7 +32,7 @@ the exceptions); this is not printed.
 **Low baselines (paper, Tab. 2 last row).** 7 checkpoints have baselines below 15%, all on leaf datasets.
 Excluding them moves the leaf mean at W4/G128 from 15.6% to 14.7%.
 
-**Property correlations (paper, Tab. 1 bottom).** Spearman over datasets, W4/G128: baseline −0.91 (p<0.01),
+**Property correlations (paper, Tab. 3).** Spearman over datasets, W4/G128: baseline −0.91 (p<0.01),
 RIC −0.60 (0.01), images per class −0.55 (0.02), training images −0.25 (0.32), classes 0.20 (0.44). Within the
 12 other datasets only baseline is associated (−0.83, p<0.01). At W3/G128 baseline is −0.72 over all datasets
 but −0.29 (p = 0.35) within the other datasets.
@@ -56,7 +56,7 @@ Fig. 1: relative drop against bit width (3, 4, 5, 6, 8) at G128, one line per da
 
 ## `codebase.build.build_numbers`
 
-Writes 8 macros (the prose prints few numbers and points to the tables), Tab. 1 (per dataset, with the property correlations at 4 and 3 bits) and Tab. 2 (per pair and group size).
+Writes 8 macros (the prose prints few numbers and points to the tables), Tab. 1 (per dataset), Tab. 2 (per pair and group size) and Tab. 3 (property correlations at 4 and 3 bits).
 
 ## `codebase.verify.*` and `verify_checker_negative.sh`
 

@@ -23,7 +23,7 @@ provenance check, the layout check and the checker's negative test. `paper/REPRO
 | `codebase/registry.py` | datasets, groups, backbones, strategies and configurations, in print order |
 | `codebase/analyses/accuracy_drop.py` | the drop per checkpoint, dataset, pair and group, and the property correlations |
 | `codebase/plots/figures.py` | Fig. 1 |
-| `codebase/build/build_numbers.py` | `paper/tables/macros.tex` and the two tables |
+| `codebase/build/build_numbers.py` | `paper/tables/macros.tex` and the three tables |
 | `codebase/verify/` | the number checker, the provenance check and the layout check |
 | `codebase/ingest/snapshot.py` | the one-off copy of the inputs into `data/` |
 | `verify_checker_negative.sh` | proves the number checker goes red on perturbed inputs |
@@ -31,5 +31,5 @@ provenance check, the layout check and the checker's negative test. `paper/REPRO
 | `paper/` | `main.tex`, `sec/`, the bibliography, the WACV 2027 style files and the generated tables and figure |
 | `drafts/` | one PDF per paper version; `drafts/README.md` lists them |
 | `reviews/` | the author's annotated v12 draft of the earlier paper |
-| `docs/` | `FINDINGS.md`, `SERIALS.md`, `NEXT_STEPS.md`, `OUTPUTS.md`, `CLAUDE_CHANGES.md`, `sessions/` |
+| `docs/` | `FINDINGS.md`, `SERIALS.md`, `NEXT_STEPS.md`, `OUTPUTS.md`, `CLAUDE_CHANGES.md`, `SUBMISSION.md` (keywords and TL;DR), `sessions/` |
 | `claude_process.sh` | one-off commands, commented out once spent |

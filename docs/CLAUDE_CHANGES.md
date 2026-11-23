@@ -31,3 +31,6 @@
 - Dataset illustration (Fig. 2) reused from the Backbones paper, frozen through the snapshot.
 - LLM phrasing removed: "X, not Y." endings, "It does.", vague multipliers, filler "therefore"; the layout check now flags
   these, and the new factual wordings are asserted in the number checker.
+- Rewritten for flow: each sentence links to the one before and each paragraph builds to its point. The layout
+  check now also flags paragraphs that end on a one- or two-word line. Keywords and TL;DR in `docs/SUBMISSION.md`.
+- Property correlations moved from the bottom of Tab. 1 into their own Tab. 3, checked cell by cell.

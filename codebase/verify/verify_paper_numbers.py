@@ -205,17 +205,23 @@ def check_tables(grid, per, group, props, rel4):
                     r(group(is_leaf, 3.0, 128)[1], 1), r(group(is_leaf, 4.0, 128)[2], 1)]
             expect(f'tab_datasets {cells[0]}', cells, want)
             seen += 1
-        elif cells[0].startswith(('$\\rho$', '$p$')):
-            members = sorted(NAMES) if 'all' in cells[0] else [d for d in sorted(NAMES) if d not in LEAF]
-            bits = 3.0 if 'W3' in cells[0] else 4.0
+    expect('tab_datasets row count', seen, 17 + 2)
+
+    labels_prop = {'FP16 top-1': 'fp', '$N$': 'num_train', '$C$': 'classes', '$N/C$': 'ipc', 'RIC': 'ric'}
+    seen = 0
+    for cells in table_rows('tab_correlations.tex'):
+        if cells[0] not in labels_prop:
+            continue
+        prop = labels_prop[cells[0]]
+        want = [cells[0]]
+        for bits in (4.0, 3.0):
             drop = pd.Series({d: per[d, bits, 128][1] for d in NAMES})
-            stat = []
-            for prop in ['classes', 'num_train', 'ipc', 'ric', 'fp']:
+            for members in (sorted(NAMES), [d for d in sorted(NAMES) if d not in LEAF]):
                 rho, p = spearman(props.loc[members, prop], drop.loc[members])
-                stat.append(r(rho, 2) if cells[0].startswith('$\\rho$') else p_text(p))
-            expect(f'tab_datasets {cells[0]}', cells[1:6], stat)
-            seen += 1
-    expect('tab_datasets row count', seen, 17 + 2 + 8)
+                want += [r(rho, 2), p_text(p)]
+        expect(f'tab_correlations {cells[0]}', cells, want)
+        seen += 1
+    expect('tab_correlations row count', seen, 5)
     leaf_rows = [c[0] for c in rows if c[0] in by_name][:5]
     expect('tab_datasets leaf block', sorted(by_name[n] for n in leaf_rows), sorted(LEAF))
 
@@ -278,7 +284,7 @@ def main():
     if errors:
         print('\n'.join(errors))
         sys.exit(f'{len(errors)} mismatches')
-    print(f'checked {len(macros)} macros and the cells of 2 tables')
+    print(f'checked {len(macros)} macros and the cells of 3 tables')
 
 
 if __name__ == '__main__':

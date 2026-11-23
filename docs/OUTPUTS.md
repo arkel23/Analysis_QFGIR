@@ -12,5 +12,5 @@
 | `results_all/overlap.csv` | `accuracy_drop` | the overlap check (not printed) |
 | `results_all/numbers.csv` | `accuracy_drop` | every number the prose prints, 6 dp, with its print precision |
 | `results_all/plots/drop_bits.{pdf,png}` | `figures` | Fig. 1 |
-| `paper/tables/macros.tex`, `tab_datasets.tex`, `tab_pairs.tex` | `build_numbers` | the macros and Tab. 1 and 2 |
+| `paper/tables/macros.tex`, `tab_datasets.tex`, `tab_pairs.tex`, `tab_correlations.tex` | `build_numbers` | the macros and Tab. 1, 2 and 3 |
 | `paper/main.pdf` | `paper/build.sh` | the paper |

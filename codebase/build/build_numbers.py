@@ -48,7 +48,6 @@ def write_datasets():
     props = pd.read_csv(RESULTS / 'properties.csv', index_col=0)
     datasets = pd.read_csv(RESULTS / 'datasets.csv')
     groups = pd.read_csv(RESULTS / 'groups.csv')
-    corr = pd.read_csv(RESULTS / 'correlations.csv')
     gs = HEADLINE[1]
     wide = datasets[datasets.gs == gs].pivot_table(index='dataset', columns='bits', values=['rel', 'abs'])
     group_wide = groups[groups.gs == gs].pivot_table(index='group', columns='bits', values=['rel', 'abs'])
@@ -63,17 +62,11 @@ def write_datasets():
         fp = groups[(groups.group == group) & (groups.gs == gs)].fp.iloc[0]
         cells = [f'{GROUP_LABELS[group]} mean', '', '', '', '', fmt(fp, 1)] + drop_cells(group_wide.loc[group])
         rows.append('\\midrule\n' + ' & '.join(cells) + ' \\\\\n\\midrule')
-    for bits in [HEADLINE[0], STRESS[0]]:
-        c = corr[(corr.bits == bits) & (corr.gs == gs)].set_index(['population', 'property'])
-        for population, label in [('all', 'all 17'), ('other', 'other 12')]:
-            rho = [fmt(c.rho[population, prop], 2) for prop in PROPERTY_COLUMNS]
-            p = [fmt_p(c.p[population, prop]) for prop in PROPERTY_COLUMNS]
-            rows.append(' & '.join([f'$\\rho$, W{bits:g}, {label}'] + rho + ['', '', '', '']) + ' \\\\')
-            rows.append(' & '.join([f'$p$, W{bits:g}, {label}'] + p + ['', '', '', '']) + ' \\\\')
+    rows[-1] = rows[-1].replace('\n\\midrule', '')
     body = '\n'.join(rows)
     (TABLES / 'tab_datasets.tex').write_text(f"""\\begin{{table*}}[t]
 \\centering
-\\caption{{Dataset properties and accuracy drop at 5, 4 and 3 bits, group size 128, averaged over nine checkpoints. $C$: classes. $N$: training images. RIC: $N/C^2$. FP16: top-1 before quantization. Bottom: Spearman $\\rho$ and $p$ with the 4-bit (W4) and 3-bit (W3) relative drop.}}
+\\caption{{Dataset properties and accuracy drop at 5, 4 and 3 bits, group size 128, averaged over nine checkpoints. $C$: classes. $N$: training images. RIC: $N/C^2$. FP16: top-1 before quantization.}}
 \\label{{tab:datasets}}
 \\footnotesize
 \\setlength{{\\tabcolsep}}{{4pt}}
@@ -133,11 +126,47 @@ Backbone & Strategy & L & O & L & O & L & O \\\\
 """)
 
 
+PROPERTY_LABELS = {'fp': 'FP16 top-1', 'num_train': '$N$', 'classes': '$C$', 'ipc': '$N/C$', 'ric': 'RIC'}
+
+
+def write_correlations():
+    corr = pd.read_csv(RESULTS / 'correlations.csv').set_index(['bits', 'gs', 'population', 'property'])
+    rows = []
+    for prop, label in PROPERTY_LABELS.items():
+        cells = [label]
+        for bits in [HEADLINE[0], STRESS[0]]:
+            for population in ['all', 'other']:
+                row = corr.loc[(bits, HEADLINE[1], population, prop)]
+                cells += [fmt(row.rho, 2), fmt_p(row.p)]
+        rows.append(' & '.join(cells) + ' \\\\')
+    body = '\n'.join(rows)
+    (TABLES / 'tab_correlations.tex').write_text(f"""\\begin{{table}}[!t]
+\\centering
+\\caption{{Spearman $\\rho$ and its $p$-value between each dataset property and the relative drop at 4 bits (W4) and 3 bits (W3) with group size 128, over all 17 datasets and over the 12 other datasets.}}
+\\label{{tab:correlations}}
+\\setlength{{\\tabcolsep}}{{2pt}}
+\\footnotesize
+\\begin{{tabularx}}{{\\linewidth}}{{lRRRRRRRR}}
+\\toprule
+ & \\multicolumn{{4}}{{c}}{{W4}} & \\multicolumn{{4}}{{c}}{{W3}} \\\\
+\\cmidrule(lr){{2-5}}\\cmidrule(lr){{6-9}}
+ & \\multicolumn{{2}}{{c}}{{All 17}} & \\multicolumn{{2}}{{c}}{{Other 12}} & \\multicolumn{{2}}{{c}}{{All 17}} & \\multicolumn{{2}}{{c}}{{Other 12}} \\\\
+\\cmidrule(lr){{2-3}}\\cmidrule(lr){{4-5}}\\cmidrule(lr){{6-7}}\\cmidrule(lr){{8-9}}
+Property & $\\rho$ & $p$ & $\\rho$ & $p$ & $\\rho$ & $p$ & $\\rho$ & $p$ \\\\
+\\midrule
+{body}
+\\bottomrule
+\\end{{tabularx}}
+\\end{{table}}
+""")
+
+
 def main():
     TABLES.mkdir(exist_ok=True)
     write_macros()
     write_datasets()
     write_pairs()
+    write_correlations()
 
 
 if __name__ == '__main__':

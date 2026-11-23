@@ -26,6 +26,7 @@ The drop of the leaf datasets is then \V{relLeaf_w5g128}\% with 5 bits and \V{re
 We then ask which basic properties of a dataset are associated with its drop.
 Over all \V{nDatasets} datasets, the W4/G128 relative drop correlates most strongly with the accuracy before quantization, with $\rho={}$\V{rho_fp_all} and $p$\,\V{p_fp_all} (\cref{tab:datasets}, bottom).
 Images per class and RIC correlate more weakly, with $\rho={}$\V{rho_ipc_all} and $\rho={}$\V{rho_ric_all}, and neither is associated with the drop within the other datasets.
+Combining images per class with the number of classes in RIC therefore strengthens the association only slightly.
 The number of training images and the number of classes are not associated with the drop, with $p={}$\V{p_num_train_all} and $p={}$\V{p_classes_all}.
 Within the other \V{nOther} datasets, only the accuracy before quantization remains associated with the drop, with $\rho={}$\V{rho_fp_other} and $p$\,\V{p_fp_other}.
 This agrees with machine translation, where languages with lower baseline scores degrade more~\cite{marie2025uneven}.

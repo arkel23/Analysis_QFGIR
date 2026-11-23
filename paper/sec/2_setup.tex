@@ -28,6 +28,8 @@ Here $a_{\mathrm{FP}}$ and $a_{\mathrm{Q}}$ are the top-1 accuracy before and af
 We also report the absolute drop $a_{\mathrm{FP}} - a_{\mathrm{Q}}$ in percentage points.
 For a dataset, $a_{\mathrm{FP}}$ and $a_{\mathrm{Q}}$ are the means over its nine checkpoints, and for the leaf or the other datasets, the means over those datasets.
 As dataset properties we use the accuracy before quantization, the number of training images $N$, the number of classes $C$ and the images per class $N/C$.
-We also use the ratio of images to classes, $\mathrm{RIC}=N/C^2$, which decreases with fewer images per class and with more classes.
+We also use the ratio of images to classes, $\mathrm{RIC}=N/C^2=(N/C)\cdot(1/C)$.
+Few images per class and many classes to separate both make a dataset harder to learn, and RIC combines the two in one number.
+We use it to test whether their combination is more associated with the drop than either property alone.
 We measure their association with the drop by the Spearman rank correlation $\rho$ over datasets.
 Each dataset has its own checkpoints, and the leaf datasets combine leaf images with low accuracy before quantization, so we report associations between the properties and the drop, not causes.

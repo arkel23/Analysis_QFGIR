@@ -1,0 +1,23 @@
+# CLAUDE.md
+
+Analysis repo for the Data4VFM (WACV 2027) workshop paper on dataset-dependent accuracy drop under weight-only
+HQQ in FGIR. It replaces the short paper in the sibling repo `quant_analysis`, whose data it froze at fork time.
+
+## Running
+
+- `bash plotter.sh` rebuilds everything from `data/` in the `asr` env and TeX Live 2026 (pdflatex only).
+- Modules run from the repo root as `python -m codebase.<stage>.<module>`.
+- `data/` is a frozen snapshot; `claude_process.sh` holds the spent command that made it.
+
+## Paper rules specific to this repo
+
+- Every printed number is `\V{key}` from `results_all/numbers.csv` via `paper/tables/macros.tex`. A new number
+  needs a derivation in `codebase/verify/verify_paper_numbers.py`, which imports nothing from `codebase/`.
+- The checker refuses unprinted macros, so `numbers.csv` holds only what the prose prints.
+- One metric: the relative accuracy drop, from mean accuracies (ratio of means), with the absolute drop beside it.
+- Dataset groups are "the leaf cultivar datasets" and "the other datasets"; "group" alone means quantization
+  group size. The layout check bans the earlier paper's terms (retention, difficulty, margin, UFG, CKA and others).
+- The checkpoints and the Backbones study and the multilingual ASR quantization study share authors with this
+  paper: cite them in the third person.
+- No appendix. The body may be shorter than 4 pages; never pad it.
+- A new version: copy `paper/main.pdf` to `drafts/main_vN.pdf` and add a row to `drafts/README.md`.

@@ -134,6 +134,37 @@ def check_macros(grid, ckpt, per, group, stats):
             want[f'rho_{prop}_{population}_w3'] = r(rho, 2)
             want[f'p_{prop}_{population}_w3'] = p_text(p)
 
+    # Qualitative claims the prose makes in place of numbers.
+    rho4 = {prop: spearman(props.loc[datasets, prop], rel4.loc[datasets]) for prop in props.columns}
+    rho4_other = {prop: spearman(props.loc[other, prop], rel4.loc[other]) for prop in props.columns}
+    rel3 = pd.Series({d: per[d, 3.0, 128][1] for d in datasets})
+    claims = {
+        'every leaf dataset drops more than every other at W4 and W3':
+            all(min(per[d, b, 128][1] for d in leaf) > max(per[d, b, 128][1] for d in other) for b in (4.0, 3.0)),
+        'leaf drops more in every pair, relative and absolute': higher_rel == 9 and higher_abs == 9,
+        'largest pair drop is BEiTv2-B FZ': worst == ('beitv2_base_patch16_224_in22k', 'fz'),
+        'smaller groups reduce the drop of both sets': all(
+            group(is_leaf, 4.0, g1)[1] < group(is_leaf, 4.0, g2)[1]
+            for is_leaf in (True, False) for g1, g2 in [(8, 32), (32, 128), (128, 512)]),
+        'leaf W5/G128 and W4/G8 within 1 point of other W4/G128': all(
+            abs(group(True, b, g)[1] - group(False, 4.0, 128)[1]) < 1 for b, g in [(5.0, 128), (4.0, 8)]),
+        'baseline has the strongest correlation': max(rho4, key=lambda k: abs(rho4[k][0])) == 'fp',
+        'images per class and RIC significant, training images and classes not':
+            rho4['ipc'][1] < 0.05 and rho4['ric'][1] < 0.05 and rho4['num_train'][1] > 0.05
+            and rho4['classes'][1] > 0.05,
+        'RIC only slightly stronger than images per class':
+            0 < abs(rho4['ric'][0]) - abs(rho4['ipc'][0]) < 0.1,
+        'within other, only baseline significant at W4':
+            rho4_other['fp'][1] < 0.05 and all(rho4_other[k][1] > 0.05 for k in rho4_other if k != 'fp'),
+        'within other, baseline not significant at W3':
+            spearman(props.loc[other, 'fp'], rel3.loc[other])[1] > 0.05,
+        'excluding baselines below 15% changes the leaf drop by under 1.5 points':
+            abs(group(True, 4.0, 128, kept)[1] - group(True, 4.0, 128)[1]) < 1.5,
+    }
+    for claim, holds in claims.items():
+        if not holds:
+            errors.append(f'prose claim no longer holds: {claim}')
+
     for key in sorted(macros):
         if key not in want:
             errors.append(f'macro {key}: no derivation in the checker')

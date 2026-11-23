@@ -10,7 +10,8 @@ BANNED = ['retention', 'difficulty', 'robustness', 'damage', 'gap', 'setting', '
           'margins?', 'ultra-fine-grained', 'UFGIR', 'UFG', 'lose', 'loses', 'sits?', 'flips?', 'tracks?',
           'follows?', 'CKA']
 BRITISH = r'\b\w+(isation|ise[sd]?|ising|our|ours)\b|\b(whilst|amongst|centre|behaviour|colour)\b'
-ALLOWED_OUR = {'our', 'ours', 'four', 'hour', 'hours', 'your', 'yours'}
+ALLOWED_OUR = {'our', 'ours', 'four', 'hour', 'hours', 'your', 'yours', 'noise', 'otherwise', 'precise',
+               'concise', 'exercise', 'rise', 'raise', 'raised', 'promise', 'premise', 'expertise'}
 errors = []
 
 

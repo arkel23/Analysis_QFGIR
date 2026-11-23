@@ -76,16 +76,16 @@ def write_datasets():
 \\caption{{Dataset properties and accuracy drop at 5, 4 and 3 bits, group size 128, averaged over nine checkpoints. $C$: classes. $N$: training images. RIC: $N/C^2$. FP16: top-1 before quantization. Bottom: Spearman $\\rho$ and $p$ with the 4-bit (W4) and 3-bit (W3) relative drop.}}
 \\label{{tab:datasets}}
 \\footnotesize
-\\setlength{{\\tabcolsep}}{{5pt}}
-\\begin{{tabular}}{{lrrrrrrrrr}}
+\\setlength{{\\tabcolsep}}{{4pt}}
+\\begin{{tabularx}}{{\\textwidth}}{{lRRRRRRRRR}}
 \\toprule
- & & & & & & \\multicolumn{{3}}{{c}}{{Relative drop (\\%) $\\downarrow$}} & Abs. drop $\\downarrow$ \\\\
+ & & & & & & \\multicolumn{{3}}{{c}}{{Relative drop (\\%) $\\downarrow$}} & \\multicolumn{{1}}{{r}}{{Abs. drop $\\downarrow$}} \\\\
 \\cmidrule(lr){{7-9}}\\cmidrule(lr){{10-10}}
 Dataset & $C$ & $N$ & $N/C$ & RIC & FP16 (\\%) & W5 & W4 & W3 & W4 \\\\
 \\midrule
 {body}
 \\bottomrule
-\\end{{tabular}}
+\\end{{tabularx}}
 \\end{{table*}}
 """)
 
@@ -120,7 +120,7 @@ def write_pairs():
 \\label{{tab:pairs}}
 \\setlength{{\\tabcolsep}}{{2.6pt}}
 \\small
-\\begin{{tabular}}{{llrrrrrr}}
+\\begin{{tabularx}}{{\\linewidth}}{{llRRRRRR}}
 \\toprule
  & & \\multicolumn{{2}}{{c}}{{FP16 (\\%)}} & \\multicolumn{{2}}{{c}}{{Rel. drop $\\downarrow$}} & \\multicolumn{{2}}{{c}}{{Abs. drop $\\downarrow$}} \\\\
 \\cmidrule(lr){{3-4}}\\cmidrule(lr){{5-6}}\\cmidrule(lr){{7-8}}
@@ -128,7 +128,7 @@ Backbone & Strategy & L & O & L & O & L & O \\\\
 \\midrule
 {body}
 \\bottomrule
-\\end{{tabular}}
+\\end{{tabularx}}
 \\end{{table}}
 """)
 

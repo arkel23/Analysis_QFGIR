@@ -56,12 +56,12 @@ Fig. 1: relative drop against bit width (3, 4, 5, 6, 8) at G128, one line per da
 
 ## `codebase.build.build_numbers`
 
-Writes 41 macros, Tab. 1 (per dataset, with the property correlations) and Tab. 2 (per pair and group size).
+Writes 8 macros (the prose prints few numbers and points to the tables), Tab. 1 (per dataset, with the property correlations at 4 and 3 bits) and Tab. 2 (per pair and group size).
 
 ## `codebase.verify.*` and `verify_checker_negative.sh`
 
-The number checker re-derives all 41 macros and every table cell from `data/` and fails on unprinted macros and
-hand-typed numbers in prose. Provenance: 145 of 145 stored checkpoint accuracies equal a stage-2 run of the
+The number checker re-derives every macro and table cell from `data/`, fails on unprinted macros and hand-typed
+numbers in prose, and asserts each qualitative claim the prose makes in place of a number (11 claims). Provenance: 145 of 145 stored checkpoint accuracies equal a stage-2 run of the
 Backbones study (W&B `nycu_pcs/Backbones`) with the same dataset, backbone and strategy within 0.01; 8 checkpoints
 have no stored accuracy. The layout check passes. The negative test turns the checker red for a changed macro, a
 changed dataset-table cell, two swapped pair-table cells, a hand-typed number and a changed grid accuracy.

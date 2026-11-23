@@ -75,65 +75,16 @@ def numbers(grid, datasets, groups, pairs, groups_kept, corr):
     def put(key, value, dp=None):
         out.append({'key': key, 'value': value if dp is None else round(float(value), 6), 'dp': dp})
 
-    base = grid.drop_duplicates(['dataset', 'model', 'strategy'])
     put('nDatasets', len(DATASETS), 0)
     put('nLeaf', len(LEAF), 0)
     put('nOther', len(OTHER), 0)
-    put('nCheckpoints', len(base), 0)
-    put('nBits', len(BITS), 0)
-    put('nGroupSizes', len(GROUP_SIZES), 0)
-    put('nEvaluations', len(grid), 0)
-    put('nLowBaseline', int((base.fp < LOW_BASELINE).sum()), 0)
-    put('fpLeaf', groups[groups.group == 'leaf'].fp.iloc[0], 1)
-    put('fpOther', groups[groups.group == 'other'].fp.iloc[0], 1)
-
-    for bits, gs in [HEADLINE, STRESS]:
-        t = tag(bits, gs)
-        cell = at(datasets, bits, gs).set_index('dataset')
-        leaf, other = cell.loc[LEAF], cell.loc[OTHER]
-        assert leaf.rel.min() > other.rel.max()
-        put(f'relLeafMin_{t}', leaf.rel.min(), 1)
-        put(f'relLeafMax_{t}', leaf.rel.max(), 1)
-        put(f'relOtherMin_{t}', other.rel.min(), 1)
-        put(f'relOtherMax_{t}', other.rel.max(), 1)
-    cell = at(datasets, *HEADLINE).set_index('dataset')
-    put('relOtherMinName_w4g128', DATASET_LABELS[cell.loc[OTHER].rel.idxmin()])
-    put('relLeafMaxName_w4g128', DATASET_LABELS[cell.loc[LEAF].rel.idxmax()])
     g = at(groups, *HEADLINE).set_index('group')
+    put('fpLeaf', g.fp['leaf'], 1)
+    put('fpOther', g.fp['other'], 1)
     put('relLeaf_w4g128', g.rel['leaf'], 1)
     put('relOther_w4g128', g.rel['other'], 1)
-    leaf_fp = at(datasets, *HEADLINE).set_index('dataset').loc[LEAF]
-    assert leaf_fp.fp.idxmax() == 'soyageing' and leaf_fp.rel.rank(ascending=False)['soyageing'] == 2
-
-    p = at(pairs, *HEADLINE).pivot_table(index=['model', 'strategy'], columns='group', values=['rel', 'abs'])
-    put('pairsRelLeafHigher', int((p['rel', 'leaf'] > p['rel', 'other']).sum()), 0)
-    put('pairsAbsLeafHigher', int((p['abs', 'leaf'] > p['abs', 'other']).sum()), 0)
-    worst = p['rel', 'leaf'].idxmax()
-    assert worst == p['rel', 'other'].idxmax() == ('beitv2_base_patch16_224_in22k', 'fz')
-    put('relLeafWorstPair', p['rel', 'leaf'][worst], 1)
-    put('relOtherWorstPair', p['rel', 'other'][worst], 1)
-
-    for bits, gs in [(5.0, 128), (4.0, 8)]:
-        put(f'relLeaf_{tag(bits, gs)}', at(groups, bits, gs).set_index('group').rel['leaf'], 1)
-
-    kept = at(groups_kept, *HEADLINE).set_index('group')
-    put('relLeafNoLow', kept.rel['leaf'], 1)
-    put('relOtherNoLow', kept.rel['other'], 1)
-
     c = at(corr, *HEADLINE).set_index(['population', 'property'])
     put('rho_fp_all', c.rho['all', 'fp'], 2)
-    put('p_fp_all', c.p['all', 'fp'], 2)
-    put('rho_ipc_all', c.rho['all', 'ipc'], 2)
-    put('rho_ric_all', c.rho['all', 'ric'], 2)
-    put('p_num_train_all', c.p['all', 'num_train'], 2)
-    put('p_classes_all', c.p['all', 'classes'], 2)
-    put('rho_fp_other', c.rho['other', 'fp'], 2)
-    put('p_fp_other', c.p['other', 'fp'], 2)
-    assert (c.p['other'].drop('fp') > 0.05).all()
-    c3 = at(corr, *STRESS).set_index(['population', 'property'])
-    put('rho_fp_all_w3', c3.rho['all', 'fp'], 2)
-    put('rho_fp_other_w3', c3.rho['other', 'fp'], 2)
-    put('p_fp_other_w3', c3.p['other', 'fp'], 2)
     return pd.DataFrame(out)
 
 

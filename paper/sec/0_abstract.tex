@@ -3,9 +3,8 @@ Post-training quantization (PTQ) reduces the memory of a trained model without r
 In text and speech, the accuracy drop caused by PTQ differs between languages.
 Whether the drop also depends on the dataset in computer vision has received less attention.
 We study this question in fine-grained image recognition (FGIR).
-We quantize the weights of \V{nCheckpoints} checkpoints, three backbones trained with three strategies on \V{nDatasets} FGIR datasets, with half-quadratic quantization (HQQ) at \V{nBits} bit widths and \V{nGroupSizes} group sizes.
-With the same backbones and quantizer, the relative accuracy drop at 4 bits ranges from \V{relOtherMin_w4g128}\% on \V{relOtherMinName_w4g128} to \V{relLeafMax_w4g128}\% on \V{relLeafMaxName_w4g128}.
+We quantize the weights of three backbones, each trained with three strategies on \V{nDatasets} FGIR datasets, with half-quadratic quantization (HQQ) at bit widths from 1 to 8.
+With the same backbones and quantizer, the relative accuracy drop at 4 bits differs several-fold between datasets.
 The \V{nLeaf} leaf cultivar datasets drop \V{relLeaf_w4g128}\% on average, against \V{relOther_w4g128}\% for the other \V{nOther} datasets, with every backbone and training strategy.
-Among basic dataset properties, accuracy before quantization is the most associated with the drop, and at 4 bits also within the other \V{nOther} datasets.
-The number of classes and the number of training images are not associated with it.
+Among basic dataset properties, accuracy before quantization is the most associated with the drop, while the number of classes and the number of training images are not.
 \end{abstract}

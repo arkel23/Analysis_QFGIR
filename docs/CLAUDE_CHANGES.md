@@ -17,3 +17,14 @@
 - Citations verified by an agent against arXiv, the ACL Anthology, PMLR, CVF and Crossref; Bouguerra et al.
   (arXiv 2509.21173) added as the closest vision study found.
 - The persona reader round was skipped for the deadline.
+
+## 2026-11-23: revision after the author's review of v1
+
+- Prose numbers cut to the headline pair, the baseline contrast and the strongest correlation; the rest is read
+  from the tables, and each qualitative claim that replaced a number is asserted in the checker.
+- Setup split into Datasets, Models, Quantization, Metric and Dataset properties; RIC given its rationale.
+- Conclusion retitled; limitations rewritten as future work.
+- Citations audited claim by claim: HQQ no longer credited with 1–8 bits; WS-DAN cited for CAL's augmentation;
+  Moe cited to its Kaggle source; the Backbones study cited only as the source of the checkpoints; Bouguerra et
+  al. cited to ICML 2026; the unpublished hyperspectral study removed.
+- Tables set with tabularx at full width.

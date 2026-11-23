@@ -4,6 +4,7 @@ Run once from the repo root: python -m codebase.ingest.snapshot <quant_analysis 
 """
 import hashlib
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -48,8 +49,12 @@ def main(quant, backbones):
                  'val_acc']]
     runs.to_csv(DATA / 'wandb_stage2_seeded_runs.csv', index=False)
 
+    figure = backbones / 'paper/figures/datasets.png'
+    shutil.copyfile(figure, DATA.parent / 'paper/figures/datasets.png')
+
     manifest = {name: {'source': str(src), 'source_sha256': sha256(src), 'sha256': sha256(DATA / name)}
                 for name, src in sources.items()}
+    manifest['../paper/figures/datasets.png'] = {'source': str(figure), 'sha256': sha256(figure)}
     manifest['dataset_stats.csv']['num_test_source'] = str(sizes)
     manifest['dataset_stats.csv']['num_test_source_sha256'] = sha256(sizes)
     (DATA / 'MANIFEST.json').write_text(json.dumps(manifest, indent=2) + '\n')

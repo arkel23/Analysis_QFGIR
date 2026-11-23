@@ -28,3 +28,4 @@
   Moe cited to its Kaggle source; the Backbones study cited only as the source of the checkpoints; Bouguerra et
   al. cited to ICML 2026; the unpublished hyperspectral study removed.
 - Tables set with tabularx at full width.
+- Dataset illustration (Fig. 2) reused from the Backbones paper, frozen through the snapshot.

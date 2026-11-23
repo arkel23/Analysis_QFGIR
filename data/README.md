@@ -8,3 +8,6 @@ Frozen copies of the inputs; `MANIFEST.json` gives each source path with the SHA
 | `dataset_stats.csv` | 17 | one dataset: classes, training images, RIC, image category, test images | `BackbonesAnalysis/data/stats/stats_datasets.csv`; test images from `quant_analysis/data/dataset_sizes.csv` (evaluation configs) |
 | `ckpt_accuracy.tsv` | 153 | one checkpoint: the accuracy stored in it (8 missing) | `quant_analysis/data/ckpt_accuracy.tsv` without the path column |
 | `wandb_stage2_seeded_runs.csv` | 531 | one stage-2 training run of the Backbones study for the three backbones | `BackbonesAnalysis/data/wandb/wandb_stage2_seeded_runs.csv`, nine columns |
+
+`paper/figures/datasets.png` is a frozen copy of `BackbonesAnalysis/paper/figures/datasets.png` (Fig. 2), made by
+the same snapshot and recorded in `MANIFEST.json`.

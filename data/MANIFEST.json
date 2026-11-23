@@ -20,5 +20,9 @@
     "source": "../BackbonesAnalysis/data/wandb/wandb_stage2_seeded_runs.csv",
     "source_sha256": "54bb4786677f60be6a662df889746bac4ddf307ed600ab179c7e6da180baa8e2",
     "sha256": "fa056fc5c0cdbfa96b9ec08fd6ab3369a44777c14932b1bd8b984e7ef56866d3"
+  },
+  "../paper/figures/datasets.png": {
+    "source": "../BackbonesAnalysis/paper/figures/datasets.png",
+    "sha256": "acf7f848a99eeb2aecd071f1be479e5207c10f2b7231da3b4f99f5ad0f3aefdc"
   }
 }

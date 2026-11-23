@@ -1,8 +1,7 @@
 \begin{abstract}
-Post-training quantization (PTQ) reduces the memory of a trained model without retraining it.
+Fine-grained image recognition (FGIR) distinguishes visually similar subcategories with large pretrained backbones, which post-training quantization (PTQ) compresses without retraining.
 In text and speech, the accuracy drop caused by PTQ differs between languages.
-Whether the drop also depends on the dataset in computer vision has received less attention.
-We study this question in fine-grained image recognition (FGIR).
+Whether it also differs between FGIR datasets has not been studied systematically.
 We quantize the weights of three backbones, each trained with three strategies on \V{nDatasets} FGIR datasets, with half-quadratic quantization (HQQ) at bit widths from 1 to 8.
 With the same backbones and quantizer, the relative accuracy drop at 4 bits differs by more than an order of magnitude between datasets.
 The \V{nLeaf} leaf cultivar datasets drop \V{relLeaf_w4g128}\% on average, against \V{relOther_w4g128}\% for the other \V{nOther} datasets, with every backbone and training strategy.

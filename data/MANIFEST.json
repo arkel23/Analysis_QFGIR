@@ -1,0 +1,24 @@
+{
+  "hqq_grid.csv": {
+    "source": "../quant_analysis/data/grid.csv",
+    "source_sha256": "bd054745e9af2f1fd37773f1b24fd9cfadf3365b7052fc1a0d468adc82830d56",
+    "sha256": "6e58a623da53d504b0652f9d021640780e550d634611119ab14d1a3bd1ee4ee7"
+  },
+  "dataset_stats.csv": {
+    "source": "../BackbonesAnalysis/data/stats/stats_datasets.csv",
+    "source_sha256": "ad3ef54d02170c911189bcc036a9e105406402c06219cb553f3702956281c854",
+    "sha256": "05646bba4a8fd8cd76a4c3e924e2939a3c501c9f06f1b2b8fb11a52b0f9cf78c",
+    "num_test_source": "../quant_analysis/data/dataset_sizes.csv",
+    "num_test_source_sha256": "84ae5a63e17260208fff93c0abeb5bc7677a8ff522426e3f51374c3dbb1f04bd"
+  },
+  "ckpt_accuracy.tsv": {
+    "source": "../quant_analysis/data/ckpt_accuracy.tsv",
+    "source_sha256": "eeeb7444082a143ef2007808b28e7637811303b605516495e10c23cef13d6734",
+    "sha256": "bb1c8989e8981a56ddbb9fb955767037df604705407aef7c41ad19e02761ffa1"
+  },
+  "wandb_stage2_seeded_runs.csv": {
+    "source": "../BackbonesAnalysis/data/wandb/wandb_stage2_seeded_runs.csv",
+    "source_sha256": "54bb4786677f60be6a662df889746bac4ddf307ed600ab179c7e6da180baa8e2",
+    "sha256": "fa056fc5c0cdbfa96b9ec08fd6ab3369a44777c14932b1bd8b984e7ef56866d3"
+  }
+}

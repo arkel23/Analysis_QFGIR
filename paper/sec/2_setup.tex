@@ -10,7 +10,7 @@ The other \V{nOther} datasets cover aircraft~\cite{maji2013fine}, cars~\cite{kra
 
 \paragraph{Models.}
 We quantize checkpoints from a prior FGIR study~\cite{rios2026largescale} and refer to it for the training details.
-The checkpoints cover ViT-B/16~\cite{dosovitskiy2021vit}, Swin-B~\cite{liu2021swin} and BEiTv2-B~\cite{peng2022beitv2}, trained at 224 pixels with three strategies, listed here by training cost.
+The checkpoints cover ViT-B/16~\cite{dosovitskiy2021vit}, Swin-B~\cite{liu2021swin} and BEiTv2-B~\cite{peng2022beitv2}, trained at 224 pixels with three strategies, in order of training cost.
 Frozen-backbone training (FZ) trains only the classifier, and full fine-tuning (FT) updates all weights.
 Counterfactual attention learning (CAL)~\cite{rao2021cal} is an FGIR strategy that fine-tunes all weights and augments the training images by cropping and masking regions selected by attention maps~\cite{hu2019see}.
 Each backbone and strategy gives one checkpoint per dataset.
@@ -19,7 +19,7 @@ Each backbone and strategy gives one checkpoint per dataset.
 We quantize only the weights, which determine the stored size of the model.
 HQQ quantizes the weights of every linear layer of the backbone, while the classifier and the activations stay in 16-bit floating point (FP16).
 Each row of a weight matrix is split into groups of $g$ consecutive weights that share one scale and one zero point.
-Smaller groups therefore approximate the weights more closely, at a higher storage cost.
+Smaller groups approximate the weights more closely but store more scales and zero points.
 We evaluate $b \in \{1, 1.58, 2, 3, 4, 5, 6, 8\}$ bits, where 1.58 bits gives three levels per weight, and $g \in \{8, 32, 128, 512\}$.
 We write W4/G128 for $b=4$ and $g=128$.
 The baseline is the same checkpoint evaluated in FP16 on the same test images.
@@ -36,4 +36,4 @@ We also use the ratio of images to classes, $\mathrm{RIC}=N/C^2=(N/C)\cdot(1/C)$
 Few images per class and many classes to separate both make a dataset harder to learn, and RIC combines the two in one number.
 We use it to test whether their combination is more associated with the drop than either property alone.
 We measure each association by the Spearman rank correlation $\rho$ over datasets.
-Each dataset has its own checkpoints, and the leaf datasets combine leaf images with low accuracy before quantization, so we report associations, not causes.
+Because each dataset has its own checkpoints, and the leaf datasets differ from the others in both image domain and accuracy before quantization, we interpret these correlations as associations.

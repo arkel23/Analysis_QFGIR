@@ -156,8 +156,10 @@ def check_macros(grid, ckpt, per, group, stats):
             0 < abs(rho4['ric'][0]) - abs(rho4['ipc'][0]) < 0.1,
         'within other, only baseline significant at W4':
             rho4_other['fp'][1] < 0.05 and all(rho4_other[k][1] > 0.05 for k in rho4_other if k != 'fp'),
-        'within other, baseline not significant at W3':
-            spearman(props.loc[other, 'fp'], rel3.loc[other])[1] > 0.05,
+        'within other, no property significant at W3':
+            all(spearman(props.loc[other, k], rel3.loc[other])[1] > 0.05 for k in props.columns),
+        'W4/G128 drop spans more than an order of magnitude across datasets':
+            max(per[d, 4.0, 128][1] for d in datasets) > 10 * min(per[d, 4.0, 128][1] for d in datasets),
         'excluding baselines below 15% changes the leaf drop by under 1.5 points':
             abs(group(True, 4.0, 128, kept)[1] - group(True, 4.0, 128)[1]) < 1.5,
     }

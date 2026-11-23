@@ -42,6 +42,13 @@ def main():
     for match in re.finditer(BRITISH, body, re.I):
         if match.group(0).lower() not in ALLOWED_OUR and not match.group(0).lower().endswith(('precise', 'wise')):
             errors.append(f'possible British spelling: {match.group(0)}')
+    for pattern, reason in [(r', not \w+( \w+)?\.', 'an "X, not Y." ending'), (r'\bIt does\.', 'a two-word dramatic sentence'),
+                            (r'several-fold|several times', 'a vague multiplier')]:
+        for match in re.findall(pattern, body):
+            errors.append(f'{reason} in body')
+    therefore = len(re.findall(r'\btherefore\b', body))
+    if therefore > 2:
+        errors.append(f'"therefore" used {therefore} times in the body')
     if 'Author Guidelines' in text:
         errors.append('template text left in the PDF')
     longest = 0

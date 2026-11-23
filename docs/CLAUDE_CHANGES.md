@@ -29,3 +29,5 @@
   al. cited to ICML 2026; the unpublished hyperspectral study removed.
 - Tables set with tabularx at full width.
 - Dataset illustration (Fig. 2) reused from the Backbones paper, frozen through the snapshot.
+- LLM phrasing removed: "X, not Y." endings, "It does.", vague multipliers, filler "therefore"; the layout check now flags
+  these, and the new factual wordings are asserted in the number checker.

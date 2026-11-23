@@ -1,12 +1,10 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-In this paper we asked whether the dependence of the accuracy drop of PTQ on the language, reported in text and speech, has a counterpart across FGIR datasets.
-It does.
+In this paper we asked whether the accuracy drop of PTQ depends on the dataset in FGIR, as it depends on the language in text and speech.
 With the same backbones, strategies and quantizer, the 4-bit relative accuracy drop of the leaf cultivar datasets is \V{relLeaf_w4g128}\%, against \V{relOther_w4g128}\% for the other datasets (RQ1).
 The accuracy before quantization is the dataset property most associated with the drop, while the number of classes and the number of training images are not (RQ2).
-The drop measured on common FGIR benchmarks therefore underestimates the drop on datasets with low accuracy, such as leaf cultivars, which need one more bit or smaller groups.
+Results on common FGIR benchmarks thus underestimate the drop on low-accuracy datasets such as leaf cultivars, which need one more bit or smaller groups.
 
 In future work, we will extend the evaluation beyond weight-only HQQ to other PTQ methods and to quantized activations, and from Base-size transformers to larger backbones with several checkpoints per dataset.
-The five leaf datasets also combine leaf images with low accuracy before quantization.
-We will therefore add leaf datasets with high accuracy and low-accuracy datasets from other domains, to separate the effect of the image domain from that of the accuracy before quantization.
+To separate the image domain from the accuracy before quantization, we will also add high-accuracy leaf datasets and low-accuracy datasets of other domains.

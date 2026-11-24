@@ -181,3 +181,10 @@
   became "Figure 3 shows, at W3/G128, the share of correct images...". The bold answer in Sec. 3.2 reworded to avoid
   a one-word last line.
 - Commits bb18757..644ac79 included one built with a failing layout check; fixed here.
+
+## 2026-11-24: v4, round 14: fine-tuned backbones only in the appendix
+
+- Setup no longer mentions the fine-tuned checkpoints, and contribution 1 no longer says "frozen or fine-tuned"; the
+  main text does not discuss them. Appendix A introduces them itself.
+- Future work said "measure the margins at 4 bits"; margins are measured before quantization, so it now says "measure
+  at 4 bits which images quantization turns wrong".

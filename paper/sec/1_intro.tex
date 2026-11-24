@@ -40,7 +40,7 @@ This leads us to ask \textbf{RQ2: why does the same quantized backbone cost more
 
 Our contributions are as follows:
 \begin{enumerate}
-  \item We show that the accuracy drop of a shared quantized backbone depends on the dataset (RQ1), since the leaf datasets drop more than the other datasets with every backbone, frozen or fine-tuned.
+  \item We show that the accuracy drop of a shared quantized backbone depends on the dataset (RQ1), with the leaf datasets dropping most with each backbone.
   \item We show that the accuracy before quantization orders the drop across datasets (RQ2), because datasets with low accuracy have more correct images with a small margin between their two highest class scores, which quantization turns wrong more often.
   \item We show that the leaf datasets need one or two more bits than the other datasets for the same drop, so a bit width chosen on the other datasets, which include the common FGIR benchmarks, underestimates their drop.
 \end{enumerate}

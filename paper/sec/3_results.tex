@@ -45,7 +45,7 @@ For ViT-B/16 and Swin-B, this share falls steadily as the margin grows, from mor
 BEiTv2-B drops heavily at 3 bits, so it turns most correct images wrong at every margin.
 Datasets with low accuracy before quantization have a larger share of correct images with a margin below 0.5.
 The Margin column of \cref{tab:backbones} shows that this relation is strong for every backbone.
-\textbf{The same quantized backbone costs more accuracy on datasets with low accuracy before quantization, because a larger share of their correct images has a small margin.}
+\textbf{The same quantized backbone costs more accuracy on datasets with low accuracy before quantization, because more of their correct images have a small margin between the two highest class scores.}
 
 The margin does not explain the whole difference between the leaf and the other datasets.
 At equal margin, leaf images are turned wrong more often than other images, which suggests that the quantized backbone also perturbs their class scores more.

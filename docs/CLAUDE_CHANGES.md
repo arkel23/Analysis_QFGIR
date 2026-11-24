@@ -172,3 +172,12 @@
   with a classifier per dataset. The abstract now names both and says the earlier cross-dataset comparison used
   per-dataset fine-tuned models; the introduction says the same of Özdemir et al. ("There, each dataset had its own
   fine-tuned model").
+
+## 2026-11-24: v4, round 13: internal-audit sentences removed
+
+- Removed the checkpoint-identity sentence from Setup ("We checked that the backbone weights of every frozen
+  checkpoint equal the pretrained weights..."); the fact stays in FINDINGS.
+- "We saved the prediction of every test image at W3/G128, the only configuration with per-image predictions"
+  became "Figure 3 shows, at W3/G128, the share of correct images...". The bold answer in Sec. 3.2 reworded to avoid
+  a one-word last line.
+- Commits bb18757..644ac79 included one built with a failing layout check; fixed here.

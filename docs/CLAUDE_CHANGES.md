@@ -118,3 +118,12 @@
   full Tab. 2 caption kept at the author's request.
 - The layout scan now follows lines across PDF text blocks within a column, since a bold run is its own block. On
   the same PDF the old scan found no short endings and the new one found the two that existed.
+
+## 2026-11-24: v10, house plotting style and captions
+
+- `figures.py` restyled after the sibling repos' convention (BackbonesAnalysis `plot_feature_metrics.py` `style()` and
+  `save()`): seaborn whitegrid, colorblind palette, serif Times-like fonts with STIX math, grid 0.5, despined top and
+  right, dpi 300, tight bounding box, a 5 x 3 in canvas scaled to the column. seaborn 0.13.2 pinned.
+- Fig. 1 caption names both groups ("five datasets of soybean and cotton leaf cultivars", "the twelve other datasets of
+  Tab. 1"); the "not shown" notes of Fig. 1 and Fig. 3 removed at the author's request.
+- "As with vision foundation models" removed from the introduction; the term remains only in future work.

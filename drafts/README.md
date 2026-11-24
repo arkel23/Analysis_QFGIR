@@ -12,3 +12,4 @@
 | `main_v7.pdf` | 6 (3 body pages and part of page 4, appendix on page 6) | writing-rules pass: margin paragraph without quoted rates, Margin column in Tab. 2, one name for the margin, referents named, colon chains split, grid sentence matched to what is reported |
 | `main_v8.pdf` | 6 (3 body pages and part of page 4, appendix on page 6) | Results and Appendix A rewritten with one highlight per paragraph, the rest read from the tables |
 | `main_v9.pdf` | 6 (3 body pages and part of page 4, appendix on page 6) | abstract at 177 words; long ", and" sentences split; "leaf datasets" declared; "downstream" removed |
+| `main_v10.pdf` | 6 (3 body pages and part of page 4, appendix on page 6) | figures in the house plotting style (seaborn whitegrid, colorblind, serif); Fig. 1 caption names both groups; "not shown" notes and the foundation-model clause in the introduction removed |

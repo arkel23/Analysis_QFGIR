@@ -63,3 +63,16 @@
 - Sec. 3.2 again notes the machine-translation parallel (lower baseline, larger degradation).
 - A misread in between started a revert to v2; it was never committed and sits in `git stash` as
   "v2-rebuild detour, not wanted".
+
+## 2026-11-24: v5, theme consistency pass
+
+- Author's choices: "vision foundation model" only for the practice of frozen use (with DINOv2) and for future
+  work, the backbones stay "pretrained backbones"; the title names the FGIR datasets and PTQ, without the frozen
+  backbone, since the appendix covers fine-tuned backbones too.
+- Consistency edits: the motivation paragraph ordered languages → same-model point → vision → own model per
+  dataset → frozen backbone ("removes most of this difference", since the classifier differs); the repeated
+  identical-weights sentence cut from the third intro paragraph; "common FGIR benchmarks" tied to the other
+  datasets wherever the bit-width consequence appears; Sec. 3.1 says the larger relative drop "is not only an
+  effect of dividing by a low accuracy", so it no longer reads against Sec. 3.2; the machine-translation sentence
+  moved next to the accuracy correlations; the equal-margin inference softened to "suggests"; the abstract states
+  why the dataset question is open in vision.

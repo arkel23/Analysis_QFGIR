@@ -1,8 +1,9 @@
 \begin{abstract}
 Fine-grained image recognition (FGIR) distinguishes visually similar subcategories, such as bird species or plant cultivars.
-A common way to employ a pretrained backbone for FGIR is to freeze it and train only a classifier for each dataset, so that one backbone serves many datasets.
+As with vision foundation models in general, a pretrained backbone for FGIR is often employed frozen, with only a classifier trained for each dataset, so that one backbone serves many datasets.
 Post-training quantization (PTQ) makes this backbone cheaper to store and run, and the quantized backbone is then shared by every dataset as well.
-In text and speech, the accuracy cost of quantization differs between languages, but it is unclear whether it differs between the datasets that share one quantized vision backbone.
+In text and speech, the accuracy cost of quantization differs between languages for the same quantized model.
+In vision, each dataset usually has its own fine-tuned model, so it is unclear whether the cost differs between datasets when the quantized backbone is the same.
 We quantize three frozen backbones with half-quadratic quantization (HQQ) and evaluate them on \V{nDatasets} FGIR datasets.
 Although the quantized weights are the same for every dataset, the accuracy drop is not.
 At 4 bits, the \V{nLeaf} leaf cultivar datasets drop \V{relLeafMin}--\V{relLeafMax}\% of their accuracy depending on the backbone, against \V{relOtherMin}--\V{relOtherMax}\% for the other datasets.

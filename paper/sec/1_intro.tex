@@ -2,7 +2,8 @@
 \label{sec:intro}
 
 Fine-grained image recognition (FGIR) distinguishes visually similar subcategories, such as bird species, car models or plant cultivars~\cite{wah2011cub,krause2013cars,yu2021benchmark}.
-FGIR systems employ large pretrained backbones~\cite{rios2026largescale}, and a common way to use such a backbone is to keep it frozen and train only a small classifier for each dataset~\cite{oquab2024dinov2}.
+FGIR systems employ large pretrained backbones~\cite{rios2026largescale}.
+As with vision foundation models~\cite{oquab2024dinov2}, a common way to use such a backbone is to keep it frozen and train only a small classifier for each dataset.
 One backbone then serves many datasets.
 Post-training quantization (PTQ) makes this backbone cheaper to store and run by storing its weights with fewer bits, without retraining~\cite{gholami2021survey}, and the quantized backbone is again shared by every dataset.
 
@@ -22,14 +23,13 @@ Post-training quantization (PTQ) makes this backbone cheaper to store and run by
 
 However, the accuracy that quantization costs is not the same for all data.
 In text and speech, quantization costs more accuracy on some languages than on others, and low-resource languages are the most affected~\cite{marchisio2024how,marie2025uneven,ferraz2024efficient,rios_evaluating_2026}.
+Since these studies evaluate one quantized model on every language, the difference in the drop comes from the data.
 In vision, the drop has been shown to differ between classes~\cite{yuan2023benchmarking,liu2025unfairness} and between medical imaging datasets~\cite{ozdemir2026bridging}.
-In these language studies, one quantized model is evaluated on every language, so the difference in the drop comes from the data.
-In vision, each dataset is usually served by its own fine-tuned model, so a difference between datasets can also come from the model.
-A frozen backbone removes this difference, since its quantized weights are the same for every dataset.
+When the drop is compared across datasets, each dataset usually has its own fine-tuned model, so a difference in the drop can also come from the model.
+A frozen backbone removes most of this difference: its quantized weights are the same for every dataset, and only a small classifier differs.
 This leads us to ask \textbf{RQ1: when one quantized backbone is shared by many FGIR datasets, does its accuracy drop depend on the dataset?}
 
 To answer it, we quantize frozen-backbone checkpoints from a prior FGIR study~\cite{rios2026largescale}, which trained a classifier on each of three pretrained backbones for \V{nDatasets} datasets.
-Because the backbone was not trained, its quantized weights are the same for every dataset, and only the classifier differs.
 \Cref{fig:teaser} shows that the drop nonetheless differs widely between datasets: at 4 bits, every one of the \V{nLeaf} leaf cultivar datasets drops more than every other dataset, with each backbone.
 The leaf datasets also start from the lowest accuracy before quantization, \V{fpLeaf}\% on average against \V{fpOther}\% for the other datasets.
 Since the quantized weights do not change, the difference must come from the data and from the classifier trained on it.
@@ -39,5 +39,5 @@ Our contributions are as follows:
 \begin{enumerate}
   \item We show that the accuracy drop of a shared quantized backbone depends on the downstream dataset (RQ1): the leaf datasets drop more than the others with every backbone, frozen or fine-tuned.
   \item We show that the accuracy before quantization orders the drop across datasets (RQ2), because datasets with low accuracy have more correct images whose two highest class scores are close, and quantization turns these images wrong more often.
-  \item We show that the leaf datasets need one or two more bits than the other datasets for the same drop, so a bit width chosen on common FGIR benchmarks underestimates their drop.
+  \item We show that the leaf datasets need one or two more bits than the other datasets for the same drop, so a bit width chosen on the other datasets, which include the common FGIR benchmarks, underestimates their drop.
 \end{enumerate}

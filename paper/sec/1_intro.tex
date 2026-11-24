@@ -5,7 +5,8 @@ Fine-grained image recognition (FGIR) distinguishes visually similar subcategori
 FGIR systems employ large pretrained backbones~\cite{rios2026largescale}.
 As with vision foundation models~\cite{oquab2024dinov2}, a common way to use such a backbone is to keep it frozen and train only a small classifier for each dataset.
 One backbone then serves many datasets.
-Post-training quantization (PTQ) makes this backbone cheaper to store and run by storing its weights with fewer bits, without retraining~\cite{gholami2021survey}, and the quantized backbone is again shared by every dataset.
+Post-training quantization (PTQ) makes this backbone cheaper to store and run by storing its weights with fewer bits, without retraining~\cite{gholami2021survey}.
+The quantized backbone is then shared by every dataset.
 
 \begin{figure}[t]
   \centering
@@ -22,7 +23,8 @@ Post-training quantization (PTQ) makes this backbone cheaper to store and run by
 \end{figure*}
 
 However, the accuracy drop from quantization is not the same for all data.
-In text and speech, quantization costs more accuracy on some languages than on others, and low-resource languages are the most affected~\cite{marchisio2024how,marie2025uneven,ferraz2024efficient,rios_evaluating_2026}.
+In text and speech, quantization costs more accuracy on some languages than on others.
+Low-resource languages are the most affected~\cite{marchisio2024how,marie2025uneven,ferraz2024efficient,rios_evaluating_2026}.
 Since these studies evaluate one quantized model on every language, the difference in the drop comes from the data.
 In vision, the drop has been shown to differ between classes~\cite{yuan2023benchmarking,liu2025unfairness} and between medical imaging datasets~\cite{ozdemir2026bridging}.
 When the drop is compared across datasets, each dataset often has its own fine-tuned model~\cite{rios2026largescale}, so a difference in the drop can also come from the model.
@@ -39,7 +41,7 @@ This leads us to ask \textbf{RQ2: why does the same quantized backbone cost more
 
 Our contributions are as follows:
 \begin{enumerate}
-  \item We show that the accuracy drop of a shared quantized backbone depends on the downstream dataset (RQ1): the leaf datasets drop more than the others with every backbone, frozen or fine-tuned.
+  \item We show that the accuracy drop of a shared quantized backbone depends on the dataset (RQ1), since the leaf datasets drop more than the other datasets with every backbone, frozen or fine-tuned.
   \item We show that the accuracy before quantization orders the drop across datasets (RQ2), because datasets with low accuracy have more correct images with a small margin between their two highest class scores, which quantization turns wrong more often.
   \item We show that the leaf datasets need one or two more bits than the other datasets for the same drop, so a bit width chosen on the other datasets, which include the common FGIR benchmarks, underestimates their drop.
 \end{enumerate}

@@ -26,13 +26,20 @@ def short_endings(last_page):
                           capture_output=True, text=True, check=True).stdout
     found = []
     for page, body in enumerate(html.split('<page ')[1:], 1):
+        middle = float(re.match(r'\s*width="([\d.]+)"', body).group(1)) / 2
+        lines = []
+        # A bold run is its own block, so a paragraph is followed line by line across blocks within a column.
         for block in re.findall(r'<block[^>]*>(.*?)</block>', body, re.S):
-            lines = [re.findall(r'>([^<]+)</word>', line) for line in re.findall(r'<line[^>]*>(.*?)</line>', block, re.S)]
-            lines = [line for line in lines if line]
-            if len(lines) < 2 or lines[0][0] in ('Figure', 'Table') or len(lines[-2]) < 6:
-                continue
-            if len(lines[-1]) <= 2 and lines[-1][-1].endswith('.'):
-                found.append((page, ' '.join(lines[-1])))
+            rows = re.findall(r'<line xMin="([\d.]+)" yMin="([\d.]+)"[^>]*>(.*?)</line>', block, re.S)
+            rows = [(float(x) > middle, float(y), re.findall(r'>([^<]+)</word>', words)) for x, y, words in rows]
+            rows = [row for row in rows if row[2] and not all(w.isdigit() for w in row[2])]
+            if rows and rows[0][2][0] not in ('Figure', 'Table'):
+                lines += rows
+        lines.sort()
+        for (column, y, words), (prev_column, prev_y, prev_words) in zip(lines[1:], lines):
+            if (column == prev_column and y - prev_y < 15 and len(prev_words) >= 6 and len(words) <= 2
+                    and words[-1].endswith('.')):
+                found.append((page, ' '.join(words)))
     return found
 
 

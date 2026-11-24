@@ -1,12 +1,11 @@
 \begin{abstract}
 Fine-grained image recognition (FGIR) distinguishes visually similar subcategories, such as bird species or plant cultivars.
 A pretrained backbone for FGIR is often employed frozen, with only a classifier trained for each dataset, so that one backbone serves many datasets.
-Post-training quantization (PTQ) makes this backbone cheaper to store and run, and the quantized backbone is then shared by every dataset as well.
+Post-training quantization (PTQ) makes this backbone cheaper to store and run.
 In text and speech, the accuracy drop from quantization differs between languages for the same quantized model.
 In vision, each dataset often has its own fine-tuned model, so it is unclear whether the drop differs between datasets when the quantized backbone is the same.
 We quantize three frozen backbones with half-quadratic quantization (HQQ) and evaluate them on \V{nDatasets} FGIR datasets.
-Although the quantized weights are the same for every dataset, the accuracy drop is not.
-At 4 bits, the \V{nLeaf} leaf cultivar datasets drop \V{relLeafMin}--\V{relLeafMax}\% of their accuracy depending on the backbone, against \V{relOtherMin}--\V{relOtherMax}\% for the other datasets.
-The accuracy before quantization orders this drop, because datasets with low accuracy have more correct images with a small margin between their two highest class scores, and quantization turns these images wrong more often.
+At 4 bits, the \V{nLeaf} leaf cultivar datasets drop \V{relLeafMin}--\V{relLeafMax}\% of their accuracy on average, depending on the backbone, against \V{relOtherMin}--\V{relOtherMax}\% for the other datasets.
+The accuracy before quantization orders this drop, because datasets with low accuracy have more correct images with a small margin between their two highest class scores.
 The bit width of a shared backbone should therefore be chosen on the datasets it serves.
 \end{abstract}

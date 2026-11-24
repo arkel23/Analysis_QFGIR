@@ -108,3 +108,13 @@
 - Results paragraphs now hold 4, 0, 2, 1 and 0 values (median 1, 1.2 per 100 words).
 - A draft sentence said all drops become negligible from 6 bits; single datasets still move by up to 11.9% (a gain
   on SoyLocal with BEiTv2-B), so the text states the group means instead.
+
+## 2026-11-24: v9, abstract and sentence joins
+
+- Abstract cut from 210 to 177 words without dropping a finding; "on average" names the group means.
+- Long sentences joining two independent clauses with ", and" or ", while" split into two sentences (14 places);
+  "so" and "because" links kept.
+- "Leaf datasets" declared as the short form in Setup; "downstream" removed. The verb "cost more accuracy" and the
+  full Tab. 2 caption kept at the author's request.
+- The layout scan now follows lines across PDF text blocks within a column, since a bold run is its own block. On
+  the same PDF the old scan found no short endings and the new one found the two that existed.

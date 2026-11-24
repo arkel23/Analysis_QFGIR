@@ -5,13 +5,15 @@
 
 \paragraph{Datasets.}
 We use the \V{nDatasets} FGIR datasets shown in \cref{fig:datasets} and listed in \cref{tab:datasets}.
-Five of them come from a benchmark of leaf images of soybean and cotton cultivars~\cite{yu2021benchmark}, and we call them the leaf cultivar datasets.
+Five of them come from a benchmark of leaf images of soybean and cotton cultivars~\cite{yu2021benchmark}.
+We call them the leaf cultivar datasets, or leaf datasets for short.
 The other \V{nOther} datasets cover aircraft~\cite{maji2013fine}, cars~\cite{krause2013cars}, birds~\cite{wah2011cub,vanhorn2015nabirds}, dogs~\cite{khosla2011dogs}, pets~\cite{parkhi2012pets}, flowers~\cite{nilsback2008flowers}, food~\cite{bossard2014food}, natural species~\cite{vanhorn2018inat}, anime characters~\cite{rios2021dafre,oneill2018tagged}, and vegetables and fruit~\cite{hou2017vegfru}.
 
 \paragraph{Models.}
 We quantize checkpoints from a prior FGIR study~\cite{rios2026largescale} and refer to it for the training details.
 The study used three pretrained backbones, ViT-B/16~\cite{dosovitskiy2021vit}, Swin-B~\cite{liu2021swin} and BEiTv2-B~\cite{peng2022beitv2}, at 224 pixels.
-For each backbone and dataset, it trained only a classifier on top of the frozen backbone, and we call these checkpoints FZ.
+For each backbone and dataset, it trained only a classifier on top of the frozen backbone.
+We call these checkpoints FZ.
 We checked that the backbone weights of every FZ checkpoint equal the pretrained weights, apart from differences below $10^{-4}$ in two weight matrices and the class token of ViT-B/16, which is trained but not quantized.
 The study also fine-tuned the whole backbone for each dataset, and we report those checkpoints in \cref{sec:finetuned}.
 
@@ -21,7 +23,8 @@ HQQ needs no calibration data, so no dataset is favored by the choice of calibra
 It quantizes every linear layer of the backbone, while the classifier and the activations stay in 16-bit floating point (FP16).
 Each row of a weight matrix is split into groups of $g$ consecutive weights that share one scale and one zero point, both stored in FP16.
 Smaller groups approximate the weights more closely, but they increase the effective bits per weight from $b$ to $b + 32/g$.
-We evaluate eight bit widths $b$ from 1 to 8 and four group sizes $g$ from 8 to 512, and we report $g=128$ with 3, 4, 5, 6 and 8 bits.
+We evaluate eight bit widths $b$ from 1 to 8 and four group sizes $g$ from 8 to 512.
+We report $g=128$ with 3, 4, 5, 6 and 8 bits.
 We write W4/G128 for $b=4$ and $g=128$.
 Each quantized model is compared with the same checkpoint in FP16 on the same test images.
 
@@ -34,6 +37,7 @@ For a group of datasets, $a_{\mathrm{FP}}$ and $a_{\mathrm{Q}}$ are the means ov
 \paragraph{Dataset properties.}
 We relate the drop to basic dataset properties: the accuracy before quantization, the number of training images $N$, the number of classes $C$ and the images per class $N/C$.
 We also include the ratio of images to classes, $\mathrm{RIC}=N/C^2=(N/C)\cdot(1/C)$.
-Few images per class and many classes both make a dataset harder to learn, and RIC combines the two in one number.
+Few images per class and many classes both make a dataset harder to learn.
+RIC combines the two in one number.
 It thus tests whether their combination is more associated with the drop than either property alone.
 We measure each association with the Spearman rank correlation $\rho$ over datasets.

@@ -8,6 +8,8 @@ HQQ in FGIR. It replaces the short paper in the sibling repo `quant_analysis`, w
 - `bash plotter.sh` rebuilds everything from `data/` in the `asr` env and TeX Live 2026 (pdflatex only).
 - Modules run from the repo root as `python -m codebase.<stage>.<module>`.
 - `data/` is a frozen snapshot; `claude_process.sh` holds the spent command that made it.
+- Before any quantization experiment, read §1 of `docs/RERUN_PROTOCOL.md` (how TGDA, HQQ and quanto work) and run
+  its pre-flight checks (§2).
 
 ## Paper rules specific to this repo
 

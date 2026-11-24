@@ -198,3 +198,14 @@
 - Round 13 removed the only sentence explaining why Fig. 3 uses W3/G128. Restored as what the analysis needs: "This
   analysis needs the prediction of every test image before and after quantization, which we recorded at W3/G128."
   No 4-bit recompute before submission (author decision).
+
+## 2026-11-24: after submission
+
+- Submitted as v4 to Data4VFM (WACV 2027 workshop); tag `submitted-data4vfm` at ebfde2e.
+- `deprecated/drafts_v4_rounds/` and `deprecated/results_v2/` moved to
+  `/mnt/hdd10tb/edwin/deprecated/analysis_qfgir_20261124/` (both stay in git history).
+- `docs/RERUN_PROTOCOL.md` (draft): how TGDA, HQQ and quanto work, read from the code; pre-flight checks; the
+  `--save_logits` writer to port; the full grid with the six convolutional backbones through quanto. A code-survey
+  claim that the pinned HQQ honors the scale/zero quantization flags was checked and is wrong: `HQQLinear.initialize()`
+  drops them. The stored scale/zero dtype follows the optimizer's device (FP16 on CUDA, FP32 on CPU).
+- NEXT_STEPS reordered: provenance, then the rerun, then the abstract's motivation, then the head experiments.

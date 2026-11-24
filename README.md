@@ -1,7 +1,8 @@
 # Analysis_QFGIR
 
-Analysis repo for a 4-page workshop paper (Data4VFM, WACV 2027) on how the accuracy drop of a quantized, frozen
-vision backbone depends on the downstream fine-grained dataset. Three pretrained backbones (ViT-B/16, Swin-B,
+Analysis repo for a 4-page workshop paper, "How Does the Dataset Affect Post-Training Quantization in Fine-Grained
+Image Recognition?" (Data4VFM, WACV 2027; submitted 2026-11-24 as v4), on how the accuracy drop of a quantized,
+frozen vision backbone depends on the fine-grained dataset. Three pretrained backbones (ViT-B/16, Swin-B,
 BEiTv2-B), each with a classifier trained per dataset on top of the frozen backbone (FZ) for 17 FGIR datasets,
 are quantized with HQQ at 8 bit widths and 4 group sizes. The quantized backbone is the same for every dataset,
 yet the five leaf cultivar datasets drop an order of magnitude more than the other twelve. Accuracy before
@@ -34,5 +35,5 @@ provenance check, the layout check and the checker's negative test. `paper/REPRO
 | `paper/` | `main.tex`, `sec/`, the bibliography, the WACV 2027 style files and the generated tables and figures |
 | `drafts/` | one PDF per paper version; `drafts/README.md` lists them |
 | `reviews/` | the author's annotated drafts (v12 of the earlier paper, v2 of this one) and the v1 citation audit |
-| `docs/` | `FINDINGS.md`, `SERIALS.md`, `NEXT_STEPS.md`, `OUTPUTS.md`, `CLAUDE_CHANGES.md`, `SUBMISSION.md` (keywords and TL;DR), `sessions/` |
+| `docs/` | `FINDINGS.md`, `SERIALS.md`, `NEXT_STEPS.md`, `OUTPUTS.md`, `CLAUDE_CHANGES.md`, `SUBMISSION.md` (keywords and TL;DR), `RERUN_PROTOCOL.md` (draft protocol for redoing the experiments), `sessions/` |
 | `claude_process.sh` | one-off commands, commented out once spent |

@@ -18,8 +18,9 @@ checkpoint has one baseline across its 32 configurations.
   trained per dataset, but it is not a linear layer, and HQQ quantizes linear layers only.
 
 **Quantization path.** Every serial ran `hqq==0.2.8.post1`. It ignores the `quant_zero` and `quant_scale` flags
-that the evaluation code passes, and the console logs confirm it. Scale and zero point are stored in FP16 per
-group, so a weight costs b + 32/g bits. The logs show 72 (ViT-B/16), 99 (Swin-B) and 48 (BEiTv2-B) linear layers
+that the evaluation code passes, and the console logs confirm it. Its default optimizer keeps the scale and zero
+point in FP16 on CUDA and FP32 on CPU (`optimize.py` l.231), so GPU runs cost b + 32/g bits per weight; the stored
+dtype was not recorded per run (`docs/RERUN_PROTOCOL.md` §1, §2). The logs show 72 (ViT-B/16), 99 (Swin-B) and 48 (BEiTv2-B) linear layers
 quantized, with only the classifier excluded. The evaluation code is nine commits in the `tonyhsu0110/TGDA` and
 `lilil0724/TGDA` forks, not `projects/TGDA`.
 

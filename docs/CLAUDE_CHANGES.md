@@ -143,6 +143,7 @@
   pretrained on ImageNet-22K) and the Backbones study. "These backbones are generic feature extractors that can be
   employed frozen…" now cites DINO, DINOv2, Battle of the Backbones and Prompt-CAM (CVPR 2025, "the whole ViT is
   frozen"). Each claim was read in the paper itself; FGIR papers come from Survey_FGIR (TRENDS.md finding 6).
-- IELT was considered and left out: no local PDF to confirm its pretraining. The Backbones bib's TransFG entry has a
-  wrong venue ("First MiniCon Conference"); the entry here is built from the AAAI-22 PDF (pages 852–860).
+- IELT was considered and left out: no local PDF to confirm its pretraining. The TransFG entry in the ILA_SAW, TGDA and ICASSP25
+  CLCA bibs has a wrong venue ("First MiniCon Conference"); the entry here is built from the AAAI-22 PDF (pages
+  852–860).
 - The short-ending scan stops at the References heading; reference entries are not paragraphs.

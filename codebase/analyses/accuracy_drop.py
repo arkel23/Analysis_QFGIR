@@ -93,6 +93,15 @@ def small_share(damage, grid):
     return share.merge(fp, on=['dataset', 'model', 'strategy'], validate='one_to_one')
 
 
+def share_correlations(shares):
+    """Per frozen backbone: Spearman rho of FP16 top-1 with the small-margin share over the datasets."""
+    rows = []
+    for model, part in shares[shares.strategy == MAIN].groupby('model'):
+        rho, p = spearmanr(part.fp, part.share)
+        rows.append({'model': model, 'n': len(part), 'rho': rho, 'p': p})
+    return pd.DataFrame(rows)
+
+
 def bits_needed(grps, model):
     """Fewest bits at group size 128 with which the leaf drop is at most the other datasets' drop at W4/G128."""
     g = grps[(grps.strategy == MAIN) & (grps.model == model) & (grps.gs == HEADLINE[1])]
@@ -131,15 +140,6 @@ def numbers(grid, grps, corr, rates, shares):
     put('bitsLeafMin', min(needed), 0)
     put('bitsLeafMax', max(needed), 0)
 
-    r = rates[(rates.strategy == MAIN) & (rates.group == 'all') & (rates.model != 'beitv2_base_patch16_224_in22k')]
-    put('dmgSmallMin', r[r.margin_low == MARGIN_BINS[0]].rate.min(), 1)
-    put('dmgSmallMax', r[r.margin_low == MARGIN_BINS[0]].rate.max(), 1)
-    put('dmgLargeMax', r[r.margin_low == MARGIN_BINS[-1]].rate.max(), 1)
-
-    s = shares[shares.strategy == MAIN]
-    rho = [spearmanr(part.fp, part.share)[0] for _, part in s.groupby('model')]
-    put('rhoShareMin', min(rho), 2)
-    put('rhoShareMax', max(rho), 2)
 
     put('nFineTunedPairs', len(FINE_TUNED) * len(MODELS), 0)
     c = at(corr[corr.strategy.isin(FINE_TUNED) & (corr.property == 'fp') & (corr.population == 'all')], *HEADLINE)
@@ -163,6 +163,7 @@ def main():
     rates.to_csv(RESULTS / 'margin_rates.csv', index=False)
     shares = small_share(damage, grid)
     shares.to_csv(RESULTS / 'small_margin_share.csv', index=False)
+    share_correlations(shares).to_csv(RESULTS / 'margin_share_rho.csv', index=False)
     numbers(grid, grps, corr, rates, shares).to_csv(RESULTS / 'numbers.csv', index=False)
 
 

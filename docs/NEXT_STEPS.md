@@ -4,10 +4,10 @@ Open items only.
 
 ## Decisions for the author
 
-1. **Writing-rules pass.** A check against `WRITING_RULES.md` found the abstract at 207 words (limit 180), the
-   Tab. 2 caption at 61 words (limit 40), pooled margin rates quoted in Sec. 3.2 that Fig. 3 does not plot, a
-   correlation printed in no table, and smaller wording defects. Proposed fixes, quoted before and after, are in
-   the session report of 2026-11-24 and wait for the author's go.
+1. **Writing-rules items still open.** Items 1 (abstract over 180 words), 10 (colon chain in Sec. 3.1), 11 (Tab. 2
+   caption over 40 words), the verb "cost more accuracy" beside the noun "drop", the short form "leaf datasets",
+   "downstream", and the two-range openers of Sec. 3.1 and 3.2. Before and after for each are in the session
+   report of 2026-11-24.
 2. **Remote.** The repo is local on `main`. Create `github.com/arkel23/Analysis_QFGIR` (private) and push.
 
 ## Items for other repos (not edited from here)

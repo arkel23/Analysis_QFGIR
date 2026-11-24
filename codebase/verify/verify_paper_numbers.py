@@ -127,15 +127,6 @@ def check_macros(D):
         want[f'{key}Min'], want[f'{key}Max'] = r(min(rho), 2), r(max(rho), 2)
     needed = [D.bits_needed('fz', m) for m in BACKBONES.values()]
     want['bitsLeafMin'], want['bitsLeafMax'] = str(int(min(needed))), str(int(max(needed)))
-    small = [D.rates(m)[0].loc[0.0] for m in ('vit_b16', 'swin_base_patch4_window7_224_in22k')]
-    large = [D.rates(m)[0].loc[2.0] for m in ('vit_b16', 'swin_base_patch4_window7_224_in22k')]
-    want['dmgSmallMin'], want['dmgSmallMax'], want['dmgLargeMax'] = r(min(small), 1), r(max(small), 1), r(max(large), 1)
-    share_rho = []
-    for m in BACKBONES.values():
-        fp = D.cell('fz', m, 4.0, 128).fp32_top1
-        share = D.small_share(m)
-        share_rho.append(spearman(fp.loc[sorted(NAMES)], share.loc[sorted(NAMES)])[0])
-    want['rhoShareMin'], want['rhoShareMax'] = r(min(share_rho), 2), r(max(share_rho), 2)
     ft_rho = [spearman(D.cell(s, m, 4.0, 128).fp32_top1, D.drop(s, m, 4.0, 128))[0]
               for s in ('ft', 'cal') for m in BACKBONES.values()]
     want['rhoFtMin'], want['rhoFtMax'] = r(min(ft_rho), 2), r(max(ft_rho), 2)
@@ -186,6 +177,7 @@ def check_tables(D):
         want = [cells[0], r(leaf[0], 1), r(oth[0], 1), r(leaf[1], 1), r(oth[1], 1), r(leaf[2], 1), r(oth[2], 1),
                 rho_text(fp, drop), rho_text(fp.loc[other], drop.loc[other])]
         want += [rho_text(D.prop(p).loc[drop.index], drop) for p in ('num_train', 'classes', 'ipc', 'ric')]
+        want += [rho_text(fp.loc[sorted(NAMES)], D.small_share(m).loc[sorted(NAMES)])]
         want += [f'{D.bits_needed("fz", m):g}']
         expect(f'tab_backbones {cells[0]}', cells, want)
         seen += 1
@@ -237,6 +229,11 @@ def check_claims(D):
         oth, _ = D.rates(m, 'other')
         shared = n_leaf[n_leaf >= 30].index
         claims[f'{label}: at equal margin, leaf images turned wrong more often'] = bool((leaf[shared] > oth[shared]).all())
+        for group in ('leaf', 'other'):
+            rate, n = D.rates(m, group)
+            claims[f'{label} {group}: more than half turned wrong below a margin of 0.25'] = rate.loc[0.0] > 50
+            claims[f'{label} {group}: almost none (< 1%) turned wrong above a margin of 2'] = (
+                n.loc[2.0] < 30 or rate.loc[2.0] < 1)
     claims['BEiTv2-B: leaf damage saturated at W3/G128 (>= 95% in every range with 30 images)'] = bool(
         (D.rates(BACKBONES['BEiTv2-B'], 'leaf')[0][D.rates(BACKBONES['BEiTv2-B'], 'leaf')[1] >= 30] >= 95).all())
     for label, m in BACKBONES.items():

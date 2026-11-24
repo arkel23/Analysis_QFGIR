@@ -82,3 +82,18 @@
 - "As with vision foundation models in general" removed from the abstract at the author's request.
 - The author's annotated v2 moved from the repo root to `reviews/main_v2_annotated.pdf` and tracked. The stash
   holding the abandoned v2-revert was dropped.
+
+## 2026-11-24: v7, writing-rules pass
+
+- Applied the author's approved items: "accuracy cost" nouns replaced by "accuracy drop"; "often" with the Backbones
+  citation for the own-model-per-dataset claim; referents named; colon chains split; aggregation named for the
+  averages; Sec. 3.1 opens with its question; grid sentence reports g = 128 with 3, 4, 5, 6 and 8 bits; the
+  1.58-bit explanation removed; CAL colon split in the appendix.
+- Margin: one name and one definition (class scores, logits as a reminder); "decision between two classes" and
+  "class boundary" replaced; the margin paragraph quotes no rates and points to Fig. 3 and a new Margin column in
+  Tab. 2 (ρ of FP16 top-1 with the share of correct images with a margin below 0.5). The five margin macros were
+  removed and their statements became checker claims (58 claims).
+- Number density per results paragraph measured against Marchisio 2024, Marie & Fujita 2025, Yuan 2023 and Liu
+  2025 (decimal and percent values in results-section prose): this paper went from a median of 4 to 0 values per
+  paragraph, 2.6 to 1.3 per 100 words.
+- The layout scan missed a one-word last line ending a bold sentence; caught by reading the render.

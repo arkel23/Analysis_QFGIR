@@ -72,8 +72,8 @@ the 12 other datasets only FP16 top-1 is significant. RIC is stronger than N/C o
 W3/G128 FP16 top-1 gives −0.89 to −0.97 over 17 and −0.83 to −0.95 over 12 (not printed). Within the five
 leaf datasets ρ is −0.1 to −0.3 at W4.
 
-**Margin (paper, Fig. 3).** The margin is the difference between the two highest logits divided by the standard
-deviation of the image's logits, in FP16. Share of baseline-correct images that W3/G128 turns wrong, per margin
+**Margin (paper, Fig. 3 and the Margin column of Tab. 2).** The margin is the difference between the two highest
+class scores (logits) divided by the standard deviation of the image's class scores, in FP16. Share of baseline-correct images that W3/G128 turns wrong, per margin
 range, under FZ:
 
 | Margin | ViT leaf | ViT other | Swin leaf | Swin other | BEiT leaf | BEiT other |
@@ -86,7 +86,7 @@ range, under FZ:
 
 Pooled over both groups, ViT-B/16 and Swin-B fall from 56.2 and 59.8% below 0.25 to 0.7 and 0.6% above 2. At
 equal margin the leaf images are turned wrong more often for every backbone. Over the 17 datasets, the share of
-correct images with a margin below 0.5 correlates with FP16 top-1 at ρ −0.95 to −0.97 per backbone; it is
+correct images with a margin below 0.5 correlates with FP16 top-1 at ρ −0.95 (ViT), −0.97 (Swin) and −0.96 (BEiT); it is
 51–85% on the leaf datasets and 0.1–69% on the others. The per-image data exist at W3/G128 only.
 
 **Fine-tuned backbones (paper, Appendix A, Tab. 3).** At W4/G128 the leaf datasets drop more than the others in
@@ -100,13 +100,13 @@ dataset. Fig. 3: the margin table above, ranges with fewer than 30 images left o
 
 ## `codebase.build.build_numbers`
 
-Writes 23 macros, Tab. 1 (per dataset under FZ), Tab. 2 (per backbone under FZ: group means, property
+Writes 18 macros, Tab. 1 (per dataset under FZ), Tab. 2 (per backbone under FZ: group means, property
 correlations, bits needed) and Tab. 3 (FT and CAL, in the appendix).
 
 ## `codebase.verify.*` and `verify_checker_negative.sh`
 
 The number checker re-derives every macro and table cell from `data/`, fails on unprinted macros and hand-typed
-numbers in prose, and asserts 50 qualitative claims the prose makes in place of a number. Provenance: 145 of 145
+numbers in prose, and asserts 58 qualitative claims the prose makes in place of a number. Provenance: 145 of 145
 stored checkpoint accuracies equal a stage-2 run of the Backbones study (W&B `nycu_pcs/Backbones`) with the same
 dataset, backbone and strategy within 0.01; 8 checkpoints have no stored accuracy. The 153 W3/G128 export runs
 behind the margin counts reproduce the grid's FP16 and W3/G128 accuracies within 0.2 points or one test image

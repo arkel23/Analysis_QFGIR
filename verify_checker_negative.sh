@@ -60,7 +60,7 @@ assert hit.sum() == 17 * 3
 damage.loc[hit, 'n_damaged'] = 0
 damage.to_csv('data/margin_damage.csv', index=False)
 PY
-expect_red "the margin counts behind the margin macros changed"
+expect_red "the margin counts behind the margin column and claims changed"
 
 python -m codebase.verify.verify_paper_numbers > /dev/null
 [ "$SUMS" = "$(sha256sum $FILES)" ]

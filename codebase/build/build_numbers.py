@@ -85,6 +85,7 @@ def summary_rows(strategies, with_properties):
     corr = corr[(corr.bits == HEADLINE[0]) & (corr.gs == HEADLINE[1])].set_index(
         ['strategy', 'model', 'population', 'property'])
     allg = pd.read_csv(RESULTS / 'groups.csv')
+    share = pd.read_csv(RESULTS / 'margin_share_rho.csv').set_index('model')
     rows = []
     for strategy in strategies:
         for model, label in MODELS.items():
@@ -97,6 +98,7 @@ def summary_rows(strategies, with_properties):
             if with_properties:
                 cells += [rho_cell(c.rho['other', 'fp'], c.p['other', 'fp'])]
                 cells += [rho_cell(c.rho['all', prop], c.p['all', prop]) for prop in PROPERTY_ORDER]
+                cells += [rho_cell(share.rho[model], share.p[model])]
                 leaf = allg[(allg.strategy == strategy) & (allg.model == model) & (allg.gs == HEADLINE[1])
                             & (allg.group == 'leaf')].set_index('bits').rel
                 target = g.rel['other']
@@ -109,15 +111,15 @@ def write_backbones():
     body = summary_rows([MAIN], with_properties=True)
     (TABLES / 'tab_backbones.tex').write_text(f"""\\begin{{table*}}[t]
 \\centering
-\\caption{{Frozen backbones at W4/G128: top-1 before quantization (FP16, \\%), relative and absolute drop of the leaf (L) and other (O) datasets, Spearman $\\rho$ between each dataset property and the relative drop over all 17 datasets or the 12 other datasets (bold: $p<0.05$), and the fewest bits with which the leaf datasets drop no more than the other datasets at 4 bits.}}
+\\caption{{Frozen backbones at W4/G128: top-1 before quantization (FP16, \\%), relative and absolute drop of the leaf (L) and other (O) datasets, Spearman $\\rho$ between each dataset property and the relative drop over all 17 datasets or the 12 other datasets, $\\rho$ between FP16 top-1 and the share of correct images with a margin below 0.5 at W3/G128 (Margin; bold: $p<0.05$), and the fewest bits with which the leaf datasets drop no more than the other datasets at 4 bits.}}
 \\label{{tab:backbones}}
 \\footnotesize
 \\setlength{{\\tabcolsep}}{{3pt}}
-\\begin{{tabularx}}{{\\textwidth}}{{lRRRRRRRRRRRRR}}
+\\begin{{tabularx}}{{\\textwidth}}{{lRRRRRRRRRRRRRR}}
 \\toprule
- & \\multicolumn{{2}}{{c}}{{FP16}} & \\multicolumn{{2}}{{c}}{{Rel. drop $\\downarrow$}} & \\multicolumn{{2}}{{c}}{{Abs. drop $\\downarrow$}} & \\multicolumn{{6}}{{c}}{{$\\rho$ with the relative drop}} & \\\\
+ & \\multicolumn{{2}}{{c}}{{FP16}} & \\multicolumn{{2}}{{c}}{{Rel. drop $\\downarrow$}} & \\multicolumn{{2}}{{c}}{{Abs. drop $\\downarrow$}} & \\multicolumn{{6}}{{c}}{{$\\rho$ with the relative drop}} & & \\\\
 \\cmidrule(lr){{2-3}}\\cmidrule(lr){{4-5}}\\cmidrule(lr){{6-7}}\\cmidrule(lr){{8-13}}
-Backbone & L & O & L & O & L & O & FP16 & FP16 (12) & $N$ & $C$ & $N/C$ & RIC & Bits \\\\
+Backbone & L & O & L & O & L & O & FP16 & FP16 (12) & $N$ & $C$ & $N/C$ & RIC & Margin & Bits \\\\
 \\midrule
 {body}
 \\bottomrule

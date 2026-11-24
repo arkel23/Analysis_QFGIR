@@ -21,23 +21,25 @@ Post-training quantization (PTQ) makes this backbone cheaper to store and run by
   \label{fig:datasets}
 \end{figure*}
 
-However, the accuracy that quantization costs is not the same for all data.
+However, the accuracy drop from quantization is not the same for all data.
 In text and speech, quantization costs more accuracy on some languages than on others, and low-resource languages are the most affected~\cite{marchisio2024how,marie2025uneven,ferraz2024efficient,rios_evaluating_2026}.
 Since these studies evaluate one quantized model on every language, the difference in the drop comes from the data.
 In vision, the drop has been shown to differ between classes~\cite{yuan2023benchmarking,liu2025unfairness} and between medical imaging datasets~\cite{ozdemir2026bridging}.
-When the drop is compared across datasets, each dataset usually has its own fine-tuned model, so a difference in the drop can also come from the model.
-A frozen backbone removes most of this difference: its quantized weights are the same for every dataset, and only a small classifier differs.
+When the drop is compared across datasets, each dataset often has its own fine-tuned model~\cite{rios2026largescale}, so a difference in the drop can also come from the model.
+A frozen backbone removes most of the difference between the models.
+Its quantized weights are the same for every dataset, and only a small classifier differs.
 This leads us to ask \textbf{RQ1: when one quantized backbone is shared by many FGIR datasets, does its accuracy drop depend on the dataset?}
 
 To answer it, we quantize frozen-backbone checkpoints from a prior FGIR study~\cite{rios2026largescale}, which trained a classifier on each of three pretrained backbones for \V{nDatasets} datasets.
-\Cref{fig:teaser} shows that the drop nonetheless differs widely between datasets: at 4 bits, every one of the \V{nLeaf} leaf cultivar datasets drops more than every other dataset, with each backbone.
-The leaf datasets also start from the lowest accuracy before quantization, \V{fpLeaf}\% on average against \V{fpOther}\% for the other datasets.
-Since the quantized weights do not change, the difference must come from the data and from the classifier trained on it.
+\Cref{fig:teaser} shows that the drop nonetheless differs widely between datasets.
+At 4 bits, every one of the \V{nLeaf} leaf cultivar datasets drops more than every other dataset, with each backbone.
+The leaf datasets also start from the lowest accuracy before quantization, \V{fpLeaf}\% on average over the three backbones, against \V{fpOther}\% for the other datasets.
+Since the quantized weights do not change, the difference in the drop must come from the data and from the classifier trained on it.
 This leads us to ask \textbf{RQ2: why does the same quantized backbone cost more accuracy on some datasets than on others?}
 
 Our contributions are as follows:
 \begin{enumerate}
   \item We show that the accuracy drop of a shared quantized backbone depends on the downstream dataset (RQ1): the leaf datasets drop more than the others with every backbone, frozen or fine-tuned.
-  \item We show that the accuracy before quantization orders the drop across datasets (RQ2), because datasets with low accuracy have more correct images whose two highest class scores are close, and quantization turns these images wrong more often.
+  \item We show that the accuracy before quantization orders the drop across datasets (RQ2), because datasets with low accuracy have more correct images with a small margin between their two highest class scores, which quantization turns wrong more often.
   \item We show that the leaf datasets need one or two more bits than the other datasets for the same drop, so a bit width chosen on the other datasets, which include the common FGIR benchmarks, underestimates their drop.
 \end{enumerate}

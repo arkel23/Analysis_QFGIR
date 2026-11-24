@@ -14,11 +14,6 @@ rhoFzOtherMin,-0.979021,2
 rhoFzOtherMax,-0.867133,2
 bitsLeafMin,5.0,0
 bitsLeafMax,6.0,0
-dmgSmallMin,56.177724,1
-dmgSmallMax,59.818241,1
-dmgLargeMax,0.749328,1
-rhoShareMin,-0.968137,2
-rhoShareMax,-0.953431,2
 nFineTunedPairs,6.0,0
 rhoFtMin,-0.909314,2
 rhoFtMax,-0.293072,2

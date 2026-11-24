@@ -2,7 +2,7 @@
 Fine-grained image recognition (FGIR) distinguishes visually similar subcategories, such as bird species or plant cultivars.
 A pretrained backbone for FGIR is either fine-tuned for each dataset or employed frozen with only a classifier per dataset, so that one backbone serves many datasets.
 Post-training quantization (PTQ) makes a backbone cheaper to store and run.
-In text and speech, the accuracy drop from quantization differs between languages for the same quantized model.
+In text and speech, the drop from quantization differs between languages for the same model.
 In vision, the drop has been compared across datasets with a separate fine-tuned model for each, so it is unclear whether it differs when the quantized backbone is the same.
 We quantize the weights of three frozen backbones and evaluate them on \V{nDatasets} FGIR datasets.
 At 4 bits, the \V{nLeaf} leaf cultivar datasets drop \V{relLeafMin}--\V{relLeafMax}\% of their accuracy on average, depending on the backbone, against \V{relOtherMin}--\V{relOtherMax}\% for the other datasets.

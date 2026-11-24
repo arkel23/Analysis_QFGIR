@@ -135,3 +135,14 @@
 - The seven comment rounds after v3 had each been saved as a new version (v4 to v10). They are one version, v4: rounds
   fold into the current version, and only a review-sized batch starts the next. The round PDFs moved to
   `deprecated/drafts_v4_rounds/`.
+
+## 2026-11-24: v4, round 9: citations for the backbone statements
+
+- Introduction paragraph 1, wording unchanged. "FGIR systems build on modern backbones pretrained on large datasets"
+  now cites TransFG (AAAI 2022, ViT-B/16 pretrained on ImageNet-21k), the Plug-in Module (arXiv 2202.03822, Swin-T
+  pretrained on ImageNet-22K) and the Backbones study. "These backbones are generic feature extractors that can be
+  employed frozen…" now cites DINO, DINOv2, Battle of the Backbones and Prompt-CAM (CVPR 2025, "the whole ViT is
+  frozen"). Each claim was read in the paper itself; FGIR papers come from Survey_FGIR (TRENDS.md finding 6).
+- IELT was considered and left out: no local PDF to confirm its pretraining. The Backbones bib's TransFG entry has a
+  wrong venue ("First MiniCon Conference"); the entry here is built from the AAAI-22 PDF (pages 852–860).
+- The short-ending scan stops at the References heading; reference entries are not paragraphs.

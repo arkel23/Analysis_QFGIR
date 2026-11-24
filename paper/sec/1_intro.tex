@@ -2,8 +2,8 @@
 \label{sec:intro}
 
 Fine-grained image recognition (FGIR) distinguishes visually similar subcategories, such as bird species, car models or plant cultivars~\cite{wah2011cub,krause2013cars,yu2021benchmark}.
-FGIR systems build on modern backbones pretrained on large datasets~\cite{rios2026largescale}.
-These backbones are generic feature extractors that can be employed frozen, where only a small classifier is trained for each dataset~\cite{oquab2024dinov2}.
+FGIR systems build on modern backbones pretrained on large datasets~\cite{he2022transfg,chou2022pim,rios2026largescale}.
+These backbones are generic feature extractors that can be employed frozen, where only a small classifier is trained for each dataset~\cite{caron2021dino,oquab2024dinov2,goldblum2023battle,chowdhury2025promptcam}.
 One backbone then serves many datasets.
 Post-training quantization (PTQ) makes this backbone cheaper to store and run by storing its weights with fewer bits, without retraining~\cite{gholami2021survey}.
 The quantized backbone is then shared by every dataset.

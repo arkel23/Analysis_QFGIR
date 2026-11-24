@@ -36,6 +36,9 @@ def short_endings(last_page):
             if rows and rows[0][2][0] not in ('Figure', 'Table'):
                 lines += rows
         lines.sort()
+        heading = next(((c, y) for c, y, words in lines if words == ['References']), None)
+        if heading:
+            lines = [line for line in lines if line[:2] < heading]
         for (column, y, words), (prev_column, prev_y, prev_words) in zip(lines[1:], lines):
             if (column == prev_column and y - prev_y < 15 and len(prev_words) >= 6 and len(words) <= 2
                     and words[-1].endswith('.')):

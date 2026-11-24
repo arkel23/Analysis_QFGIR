@@ -53,7 +53,7 @@
 - Title changed; the author chooses among the three in `paper/main.tex`. The 20 annotations on v2 are resolved
   in `docs/sessions/V2_ANNOTATIONS.md`.
 
-## 2026-11-24: v4, venue wording removed
+## 2026-11-24: v4, round 1: venue wording removed
 
 - The author asked that the writing not mention the venue's focus. "Vision foundation model" removed from the
   abstract, introduction and conclusion, and from the keywords.
@@ -64,7 +64,7 @@
 - A misread in between started a revert to v2; it was never committed and sits in `git stash` as
   "v2-rebuild detour, not wanted".
 
-## 2026-11-24: v5, theme consistency pass
+## 2026-11-24: v4, round 2: theme consistency pass
 
 - Author's choices: "vision foundation model" only for the practice of frozen use (with DINOv2) and for future
   work, the backbones stay "pretrained backbones"; the title names the FGIR datasets and PTQ, without the frozen
@@ -77,13 +77,13 @@
   moved next to the accuracy correlations; the equal-margin inference softened to "suggests"; the abstract states
   why the dataset question is open in vision.
 
-## 2026-11-24: v6, abstract and repo cleanup
+## 2026-11-24: v4, round 3: abstract and repo cleanup
 
 - "As with vision foundation models in general" removed from the abstract at the author's request.
 - The author's annotated v2 moved from the repo root to `reviews/main_v2_annotated.pdf` and tracked. The stash
   holding the abandoned v2-revert was dropped.
 
-## 2026-11-24: v7, writing-rules pass
+## 2026-11-24: v4, round 4: writing-rules pass
 
 - Applied the author's approved items: "accuracy cost" nouns replaced by "accuracy drop"; "often" with the Backbones
   citation for the own-model-per-dataset claim; referents named; colon chains split; aggregation named for the
@@ -98,7 +98,7 @@
   paragraph, 2.6 to 1.3 per 100 words.
 - The layout scan missed a one-word last line ending a bold sentence; caught by reading the render.
 
-## 2026-11-24: v8, results with fewer numbers
+## 2026-11-24: v4, round 5: results with fewer numbers
 
 - The author asked for the fewer-numbers rule across Results and discussion, following the cited papers: each
   paragraph opens with its question, states the trend in words and keeps at most one highlight sentence.
@@ -109,7 +109,7 @@
 - A draft sentence said all drops become negligible from 6 bits; single datasets still move by up to 11.9% (a gain
   on SoyLocal with BEiTv2-B), so the text states the group means instead.
 
-## 2026-11-24: v9, abstract and sentence joins
+## 2026-11-24: v4, round 6: abstract and sentence joins
 
 - Abstract cut from 210 to 177 words without dropping a finding; "on average" names the group means.
 - Long sentences joining two independent clauses with ", and" or ", while" split into two sentences (14 places);
@@ -119,7 +119,7 @@
 - The layout scan now follows lines across PDF text blocks within a column, since a bold run is its own block. On
   the same PDF the old scan found no short endings and the new one found the two that existed.
 
-## 2026-11-24: v10, house plotting style and captions
+## 2026-11-24: v4, round 7: house plotting style and captions
 
 - `figures.py` restyled after the sibling repos' convention (BackbonesAnalysis `plot_feature_metrics.py` `style()` and
   `save()`): seaborn whitegrid, colorblind palette, serif Times-like fonts with STIX math, grid 0.5, despined top and
@@ -127,3 +127,11 @@
 - Fig. 1 caption names both groups ("five datasets of soybean and cotton leaf cultivars", "the twelve other datasets of
   Tab. 1"); the "not shown" notes of Fig. 1 and Fig. 3 removed at the author's request.
 - "As with vision foundation models" removed from the introduction; the term remains only in future work.
+
+## 2026-11-24: v4, round 8: introduction wording; versions consolidated
+
+- Introduction: "FGIR systems build on modern backbones pretrained on large datasets [23]. These backbones are generic
+  feature extractors that can be employed frozen, where only a small classifier is trained for each dataset [17]."
+- The seven comment rounds after v3 had each been saved as a new version (v4 to v10). They are one version, v4: rounds
+  fold into the current version, and only a review-sized batch starts the next. The round PDFs moved to
+  `deprecated/drafts_v4_rounds/`.

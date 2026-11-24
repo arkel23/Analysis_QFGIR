@@ -61,7 +61,7 @@ def write_datasets():
     heads = ' & '.join(MODELS.values())
     (TABLES / 'tab_datasets.tex').write_text(f"""\\begin{{table*}}[t]
 \\centering
-\\caption{{Datasets, their top-1 before quantization (FP16) and their relative accuracy drop at W4/G128 with each frozen backbone. $C$: classes. $N$: training images. RIC: $N/C^2$. Means are over the datasets of each group.}}
+\\caption{{Datasets, their top-1 before quantization (FP16) and their relative accuracy drop at W4/G128 with each frozen backbone. $C$: classes. $N$: training images. RIC: $N/C^2$. Rows are sorted by FP16 top-1 averaged over the backbones. Mean rows give the drop of each group's mean accuracies.}}
 \\label{{tab:datasets}}
 \\footnotesize
 \\setlength{{\\tabcolsep}}{{4pt}}
@@ -111,7 +111,7 @@ def write_backbones():
     body = summary_rows([MAIN], with_properties=True)
     (TABLES / 'tab_backbones.tex').write_text(f"""\\begin{{table*}}[t]
 \\centering
-\\caption{{Frozen backbones at W4/G128: top-1 before quantization (FP16, \\%), relative and absolute drop of the leaf (L) and other (O) datasets, Spearman $\\rho$ between each dataset property and the relative drop over all 17 datasets or the 12 other datasets, $\\rho$ between FP16 top-1 and the share of correct images with a margin below 0.5 at W3/G128 (Margin; bold: $p<0.05$), and the fewest bits with which the leaf datasets drop no more than the other datasets at 4 bits.}}
+\\caption{{Frozen backbones at W4/G128: top-1 before quantization (FP16, \\%), relative and absolute drop of the leaf (L) and other (O) datasets, Spearman $\\rho$ between each dataset property and the relative drop over all 17 datasets or the 12 other datasets, $\\rho$ between FP16 top-1 and the share of correct images with a margin below 0.5 at W3/G128 (Margin, defined in Sec.~3.2), and the fewest bits with which the leaf datasets drop no more than the other datasets at 4 bits. Bold: $p<0.05$.}}
 \\label{{tab:backbones}}
 \\footnotesize
 \\setlength{{\\tabcolsep}}{{3pt}}

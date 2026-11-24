@@ -152,3 +152,15 @@
 
 - Removed "The quantized backbone is then shared by every dataset.", which repeated "One backbone then serves many
   datasets." two sentences earlier. Found by the author, missed in the page readings.
+
+## 2026-11-24: v4, round 11: one reading pass, applied by judgement
+
+- HQQ named only in Setup: removed from the abstract and the Fig. 1 caption.
+- From one plain reading pass (not a reviewer persona), the points that held were applied without a decision round:
+  Özdemir et al. cited for "each dataset often has its own fine-tuned model" (their models are "fine-tuned end-to-end
+  for each task"); the one-use abbreviation FZ removed from Setup; Tab. 1 caption states the row order and that mean
+  rows are the drop of mean accuracies; "stand apart" became "drop the most" (BEiTv2-B: Cotton 46.5% vs DAFB 45.6%);
+  "and only when the leaf datasets are included" removed (Tab. 2 does not show the within-12 values); Tab. 2 caption's
+  bold rule moved out of the Margin parenthesis, with a pointer to the margin's definition.
+- The v12 margin complaints checked against v4: coined names, unmotivated entry, borrowed mechanism and repeated
+  margin analyses are gone; the margin answers RQ2 and is measured directly (Fig. 3).

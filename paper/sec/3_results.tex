@@ -6,7 +6,7 @@
 \subsection{One quantized backbone, very different drops}
 
 We first ask whether datasets that share the same quantized backbone differ in their drop.
-\Cref{fig:teaser} and \cref{tab:datasets} show that they do, and that the leaf cultivar datasets stand apart from the others.
+\Cref{fig:teaser} and \cref{tab:datasets} show that they do, and that the leaf cultivar datasets drop the most.
 At W4/G128, every leaf dataset drops more than every other dataset with each backbone.
 On average, the leaf datasets drop \V{relLeafMin}--\V{relLeafMax}\%, depending on the backbone, against \V{relOtherMin}--\V{relOtherMax}\% for the other datasets.
 The leaf datasets also drop more in absolute terms (\cref{tab:backbones}), so their larger relative drop is not merely an effect of dividing by a low accuracy.
@@ -25,7 +25,7 @@ Since the quantized backbone is the same for every dataset, we first ask which p
 The accuracy before quantization is by far the most associated, with $\rho$ from \V{rhoFzMin} to \V{rhoFzMax} over all datasets.
 It also stays strongly associated within the other \V{nOther} datasets.
 This agrees with machine translation, where languages with lower baseline scores degrade more~\cite{marie2025uneven}.
-Images per class and RIC are associated more weakly, and only when the leaf datasets are included.
+Images per class and RIC are associated more weakly.
 The numbers of training images and of classes are not associated.
 RIC is more associated than the images per class, but much less than the accuracy before quantization.
 

@@ -188,3 +188,7 @@
   main text does not discuss them. Appendix A introduces them itself.
 - Future work said "measure the margins at 4 bits"; margins are measured before quantization, so it now says "measure
   at 4 bits which images quantization turns wrong".
+
+## 2026-11-24: v4, round 15: Sec. 3.1 heading
+
+- "One quantized backbone, very different drops" became "The drop depends on the dataset".

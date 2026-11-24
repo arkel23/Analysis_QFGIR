@@ -9,5 +9,5 @@ Counterfactual attention learning (CAL)~\cite{rao2021cal} is designed for FGIR.
 It also updates all weights, and it adds training images made by cropping and masking the regions that attention maps select~\cite{hu2019see}.
 Each dataset then has its own backbone, so the quantized weights differ between datasets.
 
-\Cref{tab:finetuned} shows that the leaf datasets still drop more than the other datasets for all \V{nFineTunedPairs} combinations of backbone and strategy, in relative and in absolute terms.
-The accuracy before quantization is still associated with the drop, but less consistently than with frozen backbones, with $\rho$ from \V{rhoFtMin} to \V{rhoFtMax}.
+\Cref{tab:finetuned} shows that the leaf datasets still drop more than the other datasets for every backbone and strategy, in relative and in absolute terms.
+The accuracy before quantization is still associated with the drop, but less consistently than with frozen backbones, and the association is not significant for BEiTv2-B with FT.

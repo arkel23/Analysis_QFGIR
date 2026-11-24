@@ -97,3 +97,14 @@
   2025 (decimal and percent values in results-section prose): this paper went from a median of 4 to 0 values per
   paragraph, 2.6 to 1.3 per 100 words.
 - The layout scan missed a one-word last line ending a bold sentence; caught by reading the render.
+
+## 2026-11-24: v8, results with fewer numbers
+
+- The author asked for the fewer-numbers rule across Results and discussion, following the cited papers: each
+  paragraph opens with its question, states the trend in words and keeps at most one highlight sentence.
+- Removed from the prose and the macros: the within-other ρ range, the bits-needed range, the fine-tuned pair
+  count and ρ range. Each statement that replaced a number is a checker claim (70 claims): within-other |ρ| ≥ 0.85,
+  one or two more bits per backbone, only BEiTv2-B with FT not significant.
+- Results paragraphs now hold 4, 0, 2, 1 and 0 values (median 1, 1.2 per 100 words).
+- A draft sentence said all drops become negligible from 6 bits; single datasets still move by up to 11.9% (a gain
+  on SoyLocal with BEiTv2-B), so the text states the group means instead.

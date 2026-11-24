@@ -6,24 +6,21 @@
 \subsection{One quantized backbone, very different drops}
 
 We first ask whether datasets that share the same quantized backbone differ in their drop.
-\Cref{fig:teaser} and \cref{tab:datasets} show the drop of each dataset with each frozen backbone.
-At W4/G128, the leaf cultivar datasets drop \V{relLeafMin}--\V{relLeafMax}\% on average, depending on the backbone, against \V{relOtherMin}--\V{relOtherMax}\% for the other datasets.
-Every leaf dataset drops more than every other dataset, with each backbone.
-The leaf datasets also drop more in absolute terms (\cref{tab:backbones}), so their larger relative drop is not only an effect of dividing by a low accuracy.
-The backbone changes the size of the drop: BEiTv2-B drops the most, and at 3 bits its accuracy drops by more than half on every dataset.
-From 6 bits on, both groups drop by less than one percent.
-\textbf{The same quantized backbone can cost an order of magnitude more accuracy on one downstream dataset than on another.}
+\Cref{fig:teaser} and \cref{tab:datasets} show that they do, and that the leaf cultivar datasets stand apart from the others.
+At W4/G128, every leaf dataset drops more than every other dataset with each backbone, and the leaf datasets drop \V{relLeafMin}--\V{relLeafMax}\% on average, depending on the backbone, against \V{relOtherMin}--\V{relOtherMax}\% for the other datasets.
+The leaf datasets also drop more in absolute terms (\cref{tab:backbones}), so their larger relative drop is not merely an effect of dividing by a low accuracy.
+The backbone changes the size of the drop.
+BEiTv2-B is the most fragile, and at 3 bits it drops heavily on every dataset, while from 6 bits on, both groups of datasets drop by less than one percent on average.
+\textbf{With the same quantized backbone, one downstream dataset can drop an order of magnitude more than another.}
 
 This raises the question of how many bits the leaf datasets need.
-The last column of \cref{tab:backbones} gives the fewest bits with which their drop is no larger than that of the other datasets at 4 bits.
-They need \V{bitsLeafMin} to \V{bitsLeafMax} bits depending on the backbone, one or two bits more than the other datasets.
-A bit width chosen on the other datasets, which include the common FGIR benchmarks, would thus underestimate the drop on the leaf cultivar datasets.
+The last column of \cref{tab:backbones} shows that they need one or two more bits than the other datasets to drop no more than the other datasets do at 4 bits.
+A bit width chosen on the other datasets, which include the common FGIR benchmarks, would thus underestimate how much the leaf cultivar datasets drop.
 
 \subsection{Why the drop depends on the dataset}
 
 Since the quantized backbone is the same for every dataset, we first ask which properties of a dataset go with a larger drop (\cref{tab:backbones}).
-The accuracy before quantization is the most associated, with $\rho$ from \V{rhoFzMin} to \V{rhoFzMax} over all datasets.
-It stays associated within the other \V{nOther} datasets, with $\rho$ from \V{rhoFzOtherMin} to \V{rhoFzOtherMax}.
+The accuracy before quantization is by far the most associated, with $\rho$ from \V{rhoFzMin} to \V{rhoFzMax} over all datasets, and it stays strongly associated within the other \V{nOther} datasets.
 This agrees with machine translation, where languages with lower baseline scores degrade more~\cite{marie2025uneven}.
 Images per class and RIC are associated more weakly, and only when the leaf datasets are included, while the numbers of training images and of classes are not associated.
 RIC is more associated than the images per class, but much less than the accuracy before quantization.

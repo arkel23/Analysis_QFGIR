@@ -100,13 +100,13 @@ dataset. Fig. 3: the margin table above, ranges with fewer than 30 images left o
 
 ## `codebase.build.build_numbers`
 
-Writes 18 macros, Tab. 1 (per dataset under FZ), Tab. 2 (per backbone under FZ: group means, property
+Writes 11 macros, Tab. 1 (per dataset under FZ), Tab. 2 (per backbone under FZ: group means, property
 correlations, bits needed) and Tab. 3 (FT and CAL, in the appendix).
 
 ## `codebase.verify.*` and `verify_checker_negative.sh`
 
 The number checker re-derives every macro and table cell from `data/`, fails on unprinted macros and hand-typed
-numbers in prose, and asserts 58 qualitative claims the prose makes in place of a number. Provenance: 145 of 145
+numbers in prose, and asserts 70 qualitative claims the prose makes in place of a number. Provenance: 145 of 145
 stored checkpoint accuracies equal a stage-2 run of the Backbones study (W&B `nycu_pcs/Backbones`) with the same
 dataset, backbone and strategy within 0.01; 8 checkpoints have no stored accuracy. The 153 W3/G128 export runs
 behind the margin counts reproduce the grid's FP16 and W3/G128 accuracies within 0.2 points or one test image

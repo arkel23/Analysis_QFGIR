@@ -131,20 +131,13 @@ def numbers(grid, grps, corr, rates, shares):
         put(f'rel{group.title()}Max', rel.max(), 1)
 
     c = at(corr[(corr.strategy == MAIN) & (corr.property == 'fp')], *HEADLINE)
-    for population, key in [('all', 'rhoFz'), ('other', 'rhoFzOther')]:
+    for population, key in [('all', 'rhoFz')]:
         rho = c[c.population == population].rho
         put(f'{key}Min', rho.min(), 2)
         put(f'{key}Max', rho.max(), 2)
 
-    needed = [bits_needed(grps, model) for model in MODELS]
-    put('bitsLeafMin', min(needed), 0)
-    put('bitsLeafMax', max(needed), 0)
 
 
-    put('nFineTunedPairs', len(FINE_TUNED) * len(MODELS), 0)
-    c = at(corr[corr.strategy.isin(FINE_TUNED) & (corr.property == 'fp') & (corr.population == 'all')], *HEADLINE)
-    put('rhoFtMin', c.rho.min(), 2)
-    put('rhoFtMax', c.rho.max(), 2)
     return pd.DataFrame(out)
 
 

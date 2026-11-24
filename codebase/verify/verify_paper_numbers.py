@@ -256,6 +256,16 @@ def check_claims(D):
             (leaf[shared] > D.rates(m, 'other')[0][shared]).all())
     claims['W4/G128 FZ drop spans more than an order of magnitude'] = all(
         D.drop('fz', m, 4.0, 128).max() > 10 * max(D.drop('fz', m, 4.0, 128).min(), 0.1) for m in BACKBONES.values())
+    for label, m in BACKBONES.items():
+        other = [d for d in NAMES if d not in LEAF]
+        drop, fp = D.drop('fz', m, 4.0, 128), D.cell('fz', m, 4.0, 128).fp32_top1
+        claims[f'{label}: within the other datasets, |rho(FP16, drop)| >= 0.85 (FZ)'] = (
+            abs(spearman(fp.loc[other], drop.loc[other])[0]) >= 0.85)
+        claims[f'{label}: leaf datasets need one or two more bits (FZ)'] = D.bits_needed('fz', m) - 4 in (1, 2)
+    for s in ('ft', 'cal'):
+        for label, m in BACKBONES.items():
+            significant = spearman(D.cell(s, m, 4.0, 128).fp32_top1, D.drop(s, m, 4.0, 128))[1] < 0.05
+            claims[f'{s} {label}: rho(FP16, drop) significant except BEiTv2-B FT'] = significant == ((s, label) != ('ft', 'BEiTv2-B'))
     claims['BEiTv2-B is the most fragile frozen backbone'] = (
         D.group('fz', BACKBONES['BEiTv2-B'], 4.0, 128, False)[1]
         > max(D.group('fz', m, 4.0, 128, False)[1] for m in ('vit_b16', 'swin_base_patch4_window7_224_in22k')))

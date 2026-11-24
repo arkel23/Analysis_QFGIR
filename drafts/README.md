@@ -10,3 +10,4 @@
 | `main_v5.pdf` | 6 (3 body pages and part of page 4, appendix on page 6) | title names the FGIR datasets and PTQ; "vision foundation model" only for the practice and future work; consistency pass (motivation order, "common FGIR benchmarks" defined, 3.1/3.2 wording aligned) |
 | `main_v6.pdf` | 6 (3 body pages and part of page 4, appendix on page 6) | "vision foundation model" removed from the abstract; kept in the introduction and future work |
 | `main_v7.pdf` | 6 (3 body pages and part of page 4, appendix on page 6) | writing-rules pass: margin paragraph without quoted rates, Margin column in Tab. 2, one name for the margin, referents named, colon chains split, grid sentence matched to what is reported |
+| `main_v8.pdf` | 6 (3 body pages and part of page 4, appendix on page 6) | Results and Appendix A rewritten with one highlight per paragraph, the rest read from the tables |

@@ -10,10 +10,3 @@ relOtherMin,1.109446,1
 relOtherMax,13.01299,1
 rhoFzMin,-0.97549,2
 rhoFzMax,-0.931373,2
-rhoFzOtherMin,-0.979021,2
-rhoFzOtherMax,-0.867133,2
-bitsLeafMin,5.0,0
-bitsLeafMax,6.0,0
-nFineTunedPairs,6.0,0
-rhoFtMin,-0.909314,2
-rhoFtMax,-0.293072,2

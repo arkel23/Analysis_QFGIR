@@ -16,7 +16,8 @@ Open items only.
 
 4. Two TGDA commits behind some serials, `927ce72` (`tonyhsu0110/TGDA`, private) and `e6694a2` (never pushed),
    cannot be read. Their console logs show the same quantization path as every other serial.
-5. The margin mechanism is measured at W3/G128 only, where the per-image predictions were saved. The paper's
-   headline is W4/G128. Exporting per-image predictions at W4/G128 would test it there.
+5. The margin mechanism is measured at W3/G128 only, where the per-image predictions were recorded; the paper's
+   headline is W4/G128. A 4-bit per-image run (51 frozen checkpoints, about 2.5M forward passes) is left for after
+   submission; it needs the GPU driver mismatch on server-3090 resolved first.
 6. The fields of `rios_evaluating_2026` (OpenReview was not reachable) and the year of the Kaggle Moe source
    (`oneill2018tagged`, taken from the Backbones bibliography).

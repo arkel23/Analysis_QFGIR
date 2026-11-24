@@ -192,3 +192,9 @@
 ## 2026-11-24: v4, round 15: Sec. 3.1 heading
 
 - "One quantized backbone, very different drops" became "The drop depends on the dataset".
+
+## 2026-11-24: v4, round 16: why Fig. 3 uses 3 bits
+
+- Round 13 removed the only sentence explaining why Fig. 3 uses W3/G128. Restored as what the analysis needs: "This
+  analysis needs the prediction of every test image before and after quantization, which we recorded at W3/G128."
+  No 4-bit recompute before submission (author decision).

@@ -40,7 +40,8 @@ Why would a low accuracy before quantization go with a larger drop, when the qua
 Quantization perturbs the features that the backbone passes to the classifier, and with them the class scores (logits).
 A correct image stays correct as long as this perturbation does not reverse the order of its two highest class scores.
 We measure how close these two scores are with the margin, which is the difference between the two highest class scores divided by the standard deviation of the image's class scores.
-\Cref{fig:margin} shows, at W3/G128, the share of correct images that quantization turns wrong in each margin range.
+This analysis needs the prediction of every test image before and after quantization, which we recorded at W3/G128.
+\Cref{fig:margin} shows the share of correct images that quantization turns wrong in each margin range.
 For ViT-B/16 and Swin-B, this share falls steadily as the margin grows, from more than half of the correct images with the smallest margins to almost none above a margin of 2.
 BEiTv2-B drops heavily at 3 bits, so it turns most correct images wrong at every margin.
 Datasets with low accuracy before quantization have a larger share of correct images with a margin below 0.5.

@@ -1,36 +1,49 @@
 \section{Results}
 \label{sec:results}
 
-\input{tables/tab_pairs}
+\input{tables/tab_backbones}
 
-\subsection{The accuracy drop depends on the dataset}
+\subsection{One quantized backbone, very different drops}
 
-We first ask whether datasets quantized with the same backbones and quantizer differ in their accuracy drop.
-\Cref{fig:teaser} and \cref{tab:datasets} show that they do, and that the two groups of datasets differ clearly.
-At W4/G128, every leaf cultivar dataset drops more than every other dataset, and on average the leaf datasets drop \V{relLeaf_w4g128}\%, against \V{relOther_w4g128}\% for the others.
-The two groups remain apart at 3 bits, where all drops are larger, whereas from 5 bits on the drops become small and converge.
-\textbf{As with languages in text and speech, the accuracy drop of PTQ depends on the dataset, especially at 3 and 4 bits.}
+\Cref{fig:teaser} and \cref{tab:datasets} show the drop of each dataset with each frozen backbone.
+At W4/G128, the leaf cultivar datasets drop \V{relLeafMin}--\V{relLeafMax}\% depending on the backbone, against \V{relOtherMin}--\V{relOtherMax}\% for the other datasets.
+Every leaf dataset drops more than every other dataset, with each backbone.
+The leaf datasets also drop more in absolute terms (\cref{tab:backbones}), so their larger relative drop does not come only from their low accuracy before quantization.
+The backbone changes the size of the drop: BEiTv2-B drops the most, and at 3 bits its accuracy drops by more than half on every dataset.
+From 6 bits on, both groups drop by less than one percent.
+\textbf{The same quantized backbone can cost an order of magnitude more accuracy on one downstream dataset than on another.}
 
-A natural question is whether this difference comes from one particular backbone or training strategy.
-\Cref{tab:pairs} shows that it holds for every combination of backbone and strategy, in relative and in absolute terms.
-Because their absolute drop is also larger, the low accuracy of the leaf datasets before quantization explains only part of their larger relative drop.
-The backbone and the strategy still matter, since they change the size of the drop, and BEiTv2-B with FZ drops the most.
-Smaller groups of weights reduce the drop for all datasets, which suggests a practical remedy.
-\textbf{To bring their drop close to that of the other datasets at W4/G128, the leaf datasets need 5 bits, or groups of 8 weights at 4 bits.}
+This raises the question of how many bits the leaf datasets need.
+The last column of \cref{tab:backbones} gives the fewest bits with which their drop is no larger than that of the other datasets at 4 bits.
+They need \V{bitsLeafMin} to \V{bitsLeafMax} bits depending on the backbone, one or two bits more than the other datasets.
+A bit width chosen on common FGIR benchmarks would thus underestimate the drop on the leaf cultivars.
 
-\subsection{Accuracy before quantization is the property most associated with the drop}
+\subsection{Why the drop depends on the dataset}
 
-\input{tables/tab_correlations}
+Since the quantized backbone is the same for every dataset, we first ask which properties of a dataset go with a larger drop (\cref{tab:backbones}).
+The accuracy before quantization is the most associated, with $\rho$ from \V{rhoFzMin} to \V{rhoFzMax} over all datasets.
+It stays associated within the other \V{nOther} datasets, with $\rho$ from \V{rhoFzOtherMin} to \V{rhoFzOtherMax}.
+Images per class and RIC are associated more weakly, and only when the leaf datasets are included, while the numbers of training images and of classes are not associated.
+RIC is more associated than the images per class, but much less than the accuracy before quantization.
 
-We then ask which basic properties of a dataset are associated with its drop (\cref{tab:correlations}).
-At 4 bits, the accuracy before quantization correlates most strongly with the drop, with a Spearman correlation of \V{rho_fp_all} over all datasets.
-Images per class and RIC also correlate with the drop, but more weakly, while the number of training images and the number of classes do not.
-RIC, which adds the number of classes to the images per class, correlates only slightly more strongly than the images per class, so combining the two adds little.
-The association with accuracy also holds without the leaf datasets.
-Within the other \V{nOther} datasets, the accuracy before quantization is still the only property associated with the drop at 4 bits, although at 3 bits no property is.
-This agrees with machine translation, where lower-scoring languages degrade more~\cite{marie2025uneven}.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/margin_damage.pdf}
+  \caption{Share of the images classified correctly before quantization that W3/G128 turns wrong, against their margin before quantization, with each frozen backbone. Ranges with fewer than thirty images are not shown.}
+  \label{fig:margin}
+\end{figure}
 
-Accuracy before quantization, however, explains only part of the difference between the leaf and the other datasets.
-Within the leaf datasets, the drop does not decrease with the accuracy before quantization: SoyAgeing has the highest accuracy of the five, yet one of the two largest drops.
-Excluding the checkpoints whose accuracy before quantization is below 15\% also changes the drop little (last row of \cref{tab:pairs}).
-\textbf{With these datasets, low accuracy before quantization is confounded with the leaf image domain, and separating the two needs further datasets.}
+Why would a low accuracy before quantization go with a larger drop, when the quantized weights are the same?
+Quantization perturbs the features that the backbone passes to the classifier, and with them the class scores.
+A correct image stays correct as long as this perturbation does not reverse the order of its two highest class scores.
+We measure how close these two scores are with the margin: the difference between the two highest logits, divided by the standard deviation of the image's logits.
+We saved the prediction of every test image at W3/G128, and \cref{fig:margin} shows, for each margin range, the share of correct images that quantization turns wrong.
+For ViT-B/16 and Swin-B, this share falls from \V{dmgSmallMin}--\V{dmgSmallMax}\% below a margin of 0.25 to at most \V{dmgLargeMax}\% above a margin of 2.
+BEiTv2-B drops heavily at 3 bits, so it turns most correct images wrong at every margin.
+Datasets with low accuracy before quantization have more correct images with a small margin.
+Across datasets, the share of correct images with a margin below 0.5 correlates with the accuracy before quantization, with $\rho$ from \V{rhoShareMin} to \V{rhoShareMax}.
+\textbf{The same quantized backbone costs more accuracy on datasets with low accuracy before quantization, because more of their correct images are close to the decision between two classes.}
+
+The margin does not explain the whole difference.
+At equal margin, leaf images are turned wrong more often than other images, so the quantized backbone also perturbs their class scores more.
+Within the five leaf datasets, the accuracy before quantization does not order the drop.

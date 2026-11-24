@@ -1,7 +1,6 @@
-"""Re-derive every macro and table cell of the paper from data/ and fail on any mismatch.
-
-Run from the repo root: python -m codebase.verify.verify_paper_numbers. Imports nothing from codebase/.
-"""
+"""Re-derive every macro and table cell of the paper from data/, check the qualitative claims of the prose,
+and fail on any mismatch. Run from the repo root: python -m codebase.verify.verify_paper_numbers.
+Imports nothing from codebase/."""
 import re
 import sys
 from decimal import ROUND_HALF_UP, Decimal
@@ -18,8 +17,13 @@ NAMES = {'aircraft': 'Aircraft', 'cars': 'Cars', 'cub': 'CUB', 'dafb': 'DAFB', '
          'flowers': 'Flowers', 'food': 'Food', 'inat17': 'iNat17', 'moe': 'Moe', 'nabirds': 'NABirds',
          'pets': 'Pets', 'vegfru': 'VegFru', 'soyageing': 'SoyAgeing', 'soygene': 'SoyGene',
          'soyglobal': 'SoyGlobal', 'soylocal': 'SoyLocal', 'cotton': 'Cotton'}
+BACKBONES = {'ViT-B/16': 'vit_b16', 'Swin-B': 'swin_base_patch4_window7_224_in22k',
+             'BEiTv2-B': 'beitv2_base_patch16_224_in22k'}
+EXPORT = {'vit_b16': 'vit_b16', 'swin_base_patch4_window7_224_in22k': 'swin_base_patch4_window7_224_in22k',
+          'beitv2_base_patch16_224': 'beitv2_base_patch16_224_in22k'}
 # Setup parameters and names that may appear as literal digits in prose.
-ALLOWED = re.compile(r'CIFAR-10|INT8|RQ\d|16-bit|ViT-B/16|BEiTv2-B|BEiTv2|FP16|W\d(\.\d+)?/G\d+|\b(1\.58|1|2|3|4|5|6|8|15|17|32|128|512|224)\b')
+ALLOWED = re.compile(r'CIFAR-10|INT8|RQ\d|16-bit|ViT-B/16|BEiTv2-B|BEiTv2|FP16|W\d(\.\d+)?/G\d+|'
+                     r'\b(1\.58|1|2|3|4|5|6|8|32|128|512|224|0\.25|0\.5)\b')
 errors = []
 
 
@@ -28,8 +32,8 @@ def r(value, dp):
     return '$-$' + text[1:] if text.startswith('-') and Decimal(text) != 0 else text.lstrip('-')
 
 
-def p_text(value):
-    return '$<$0.01' if round(float(value), 6) < 0.005 else r(value, 2)
+def thousands(value):
+    return f'{int(value):,}'.replace(',', '{,}')
 
 
 def spearman(x, y):
@@ -40,224 +44,228 @@ def spearman(x, y):
     return rho, 2 * student_t.sf(abs(stat), n - 2)
 
 
+def rho_text(x, y):
+    rho, p = spearman(x, y)
+    return f'\\textbf{{{r(rho, 2)}}}' if p < 0.05 else r(rho, 2)
+
+
 def expect(where, got, want):
     if got != want:
         errors.append(f'{where}: paper {got!r}, derived {want!r}')
 
 
-def derive():
-    grid = pd.read_csv(ROOT / 'data/hqq_grid.csv')
-    assert len(grid) == 4896, len(grid)
-    grid['leaf'] = grid.dataset_name.isin(LEAF)
-    ckpt = grid.drop_duplicates(['dataset_name', 'model_name', 'ckpt_kind'])
-    assert len(ckpt) == 153
+def table_rows(name):
+    text = (PAPER / 'tables' / name).read_text()
+    body = text.split('\\midrule', 1)[1].split('\\bottomrule')[0]
+    return [[c.strip() for c in line.split('&')] for line in body.replace('\\midrule', '').split('\\\\')
+            if line.strip()]
 
-    def ratio(frame):
-        fp, q = frame.fp32_top1.mean(), frame.hqq_top1.mean()
+
+class Data:
+    def __init__(self):
+        grid = pd.read_csv(ROOT / 'data/hqq_grid.csv')
+        assert len(grid) == 4896, len(grid)
+        self.grid = grid
+        self.stats = pd.read_csv(ROOT / 'data/dataset_stats.csv').set_index('dataset_name')
+        self.damage = pd.read_csv(ROOT / 'data/margin_damage.csv')
+        self.damage['model_name'] = self.damage.model.map(EXPORT)
+
+    def cell(self, strategy, model, bits, gs):
+        g = self.grid
+        c = g[(g.ckpt_kind == strategy) & (g.model_name == model) & (g.hqq_nbits == bits) & (g.hqq_group_size == gs)]
+        c = c.set_index('dataset_name')
+        assert len(c) == 17
+        return c
+
+    def drop(self, strategy, model, bits, gs):
+        c = self.cell(strategy, model, bits, gs)
+        return 100 * (c.fp32_top1 - c.hqq_top1) / c.fp32_top1
+
+    def group(self, strategy, model, bits, gs, leaf):
+        c = self.cell(strategy, model, bits, gs)
+        c = c[c.index.isin(LEAF) == leaf]
+        fp, q = c.fp32_top1.mean(), c.hqq_top1.mean()
         return fp, 100 * (fp - q) / fp, fp - q
 
-    per = {}
-    for (d, b, g), cell in grid.groupby(['dataset_name', 'hqq_nbits', 'hqq_group_size']):
-        per[d, b, g] = ratio(cell)
+    def prop(self, name):
+        s = self.stats
+        return {'num_train': s.num_train, 'classes': s.classes, 'ipc': s.num_train / s.classes,
+                'ric': s.num_train / s.classes ** 2}[name]
 
-    def group(leaf, b, g, frame=None):
-        frame = grid if frame is None else frame
-        members = sorted(set(frame[frame.leaf == leaf].dataset_name))
-        rows = [ratio(frame[(frame.dataset_name == d) & (frame.hqq_nbits == b) & (frame.hqq_group_size == g)])
-                for d in members]
-        fp = np.mean([x[0] for x in rows])
-        q = np.mean([x[0] - x[2] for x in rows])
-        return fp, 100 * (fp - q) / fp, fp - q
+    def bits_needed(self, strategy, model):
+        target = self.group(strategy, model, 4.0, 128, False)[1]
+        return min(b for b in [4.0, 5.0, 6.0, 8.0] if self.group(strategy, model, b, 128, True)[1] <= target)
 
-    stats = pd.read_csv(ROOT / 'data/dataset_stats.csv').set_index('dataset_name')
-    return grid, ckpt, per, group, stats
+    def rates(self, model, group=None):
+        d = self.damage[(self.damage['mode'] == 'fz') & (self.damage.model_name == model)]
+        if group is not None:
+            d = d[d.dataset.isin(LEAF) == (group == 'leaf')]
+        s = d.groupby('margin_low')[['n_correct', 'n_damaged']].sum()
+        return 100 * s.n_damaged / s.n_correct, s.n_correct
+
+    def small_share(self, model):
+        d = self.damage[(self.damage['mode'] == 'fz') & (self.damage.model_name == model)]
+        total = d.groupby('dataset').n_correct.sum()
+        small = d[d.margin_high <= 0.5].groupby('dataset').n_correct.sum()
+        return 100 * small / total
 
 
-def check_macros(grid, ckpt, per, group, stats):
+def check_macros(D):
     macros = dict(re.findall(r'\\csname V@(\S+?)\\endcsname\{(.*)\}', (PAPER / 'tables/macros.tex').read_text()))
-    want = {}
-    datasets = sorted(NAMES)
-    leaf = [d for d in datasets if d in LEAF]
-    other = [d for d in datasets if d not in LEAF]
-    want.update(nDatasets='17', nLeaf='5', nOther='12', nCheckpoints='153', nPairs='9', nBits='8',
-                nGroupSizes='4', nEvaluations='4{,}896', nLowBaseline=str(int((ckpt.fp32_top1 < 15).sum())))
-    want['fpLeaf'] = r(group(True, 4.0, 128)[0], 1)
-    want['fpOther'] = r(group(False, 4.0, 128)[0], 1)
-    for b, t in [(4.0, 'w4g128'), (3.0, 'w3g128')]:
-        rel = {d: per[d, b, 128][1] for d in datasets}
-        assert min(rel[d] for d in leaf) > max(rel[d] for d in other)
-        for name, members, pick in [('LeafMin', leaf, min), ('LeafMax', leaf, max),
-                                    ('OtherMin', other, min), ('OtherMax', other, max)]:
-            d = pick(members, key=rel.get)
-            want[f'rel{name}_{t}'] = r(rel[d], 1)
-            want[f'rel{name}Name_{t}'] = NAMES[d]
-        for is_leaf, label in [(True, 'Leaf'), (False, 'Other')]:
-            _, rel_g, abs_g = group(is_leaf, b, 128)
-            want[f'rel{label}_{t}'] = r(rel_g, 1)
-            want[f'abs{label}_{t}'] = r(abs_g, 1)
-    leaf_fp = {d: per[d, 4.0, 128][0] for d in leaf}
-    by_drop = sorted(leaf, key=lambda d: -per[d, 4.0, 128][1])
-    if max(leaf_fp, key=leaf_fp.get) != 'soyageing' or by_drop.index('soyageing') != 1:
-        errors.append('prose: SoyAgeing is no longer the most accurate leaf dataset with the second-largest drop')
-    higher_rel = higher_abs = 0
-    pair_rel = {}
-    for (m, s), part in grid[(grid.hqq_nbits == 4.0) & (grid.hqq_group_size == 128)].groupby(
-            ['model_name', 'ckpt_kind']):
-        res = {}
-        for is_leaf in [True, False]:
-            sub = part[part.leaf == is_leaf].groupby('dataset_name')[['fp32_top1', 'hqq_top1']].mean()
-            fp, q = sub.fp32_top1.mean(), sub.hqq_top1.mean()
-            res[is_leaf] = (100 * (fp - q) / fp, fp - q)
-        higher_rel += res[True][0] > res[False][0]
-        higher_abs += res[True][1] > res[False][1]
-        pair_rel[m, s] = res
-    want['pairsRelLeafHigher'] = str(higher_rel)
-    want['pairsAbsLeafHigher'] = str(higher_abs)
-    worst = max(pair_rel, key=lambda k: pair_rel[k][True][0])
-    want['relLeafWorstPair'] = r(pair_rel[worst][True][0], 1)
-    want['relOtherWorstPair'] = r(pair_rel[worst][False][0], 1)
-    want['relLeaf_w5g128'] = r(group(True, 5.0, 128)[1], 1)
-    want['relLeaf_w4g8'] = r(group(True, 4.0, 8)[1], 1)
-    kept = grid[grid.fp32_top1 >= 15]
-    want['relLeafNoLow'] = r(group(True, 4.0, 128, kept)[1], 1)
-    want['relOtherNoLow'] = r(group(False, 4.0, 128, kept)[1], 1)
-
-    props = property_table(ckpt, stats)
-    rel4 = pd.Series({d: per[d, 4.0, 128][1] for d in datasets})
-    rel3 = pd.Series({d: per[d, 3.0, 128][1] for d in datasets})
-    for population, members in [('all', datasets), ('other', other)]:
-        for prop in props.columns:
-            rho, p = spearman(props.loc[members, prop], rel4.loc[members])
-            want[f'rho_{prop}_{population}'] = r(rho, 2)
-            want[f'p_{prop}_{population}'] = p_text(p)
-            rho, p = spearman(props.loc[members, prop], rel3.loc[members])
-            want[f'rho_{prop}_{population}_w3'] = r(rho, 2)
-            want[f'p_{prop}_{population}_w3'] = p_text(p)
-
-    # Qualitative claims the prose makes in place of numbers.
-    rho4 = {prop: spearman(props.loc[datasets, prop], rel4.loc[datasets]) for prop in props.columns}
-    rho4_other = {prop: spearman(props.loc[other, prop], rel4.loc[other]) for prop in props.columns}
-    rel3 = pd.Series({d: per[d, 3.0, 128][1] for d in datasets})
-    claims = {
-        'every leaf dataset drops more than every other at W4 and W3':
-            all(min(per[d, b, 128][1] for d in leaf) > max(per[d, b, 128][1] for d in other) for b in (4.0, 3.0)),
-        'leaf drops more in every pair, relative and absolute': higher_rel == 9 and higher_abs == 9,
-        'largest pair drop is BEiTv2-B FZ': worst == ('beitv2_base_patch16_224_in22k', 'fz'),
-        'smaller groups reduce the drop of both sets': all(
-            group(is_leaf, 4.0, g1)[1] < group(is_leaf, 4.0, g2)[1]
-            for is_leaf in (True, False) for g1, g2 in [(8, 32), (32, 128), (128, 512)]),
-        'leaf W5/G128 and W4/G8 within 1 point of other W4/G128': all(
-            abs(group(True, b, g)[1] - group(False, 4.0, 128)[1]) < 1 for b, g in [(5.0, 128), (4.0, 8)]),
-        'baseline has the strongest correlation': max(rho4, key=lambda k: abs(rho4[k][0])) == 'fp',
-        'images per class and RIC significant, training images and classes not':
-            rho4['ipc'][1] < 0.05 and rho4['ric'][1] < 0.05 and rho4['num_train'][1] > 0.05
-            and rho4['classes'][1] > 0.05,
-        'RIC only slightly stronger than images per class':
-            0 < abs(rho4['ric'][0]) - abs(rho4['ipc'][0]) < 0.1,
-        'within other, only baseline significant at W4':
-            rho4_other['fp'][1] < 0.05 and all(rho4_other[k][1] > 0.05 for k in rho4_other if k != 'fp'),
-        'within other, no property significant at W3':
-            all(spearman(props.loc[other, k], rel3.loc[other])[1] > 0.05 for k in props.columns),
-        'W4/G128 drop spans more than an order of magnitude across datasets':
-            max(per[d, 4.0, 128][1] for d in datasets) > 10 * min(per[d, 4.0, 128][1] for d in datasets),
-        'excluding baselines below 15% changes the leaf drop by under 1.5 points':
-            abs(group(True, 4.0, 128, kept)[1] - group(True, 4.0, 128)[1]) < 1.5,
-    }
-    for claim, holds in claims.items():
-        if not holds:
-            errors.append(f'prose claim no longer holds: {claim}')
+    want = {'nDatasets': '17', 'nLeaf': '5', 'nOther': '12', 'nFineTunedPairs': '6'}
+    fz = D.grid[D.grid.ckpt_kind == 'fz'].drop_duplicates(['dataset_name', 'model_name'])
+    want['fpLeaf'] = r(fz[fz.dataset_name.isin(LEAF)].fp32_top1.mean(), 1)
+    want['fpOther'] = r(fz[~fz.dataset_name.isin(LEAF)].fp32_top1.mean(), 1)
+    for leaf, label in [(True, 'Leaf'), (False, 'Other')]:
+        rel = [D.group('fz', m, 4.0, 128, leaf)[1] for m in BACKBONES.values()]
+        want[f'rel{label}Min'], want[f'rel{label}Max'] = r(min(rel), 1), r(max(rel), 1)
+    for key, members in [('rhoFz', list(NAMES)), ('rhoFzOther', [d for d in NAMES if d not in LEAF])]:
+        rho = []
+        for m in BACKBONES.values():
+            c = D.cell('fz', m, 4.0, 128).loc[members]
+            rho.append(spearman(c.fp32_top1, D.drop('fz', m, 4.0, 128).loc[members])[0])
+        want[f'{key}Min'], want[f'{key}Max'] = r(min(rho), 2), r(max(rho), 2)
+    needed = [D.bits_needed('fz', m) for m in BACKBONES.values()]
+    want['bitsLeafMin'], want['bitsLeafMax'] = str(int(min(needed))), str(int(max(needed)))
+    small = [D.rates(m)[0].loc[0.0] for m in ('vit_b16', 'swin_base_patch4_window7_224_in22k')]
+    large = [D.rates(m)[0].loc[2.0] for m in ('vit_b16', 'swin_base_patch4_window7_224_in22k')]
+    want['dmgSmallMin'], want['dmgSmallMax'], want['dmgLargeMax'] = r(min(small), 1), r(max(small), 1), r(max(large), 1)
+    share_rho = []
+    for m in BACKBONES.values():
+        fp = D.cell('fz', m, 4.0, 128).fp32_top1
+        share = D.small_share(m)
+        share_rho.append(spearman(fp.loc[sorted(NAMES)], share.loc[sorted(NAMES)])[0])
+    want['rhoShareMin'], want['rhoShareMax'] = r(min(share_rho), 2), r(max(share_rho), 2)
+    ft_rho = [spearman(D.cell(s, m, 4.0, 128).fp32_top1, D.drop(s, m, 4.0, 128))[0]
+              for s in ('ft', 'cal') for m in BACKBONES.values()]
+    want['rhoFtMin'], want['rhoFtMax'] = r(min(ft_rho), 2), r(max(ft_rho), 2)
 
     for key in sorted(macros):
         if key not in want:
             errors.append(f'macro {key}: no derivation in the checker')
         else:
             expect(f'macro {key}', macros[key], want[key])
-    return macros, props, rel4
+    return macros
 
 
-def property_table(ckpt, stats):
-    fp = ckpt.groupby('dataset_name').fp32_top1.mean()
-    table = pd.DataFrame({'fp': fp})
-    table['num_train'] = stats.num_train
-    table['classes'] = stats.classes
-    table['ipc'] = stats.num_train / stats.classes
-    table['ric'] = stats.num_train / stats.classes ** 2
-    return table
-
-
-def check_tables(grid, per, group, props, rel4):
-    rows = table_rows('tab_datasets.tex')
-    by_name = {NAMES[d]: d for d in NAMES}
+def check_tables(D):
     seen = 0
-    for cells in rows:
+    by_name = {v: k for k, v in NAMES.items()}
+    block = None
+    for cells in table_rows('tab_datasets.tex'):
+        if cells[0].startswith('\\multicolumn'):
+            block = 'leaf' if 'Leaf' in cells[0] else 'other'
+            continue
         if cells[0] in by_name:
             d = by_name[cells[0]]
-            p = props.loc[d]
-            want = [cells[0], f'{int(p.classes):,}'.replace(',', '{,}'), f'{int(p.num_train):,}'.replace(',', '{,}'),
-                    r(p.ipc, 1), r(p.ric, 3), r(p.fp, 1), r(per[d, 5.0, 128][1], 1), r(per[d, 4.0, 128][1], 1),
-                    r(per[d, 3.0, 128][1], 1), r(per[d, 4.0, 128][2], 1)]
+            expect(f'tab_datasets {cells[0]} block', block, 'leaf' if d in LEAF else 'other')
+            s = D.stats.loc[d]
+            want = [cells[0], thousands(s.classes), thousands(s.num_train), r(s.num_train / s.classes, 1),
+                    r(s.num_train / s.classes ** 2, 3)]
+            want += [r(D.cell('fz', m, 4.0, 128).fp32_top1[d], 1) for m in BACKBONES.values()]
+            want += [r(D.drop('fz', m, 4.0, 128)[d], 1) for m in BACKBONES.values()]
             expect(f'tab_datasets {cells[0]}', cells, want)
             seen += 1
-        elif cells[0] in ('Leaf mean', 'Other mean'):
-            is_leaf = cells[0] == 'Leaf mean'
-            want = [cells[0], '', '', '', '', r(group(is_leaf, 4.0, 128)[0], 1),
-                    r(group(is_leaf, 5.0, 128)[1], 1), r(group(is_leaf, 4.0, 128)[1], 1),
-                    r(group(is_leaf, 3.0, 128)[1], 1), r(group(is_leaf, 4.0, 128)[2], 1)]
-            expect(f'tab_datasets {cells[0]}', cells, want)
+        elif cells[0] == 'Mean':
+            leaf = block == 'leaf'
+            want = ['Mean', '', '', '', ''] + [r(D.group('fz', m, 4.0, 128, leaf)[0], 1) for m in BACKBONES.values()]
+            want += [r(D.group('fz', m, 4.0, 128, leaf)[1], 1) for m in BACKBONES.values()]
+            expect(f'tab_datasets mean {block}', cells, want)
             seen += 1
     expect('tab_datasets row count', seen, 17 + 2)
 
-    labels_prop = {'FP16 top-1': 'fp', '$N$': 'num_train', '$C$': 'classes', '$N/C$': 'ipc', 'RIC': 'ric'}
+    other = [d for d in NAMES if d not in LEAF]
     seen = 0
-    for cells in table_rows('tab_correlations.tex'):
-        if cells[0] not in labels_prop:
+    for cells in table_rows('tab_backbones.tex'):
+        if cells[0] not in BACKBONES:
             continue
-        prop = labels_prop[cells[0]]
-        want = [cells[0]]
-        for bits in (4.0, 3.0):
-            drop = pd.Series({d: per[d, bits, 128][1] for d in NAMES})
-            for members in (sorted(NAMES), [d for d in sorted(NAMES) if d not in LEAF]):
-                rho, p = spearman(props.loc[members, prop], drop.loc[members])
-                want += [r(rho, 2), p_text(p)]
-        expect(f'tab_correlations {cells[0]}', cells, want)
+        m = BACKBONES[cells[0]]
+        leaf, oth = D.group('fz', m, 4.0, 128, True), D.group('fz', m, 4.0, 128, False)
+        drop = D.drop('fz', m, 4.0, 128)
+        fp = D.cell('fz', m, 4.0, 128).fp32_top1
+        want = [cells[0], r(leaf[0], 1), r(oth[0], 1), r(leaf[1], 1), r(oth[1], 1), r(leaf[2], 1), r(oth[2], 1),
+                rho_text(fp, drop), rho_text(fp.loc[other], drop.loc[other])]
+        want += [rho_text(D.prop(p).loc[drop.index], drop) for p in ('num_train', 'classes', 'ipc', 'ric')]
+        want += [f'{D.bits_needed("fz", m):g}']
+        expect(f'tab_backbones {cells[0]}', cells, want)
         seen += 1
-    expect('tab_correlations row count', seen, 5)
-    leaf_rows = [c[0] for c in rows if c[0] in by_name][:5]
-    expect('tab_datasets leaf block', sorted(by_name[n] for n in leaf_rows), sorted(LEAF))
+    expect('tab_backbones row count', seen, 3)
 
-    labels = {'vit_b16': 'ViT-B/16', 'swin_base_patch4_window7_224_in22k': 'Swin-B',
-              'beitv2_base_patch16_224_in22k': 'BEiTv2-B'}
     seen = 0
-    for cells in table_rows('tab_pairs.tex'):
-        frame, b, g = grid, 4.0, 128
-        if cells[0] in labels.values():
-            model = {v: k for k, v in labels.items()}[cells[0]]
-            frame = grid[(grid.model_name == model) & (grid.ckpt_kind == cells[1].lower())]
-            got = cells[2:]
-        elif cells[0].startswith('\\multicolumn'):
-            match = re.search(r'g=(\d+)', cells[0])
-            g = int(match.group(1)) if match else 128
-            if '15' in cells[0]:
-                frame = grid[grid.fp32_top1 >= 15]
-            got = cells[1:]
-        else:
+    for cells in table_rows('tab_finetuned.tex'):
+        if cells[0] not in ('FT', 'CAL'):
             continue
-        res = [group(is_leaf, b, g, frame) for is_leaf in [True, False]]
-        want = [r(res[0][0], 1), r(res[1][0], 1), r(res[0][1], 1), r(res[1][1], 1), r(res[0][2], 1), r(res[1][2], 1)]
-        expect(f'tab_pairs {" ".join(cells[:2])}', got, want)
+        s, m = cells[0].lower(), BACKBONES[cells[1]]
+        leaf, oth = D.group(s, m, 4.0, 128, True), D.group(s, m, 4.0, 128, False)
+        want = cells[:2] + [r(leaf[0], 1), r(oth[0], 1), r(leaf[1], 1), r(oth[1], 1), r(leaf[2], 1), r(oth[2], 1),
+                            rho_text(D.cell(s, m, 4.0, 128).fp32_top1, D.drop(s, m, 4.0, 128))]
+        expect(f'tab_finetuned {cells[0]} {cells[1]}', cells, want)
         seen += 1
-    expect('tab_pairs row count', seen, 9 + 4 + 1)
+    expect('tab_finetuned row count', seen, 6)
 
 
-def table_rows(name):
-    text = (PAPER / 'tables' / name).read_text()
-    body = text.split('\\midrule', 1)[1].split('\\bottomrule')[0]
-    rows = []
-    for line in body.replace('\\midrule', '').split('\\\\'):
-        line = line.strip()
-        if line:
-            rows.append([c.strip() for c in line.split('&')])
-    return rows
+def check_claims(D):
+    other = [d for d in NAMES if d not in LEAF]
+    claims = {}
+    for label, m in BACKBONES.items():
+        drop = D.drop('fz', m, 4.0, 128)
+        claims[f'{label}: every leaf dataset drops more than every other at W4/G128 (FZ)'] = (
+            drop.loc[sorted(LEAF)].min() > drop.loc[other].max())
+        leaf, oth = D.group('fz', m, 4.0, 128, True), D.group('fz', m, 4.0, 128, False)
+        claims[f'{label}: leaf absolute drop larger (FZ)'] = leaf[2] > oth[2]
+        fp = D.cell('fz', m, 4.0, 128).fp32_top1
+        claims[f'{label}: FZ |rho(FP16, drop)| >= 0.85'] = abs(spearman(fp, drop)[0]) >= 0.85
+        claims[f'{label}: within leaf, FZ |rho| < 0.5'] = abs(spearman(fp.loc[sorted(LEAF)],
+                                                                      drop.loc[sorted(LEAF)])[0]) < 0.5
+        claims[f'{label}: within other, only FP16 significant (FZ)'] = (
+            spearman(fp.loc[other], drop.loc[other])[1] < 0.05
+            and all(spearman(D.prop(p).loc[other], drop.loc[other])[1] >= 0.05
+                    for p in ('num_train', 'classes', 'ipc', 'ric')))
+        claims[f'{label}: training images and classes not associated (FZ)'] = all(
+            spearman(D.prop(p).loc[drop.index], drop)[1] >= 0.05 for p in ('num_train', 'classes'))
+        claims[f'{label}: RIC stronger than images per class (FZ)'] = (
+            abs(spearman(D.prop('ric').loc[drop.index], drop)[0]) > abs(spearman(D.prop('ipc').loc[drop.index], drop)[0]))
+        claims[f'{label}: RIC and images per class weaker than FP16 (FZ)'] = all(
+            abs(spearman(D.prop(p).loc[drop.index], drop)[0]) < abs(spearman(fp, drop)[0]) for p in ('ipc', 'ric'))
+    for label in ('ViT-B/16', 'Swin-B'):
+        m = BACKBONES[label]
+        for group in ('leaf', 'other'):
+            rate, n = D.rates(m, group)
+            rate = rate[n >= 30]
+            claims[f'{label} {group}: damage rate falls with the margin'] = bool((np.diff(rate.values) < 0).all())
+        leaf, n_leaf = D.rates(m, 'leaf')
+        oth, _ = D.rates(m, 'other')
+        shared = n_leaf[n_leaf >= 30].index
+        claims[f'{label}: at equal margin, leaf images turned wrong more often'] = bool((leaf[shared] > oth[shared]).all())
+    claims['BEiTv2-B: leaf damage saturated at W3/G128 (>= 95% in every range with 30 images)'] = bool(
+        (D.rates(BACKBONES['BEiTv2-B'], 'leaf')[0][D.rates(BACKBONES['BEiTv2-B'], 'leaf')[1] >= 30] >= 95).all())
+    for label, m in BACKBONES.items():
+        fp = D.cell('fz', m, 4.0, 128).fp32_top1
+        claims[f'{label}: |rho(FP16, small-margin share)| >= 0.9'] = abs(spearman(
+            fp.loc[sorted(NAMES)], D.small_share(m).loc[sorted(NAMES)])[0]) >= 0.9
+    for s in ('ft', 'cal'):
+        for label, m in BACKBONES.items():
+            leaf, oth = D.group(s, m, 4.0, 128, True), D.group(s, m, 4.0, 128, False)
+            claims[f'{s} {label}: leaf drops more, relative and absolute'] = leaf[1] > oth[1] and leaf[2] > oth[2]
+    beit = BACKBONES['BEiTv2-B']
+    claims['BEiTv2-B drops by more than half on every dataset at W3/G128 (FZ)'] = D.drop('fz', beit, 3.0, 128).min() > 50
+    claims['BEiTv2-B turns most correct images wrong in every margin range'] = bool((D.rates(beit)[0] > 50).all())
+    for label, m in BACKBONES.items():
+        claims[f'{label}: from 6 bits, both groups drop by less than one percent (FZ)'] = all(
+            abs(D.group('fz', m, b, 128, leaf)[1]) < 1 for b in (6.0, 8.0) for leaf in (True, False))
+        leaf, n_leaf = D.rates(m, 'leaf')
+        shared = n_leaf[n_leaf >= 30].index
+        claims[f'{label}: at equal margin, leaf images turned wrong more often (all ranges)'] = bool(
+            (leaf[shared] > D.rates(m, 'other')[0][shared]).all())
+    claims['W4/G128 FZ drop spans more than an order of magnitude'] = all(
+        D.drop('fz', m, 4.0, 128).max() > 10 * max(D.drop('fz', m, 4.0, 128).min(), 0.1) for m in BACKBONES.values())
+    claims['BEiTv2-B is the most fragile frozen backbone'] = (
+        D.group('fz', BACKBONES['BEiTv2-B'], 4.0, 128, False)[1]
+        > max(D.group('fz', m, 4.0, 128, False)[1] for m in ('vit_b16', 'swin_base_patch4_window7_224_in22k')))
+    for claim, holds in claims.items():
+        if not holds:
+            errors.append(f'prose claim no longer holds: {claim}')
+    return len(claims)
 
 
 def check_prose(macros):
@@ -277,14 +285,15 @@ def check_prose(macros):
 
 
 def main():
-    grid, ckpt, per, group, stats = derive()
-    macros, props, rel4 = check_macros(grid, ckpt, per, group, stats)
-    check_tables(grid, per, group, props, rel4)
+    D = Data()
+    macros = check_macros(D)
+    check_tables(D)
+    n_claims = check_claims(D)
     check_prose(macros)
     if errors:
         print('\n'.join(errors))
         sys.exit(f'{len(errors)} mismatches')
-    print(f'checked {len(macros)} macros and the cells of 3 tables')
+    print(f'checked {len(macros)} macros, the cells of 3 tables and {n_claims} claims')
 
 
 if __name__ == '__main__':

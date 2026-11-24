@@ -16,8 +16,12 @@ HQQ in FGIR. It replaces the short paper in the sibling repo `quant_analysis`, w
 - The checker refuses unprinted macros, so `numbers.csv` holds only what the prose prints.
 - One metric: the relative accuracy drop, from mean accuracies (ratio of means), with the absolute drop beside it.
 - Dataset groups are "the leaf cultivar datasets" and "the other datasets"; "group" alone means quantization
-  group size. The layout check bans the earlier paper's terms (retention, difficulty, margin, UFG, CKA and others).
+  group size. The layout check bans the earlier paper's terms (retention, difficulty, damage, UFG, CKA and others).
+- The main study is FZ (frozen backbone, one quantized backbone for every dataset), reported per backbone; FT and
+  CAL go to the appendix. The margin is the FP16 top-2 logit difference over the logit standard deviation;
+  its per-image data exist at W3/G128 only.
 - The checkpoints and the Backbones study and the multilingual ASR quantization study share authors with this
   paper: cite them in the third person.
-- No appendix. The body may be shorter than 4 pages; never pad it.
+- The body stays within 4 pages and may be shorter; never pad it. Appendix A (fine-tuned backbones) follows the
+  references on a new page.
 - A new version: copy `paper/main.pdf` to `drafts/main_vN.pdf` and add a row to `drafts/README.md`.

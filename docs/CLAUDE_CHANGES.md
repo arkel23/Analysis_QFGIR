@@ -34,3 +34,21 @@
 - Rewritten for flow: each sentence links to the one before and each paragraph builds to its point. The layout
   check now also flags paragraphs that end on a one- or two-word line. Keywords and TL;DR in `docs/SUBMISSION.md`.
 - Property correlations moved from the bottom of Tab. 1 into their own Tab. 3, checked cell by cell.
+
+## 2026-11-24: v3, frozen backbones as the main study
+
+- Settled before the rewrite: every serial ran `hqq==0.2.8.post1`, which ignores the `quant_zero`/`quant_scale`
+  flags and stores scale and zero point in FP16; the evaluation code is the `tonyhsu0110`/`lilil0724` TGDA forks,
+  not `projects/TGDA`; all 17 FZ backbones equal the pretrained weights up to < 1e-4 in two matrices.
+- FZ became the main study, per backbone; FT and CAL moved to Appendix A. The margin (from quant_analysis's
+  per-image W3/G128 exports, snapshotted with `margin_cohorts.csv` and the export accuracies) returned as the
+  mechanism of the dataset dependence, now scoped to FZ.
+- Tables: Tab. 1 per dataset with FP16 and W4 drop per FZ backbone and labeled group rows; Tab. 2 per backbone
+  with group means, correlations (bold for p < 0.05, no p-values) and the bits the leaf datasets need; Tab. 3
+  for FT and CAL. The pooled pair table, the separate correlation table and the low-baseline row were removed.
+- The practical line changed from "5 bits or groups of 8" to "5 to 6 bits", which is what the FZ data support;
+  groups of 8 at 4 bits no longer suffice for any backbone.
+- Provenance now also checks the export accuracies against the grid. The checker carries 50 claims. The layout
+  check allows the appendix and the term "margin".
+- Title changed; the author chooses among the three in `paper/main.tex`. The 20 annotations on v2 are resolved
+  in `docs/sessions/V2_ANNOTATIONS.md`.

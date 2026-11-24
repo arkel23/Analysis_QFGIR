@@ -1,11 +1,13 @@
 """Check that every evaluated checkpoint is a run of the cited FGIR study: its stored accuracy must equal
-the validation accuracy of a stage-2 run with the same dataset, backbone and strategy within 0.01."""
+the validation accuracy of a stage-2 run with the same dataset, backbone and strategy within 0.01, and the
+per-image W3/G128 exports behind the margin counts must reproduce the grid's FP16 and W3/G128 accuracies."""
 import sys
 from pathlib import Path
 
 import pandas as pd
 
 DATA = Path(__file__).resolve().parents[2] / 'data'
+EXPORT = {'beitv2_base_patch16_224': 'beitv2_base_patch16_224_in22k'}
 
 
 def strategy(run):
@@ -26,7 +28,20 @@ def main():
         matched += bool(((cand.val_acc - row.ckpt_accuracy_pct).abs() <= 0.01).any())
     checked = int(ckpt.ckpt_accuracy_pct.notna().sum())
     print(f'checkpoint accuracy matches a stage-2 run: {matched} of {checked} ({len(ckpt) - checked} without accuracy)')
-    if matched != checked:
+    exports = pd.read_csv(DATA / 'exports_w3g128.csv').replace({'model': EXPORT})
+    grid = pd.read_csv(DATA / 'hqq_grid.csv')
+    grid = grid[(grid.hqq_nbits == 3.0) & (grid.hqq_group_size == 128)].rename(
+        columns={'dataset_name': 'dataset', 'model_name': 'model', 'ckpt_kind': 'mode'})
+    both = exports.merge(grid, on=['dataset', 'model', 'mode'], validate='one_to_one')
+    test = pd.read_csv(DATA / 'dataset_stats.csv').set_index('dataset_name').num_test
+    points = pd.concat([100 * both.fp_accuracy - both.fp32_top1, 100 * both.accuracy - both.hqq_top1], axis=1)
+    points = points.abs().max(axis=1)
+    # A separate GPU run against accuracies rounded to 0.01: allow 0.2 points or one test image, plus rounding.
+    allowed = (100 / both.dataset.map(test)).clip(lower=0.2) + 0.005
+    agree = int((points <= allowed).sum())
+    print(f'W3/G128 export accuracies match the grid: {agree} of {len(both)} '
+          f'(largest difference {points.max():.3f} points; grid has {len(grid)})')
+    if matched != checked or agree != len(both) or len(both) != len(grid):
         sys.exit('provenance check failed')
 
 

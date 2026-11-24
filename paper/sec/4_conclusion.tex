@@ -1,11 +1,11 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-In this paper we asked whether the accuracy drop of PTQ depends on the dataset in FGIR, as it depends on the language in text and speech.
-We found that it does: with the same backbones, strategies and quantizer, the 4-bit relative accuracy drop of the leaf cultivar datasets is \V{relLeaf_w4g128}\%, against \V{relOther_w4g128}\% for the other datasets (RQ1).
-Among basic dataset properties, the accuracy before quantization is the most associated with the drop, while the number of classes and the number of training images are not (RQ2).
-As a consequence, results on common FGIR benchmarks underestimate the drop on low-accuracy datasets such as leaf cultivars, which need one more bit or smaller groups to match the other datasets.
+In this paper we asked whether the accuracy drop of a quantized backbone depends on the downstream dataset when the backbone is frozen and shared, as it depends on the language in text and speech.
+We found that it does: with the same quantized weights, the leaf cultivar datasets drop much more than the other datasets with every backbone (RQ1).
+The accuracy before quantization orders the drop, because datasets with low accuracy have more correct images with a small margin between their two highest class scores, and quantization turns these images wrong more often (RQ2).
+As a consequence, a bit width chosen on common FGIR benchmarks underestimates the drop on low-accuracy datasets such as leaf cultivars, which need one or two more bits.
 
-These findings come from one quantization method and a few backbones, which future work should broaden.
-We will extend the evaluation from weight-only HQQ to other PTQ methods and to quantized activations, and from Base-size transformers to larger backbones with several checkpoints per dataset.
-To separate the effect of the image domain from that of the accuracy before quantization, we will also add leaf datasets with high accuracy and datasets of other domains with low accuracy.
+These findings come from one quantization method and three Base-size backbones, which future work should broaden.
+We will extend the evaluation to other PTQ methods, to quantized activations and to larger foundation models.
+We will also measure the margins at 4 bits, and separate how much the quantized backbone perturbs the features of each dataset from how close its classifier places them to the decision between classes.

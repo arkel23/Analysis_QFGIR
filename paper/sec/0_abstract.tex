@@ -1,10 +1,11 @@
 \begin{abstract}
-Fine-grained image recognition (FGIR) distinguishes visually similar subcategories, such as bird species or plant cultivars, and relies on large pretrained backbones.
-Post-training quantization (PTQ) makes these backbones cheaper to deploy by storing their weights with fewer bits, without retraining.
-In text and speech, studies have found that the accuracy lost to quantization differs between languages.
-However, whether it also differs between datasets in FGIR has not been studied systematically.
-To answer this question, we quantize three backbones, each trained with three strategies on \V{nDatasets} FGIR datasets, using half-quadratic quantization (HQQ) at bit widths from 1 to 8.
-We find that the drop depends strongly on the dataset: at 4 bits, the relative accuracy drop differs by more than an order of magnitude between datasets.
-The \V{nLeaf} leaf cultivar datasets drop \V{relLeaf_w4g128}\% on average, against \V{relOther_w4g128}\% for the other \V{nOther}, and they drop more with every backbone and training strategy.
-Among basic dataset properties, the accuracy before quantization is the one most associated with this drop, while the numbers of classes and of training images are not associated with it.
+Fine-grained image recognition (FGIR) distinguishes visually similar subcategories, such as bird species or plant cultivars.
+A common way to employ a vision foundation model for FGIR is to freeze its pretrained backbone and train only a classifier for each dataset, so that one backbone serves many datasets.
+Post-training quantization (PTQ) makes this backbone cheaper to store and run, and the quantized backbone is then shared by every dataset as well.
+In text and speech, the accuracy cost of quantization differs between languages, but it is unclear whether it differs between the datasets that share one quantized vision backbone.
+We quantize three frozen backbones with half-quadratic quantization (HQQ) and evaluate them on \V{nDatasets} FGIR datasets.
+Although the quantized weights are the same for every dataset, the accuracy drop is not.
+At 4 bits, the \V{nLeaf} leaf cultivar datasets drop \V{relLeafMin}--\V{relLeafMax}\% of their accuracy depending on the backbone, against \V{relOtherMin}--\V{relOtherMax}\% for the other datasets.
+The accuracy before quantization orders this drop, because datasets with low accuracy have more correct images whose two highest class scores are close, and quantization turns these images wrong more often.
+The bit width of a shared backbone should therefore be chosen on the datasets it serves.
 \end{abstract}

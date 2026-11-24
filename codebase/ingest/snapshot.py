@@ -49,6 +49,15 @@ def main(quant, backbones):
                  'val_acc']]
     runs.to_csv(DATA / 'wandb_stage2_seeded_runs.csv', index=False)
 
+    margins = {'margin_damage.csv': quant / 'data/margin_damage.csv', 'margin_cohorts.csv': quant / 'data/margin_cohorts.csv',
+               'exports_w3g128.csv': quant / 'data/dataset_master.csv'}
+    pd.read_csv(margins['margin_damage.csv']).to_csv(DATA / 'margin_damage.csv', index=False)
+    pd.read_csv(margins['margin_cohorts.csv'])[['dataset', 'model', 'mode', 'n', 'fp_correct_n']].to_csv(
+        DATA / 'margin_cohorts.csv', index=False)
+    exports = pd.read_csv(margins['exports_w3g128.csv'])
+    exports[['dataset', 'model', 'mode', 'fp_accuracy', 'accuracy']].to_csv(DATA / 'exports_w3g128.csv', index=False)
+    sources.update(margins)
+
     figure = backbones / 'paper/figures/datasets.png'
     shutil.copyfile(figure, DATA.parent / 'paper/figures/datasets.png')
 

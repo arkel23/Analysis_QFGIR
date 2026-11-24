@@ -11,7 +11,7 @@ python -m codebase.analyses.accuracy_drop
 
 # 2. figure
 python -m codebase.plots.figures
-cp results_all/plots/drop_bits.pdf paper/figures/drop_bits.pdf
+cp results_all/plots/drop_bits.pdf results_all/plots/margin_damage.pdf paper/figures/
 
 # 3. macros and tables
 python -m codebase.build.build_numbers

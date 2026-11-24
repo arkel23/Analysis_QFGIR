@@ -1,8 +1,8 @@
 # Submission form fields
 
-**TL;DR.** With the same backbones and quantizer, the accuracy drop of weight-only post-training quantization
-differs by more than an order of magnitude between fine-grained recognition datasets, and it is largest on leaf
-cultivar datasets, whose accuracy before quantization is lowest.
+**TL;DR.** When one frozen vision backbone is quantized and shared by many fine-grained recognition datasets,
+its accuracy drop differs by an order of magnitude between datasets, and datasets with low accuracy before
+quantization drop most because more of their correct images have a small margin between the top two classes.
 
-**Keywords.** post-training quantization; fine-grained image recognition; dataset dependence; weight-only
-quantization; model compression; vision transformers
+**Keywords.** post-training quantization; fine-grained image recognition; vision foundation models; frozen
+backbones; dataset dependence; weight-only quantization; model compression

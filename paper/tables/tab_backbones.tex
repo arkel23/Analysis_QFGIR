@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Frozen backbones at W4/G128: top-1 before quantization (FP16, \%), relative and absolute drop of the leaf (L) and other (O) datasets, Spearman $\rho$ between each dataset property and the relative drop over all 17 datasets or the 12 other datasets (bold: $p<0.05$), and the fewest bits with which the leaf datasets drop no more than the other datasets at 4 bits.}
+\label{tab:backbones}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{lRRRRRRRRRRRRR}
+\toprule
+ & \multicolumn{2}{c}{FP16} & \multicolumn{2}{c}{Rel. drop $\downarrow$} & \multicolumn{2}{c}{Abs. drop $\downarrow$} & \multicolumn{6}{c}{$\rho$ with the relative drop} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-13}
+Backbone & L & O & L & O & L & O & FP16 & FP16 (12) & $N$ & $C$ & $N/C$ & RIC & Bits \\
+\midrule
+ViT-B/16 & 25.2 & 78.7 & 10.4 & 1.5 & 2.6 & 1.2 & \textbf{$-$0.93} & \textbf{$-$0.87} & $-$0.20 & 0.35 & \textbf{$-$0.58} & \textbf{$-$0.70} & 6 \\
+Swin-B & 34.4 & 82.8 & 12.5 & 1.1 & 4.3 & 0.9 & \textbf{$-$0.98} & \textbf{$-$0.98} & $-$0.13 & 0.36 & \textbf{$-$0.54} & \textbf{$-$0.70} & 6 \\
+BEiTv2-B & 20.2 & 78.9 & 63.9 & 13.0 & 12.9 & 10.3 & \textbf{$-$0.98} & \textbf{$-$0.98} & $-$0.14 & 0.32 & \textbf{$-$0.52} & \textbf{$-$0.65} & 5 \\
+\bottomrule
+\end{tabularx}
+\end{table*}

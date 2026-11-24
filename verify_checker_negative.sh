@@ -4,7 +4,7 @@
 set -eu
 source /mnt/ssd2tb/miniconda3/etc/profile.d/conda.sh && conda activate asr
 
-FILES="paper/tables/macros.tex paper/tables/tab_datasets.tex paper/tables/tab_pairs.tex paper/sec/3_results.tex data/hqq_grid.csv"
+FILES="paper/tables/macros.tex paper/tables/tab_datasets.tex paper/tables/tab_backbones.tex paper/tables/tab_finetuned.tex paper/sec/3_results.tex data/hqq_grid.csv data/margin_damage.csv"
 BAK=$(mktemp -d)
 trap 'for f in $FILES; do cp -f "$BAK/$(basename $f)" "$f"; done; rm -rf "$BAK"' EXIT
 for f in $FILES; do cp "$f" "$BAK/"; done
@@ -22,17 +22,21 @@ expect_red() {
 python -m codebase.verify.verify_paper_numbers > /dev/null
 echo "  green before perturbing"
 
-sed -i 's/V@relLeaf_w4g128\\endcsname{\([0-9.]*\)}/V@relLeaf_w4g128\\endcsname{99.9}/' paper/tables/macros.tex
-grep -q 'relLeaf_w4g128\\endcsname{99.9}' paper/tables/macros.tex
+sed -i 's/V@relLeafMax\\endcsname{\([0-9.]*\)}/V@relLeafMax\\endcsname{99.9}/' paper/tables/macros.tex
+grep -q 'relLeafMax\\endcsname{99.9}' paper/tables/macros.tex
 expect_red "a macro value changed"
 
 sed -i '0,/^Cars & /s/^Cars & \([^&]*\)&/Cars \& 197 \&/' paper/tables/tab_datasets.tex
 grep -q '^Cars & 197' paper/tables/tab_datasets.tex
 expect_red "a dataset table cell changed"
 
-sed -i '0,/^ViT-B\/16 & FZ & /s/^ViT-B\/16 & FZ & \([^&]*\)& \([^&]*\)&/ViT-B\/16 \& FZ \& \2\& \1\&/' paper/tables/tab_pairs.tex
-! cmp -s paper/tables/tab_pairs.tex "$BAK/tab_pairs.tex"
-expect_red "two cells of the pair table swapped"
+sed -i '0,/^ViT-B\/16 & /s/^ViT-B\/16 & \([^&]*\)& \([^&]*\)&/ViT-B\/16 \& \2\& \1\&/' paper/tables/tab_backbones.tex
+! cmp -s paper/tables/tab_backbones.tex "$BAK/tab_backbones.tex"
+expect_red "two cells of the backbone table swapped"
+
+sed -i '0,/^CAL & Swin-B & /s/^CAL & Swin-B & \([^&]*\)&/CAL \& Swin-B \& 50.0 \&/' paper/tables/tab_finetuned.tex
+grep -q '^CAL & Swin-B & 50.0' paper/tables/tab_finetuned.tex
+expect_red "a fine-tuned table cell changed"
 
 echo 'The drop exceeds 42 points on one dataset.' >> paper/sec/3_results.tex
 expect_red "a hand-typed number in the prose"
@@ -40,12 +44,23 @@ expect_red "a hand-typed number in the prose"
 python - <<'PY'
 import pandas as pd
 grid = pd.read_csv('data/hqq_grid.csv')
-hit = (grid.dataset_name == 'soylocal') & (grid.hqq_nbits == 4.0) & (grid.hqq_group_size == 128)
-assert hit.sum() == 9
-grid.loc[hit[hit].index[0], 'hqq_top1'] -= 5
+hit = ((grid.dataset_name == 'soylocal') & (grid.hqq_nbits == 4.0) & (grid.hqq_group_size == 128)
+       & (grid.ckpt_kind == 'fz') & (grid.model_name == 'vit_b16'))
+assert hit.sum() == 1
+grid.loc[hit, 'hqq_top1'] -= 5
 grid.to_csv('data/hqq_grid.csv', index=False)
 PY
-expect_red "a grid accuracy behind the 4-bit numbers changed"
+expect_red "a grid accuracy behind a table cell changed"
+
+python - <<'PY'
+import pandas as pd
+damage = pd.read_csv('data/margin_damage.csv')
+hit = (damage.model == 'vit_b16') & (damage['mode'] == 'fz') & (damage.margin_low == 0)
+assert hit.sum() == 17 * 3
+damage.loc[hit, 'n_damaged'] = 0
+damage.to_csv('data/margin_damage.csv', index=False)
+PY
+expect_red "the margin counts behind the margin macros changed"
 
 python -m codebase.verify.verify_paper_numbers > /dev/null
 [ "$SUMS" = "$(sha256sum $FILES)" ]

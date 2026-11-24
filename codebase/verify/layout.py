@@ -1,4 +1,4 @@
-"""Check the built paper: clean log, body within 4 pages, no appendix, no banned terms, no British spellings,
+"""Check the built paper: clean log, body within 4 pages, no banned terms, no British spellings,
 no template text, and no sentence over 40 words."""
 import re
 import subprocess
@@ -7,11 +7,11 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[2] / 'paper'
 BANNED = ['retention', 'difficulty', 'robustness', 'damage', 'gap', 'setting', 'context', 'conditions?', 'band',
-          'margins?', 'ultra-fine-grained', 'UFGIR', 'UFG', 'lose', 'loses', 'sits?', 'flips?', 'tracks?',
+          'ultra-fine-grained', 'UFGIR', 'UFG', 'lose', 'loses', 'sits?', 'flips?', 'tracks?',
           'follows?', 'CKA']
 BRITISH = r'\b\w+(isation|ise[sd]?|ising|our|ours)\b|\b(whilst|amongst|centre|behaviour|colour)\b'
 ALLOWED_OUR = {'our', 'ours', 'four', 'hour', 'hours', 'your', 'yours', 'noise', 'otherwise', 'precise',
-               'concise', 'exercise', 'rise', 'raise', 'raised', 'promise', 'premise', 'expertise'}
+               'concise', 'exercise', 'rise', 'raise', 'raised', 'raises', 'promise', 'premise', 'expertise'}
 errors = []
 
 
@@ -46,10 +46,9 @@ def main():
     ref_page = next(p for p in range(1, pages + 1) if re.search(r'^References$', pdf_text(p), re.M))
     if ref_page > 5:
         errors.append(f'body runs past page 4: References start on page {ref_page}')
-    if '\\appendix' in (PAPER / 'main.tex').read_text():
-        errors.append('main.tex has an appendix')
     text = pdf_text()
-    body = text[:text.index('\nReferences\n')]
+    appendix = re.search(r'^A\. \w', text[text.index('\nReferences\n'):], re.M)
+    body = text[:text.index('\nReferences\n')] + (text[text.index('\nReferences\n') + appendix.start():] if appendix else '')
     if '[?]' in text or '??' in text:
         errors.append('unresolved reference marker in the PDF')
     for term in BANNED:

@@ -21,6 +21,21 @@
     "source_sha256": "54bb4786677f60be6a662df889746bac4ddf307ed600ab179c7e6da180baa8e2",
     "sha256": "fa056fc5c0cdbfa96b9ec08fd6ab3369a44777c14932b1bd8b984e7ef56866d3"
   },
+  "margin_damage.csv": {
+    "source": "../quant_analysis/data/margin_damage.csv",
+    "source_sha256": "99e475c5c9e882236d60e1d1751d4b72886f38e36fd271ec827809115bf77555",
+    "sha256": "99e475c5c9e882236d60e1d1751d4b72886f38e36fd271ec827809115bf77555"
+  },
+  "margin_cohorts.csv": {
+    "source": "../quant_analysis/data/margin_cohorts.csv",
+    "source_sha256": "7456f31f7409f056dbd096f74d4aa89bcd68981fdc919d96cd847a78820c2cac",
+    "sha256": "b0a15d1b97c94a5f9c1bf078545875b948a859cd495acf50f947ce43e5074063"
+  },
+  "exports_w3g128.csv": {
+    "source": "../quant_analysis/data/dataset_master.csv",
+    "source_sha256": "da8e7b58542de3a567f81d95ed68274fd42c7fb3ffbf4fde94fa31e5ac21ee13",
+    "sha256": "55cefb768f12b42915d2b0a0db08d0646371042578b8edf49f30d04fbfdab744"
+  },
   "../paper/figures/datasets.png": {
     "source": "../BackbonesAnalysis/paper/figures/datasets.png",
     "sha256": "acf7f848a99eeb2aecd071f1be479e5207c10f2b7231da3b4f99f5ad0f3aefdc"

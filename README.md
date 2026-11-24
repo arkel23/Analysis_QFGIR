@@ -33,6 +33,6 @@ provenance check, the layout check and the checker's negative test. `paper/REPRO
 | `deprecated/` | retired files; `deprecated/README.md` lists each |
 | `paper/` | `main.tex`, `sec/`, the bibliography, the WACV 2027 style files and the generated tables and figures |
 | `drafts/` | one PDF per paper version; `drafts/README.md` lists them |
-| `reviews/` | the author's annotated v12 draft of the earlier paper |
+| `reviews/` | the author's annotated drafts (v12 of the earlier paper, v2 of this one) and the v1 citation audit |
 | `docs/` | `FINDINGS.md`, `SERIALS.md`, `NEXT_STEPS.md`, `OUTPUTS.md`, `CLAUDE_CHANGES.md`, `SUBMISSION.md` (keywords and TL;DR), `sessions/` |
 | `claude_process.sh` | one-off commands, commented out once spent |

@@ -76,3 +76,9 @@
   effect of dividing by a low accuracy", so it no longer reads against Sec. 3.2; the machine-translation sentence
   moved next to the accuracy correlations; the equal-margin inference softened to "suggests"; the abstract states
   why the dataset question is open in vision.
+
+## 2026-11-24: v6, abstract and repo cleanup
+
+- "As with vision foundation models in general" removed from the abstract at the author's request.
+- The author's annotated v2 moved from the repo root to `reviews/main_v2_annotated.pdf` and tracked. The stash
+  holding the abandoned v2-revert was dropped.

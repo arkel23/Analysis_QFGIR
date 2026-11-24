@@ -1,6 +1,6 @@
 # Author annotations on v2 and their resolution in v3
 
-Source: `main_v2.pdf` at the repo root (the author's upload, untracked; 20 annotations, pages 1–4), extracted
+Source: `reviews/main_v2_annotated.pdf` (the author's upload; 20 annotations, pages 1–4), extracted
 with PyMuPDF in page order. FreeText items are comments; Highlight items mark the text a comment refers to. The
 author also asked in conversation for the leaf/other midrule of Tab. 1 to be explained, for FT and CAL to move to
 an appendix, and for the paper to focus on frozen backbones.

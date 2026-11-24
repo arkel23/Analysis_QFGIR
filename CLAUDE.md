@@ -20,8 +20,8 @@ HQQ in FGIR. It replaces the short paper in the sibling repo `quant_analysis`, w
 - The main study is FZ (frozen backbone, one quantized backbone for every dataset), reported per backbone; FT and
   CAL go to the appendix. The margin is the FP16 top-2 logit difference over the logit standard deviation;
   its per-image data exist at W3/G128 only.
-- The paper is not framed around the venue. "Vision foundation model" names only the practice of frozen use and
-  future work; the three backbones are "pretrained backbones". RQ1 is motivated by the frozen-backbone control
+- The paper is not framed around the venue. "Vision foundation model" appears only in the introduction (frozen use)
+  and future work, not in the abstract; the three backbones are "pretrained backbones". RQ1 is motivated by the frozen-backbone control
   (same quantized weights for every dataset, as one model for every language). The title names the FGIR datasets
   and PTQ, not the frozen backbone.
 - The checkpoints and the Backbones study and the multilingual ASR quantization study share authors with this

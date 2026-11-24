@@ -147,3 +147,8 @@
   CLCA bibs has a wrong venue ("First MiniCon Conference"); the entry here is built from the AAAI-22 PDF (pages
   852–860).
 - The short-ending scan stops at the References heading; reference entries are not paragraphs.
+
+## 2026-11-24: v4, round 10: repetition in introduction paragraph 1
+
+- Removed "The quantized backbone is then shared by every dataset.", which repeated "One backbone then serves many
+  datasets." two sentences earlier. Found by the author, missed in the page readings.

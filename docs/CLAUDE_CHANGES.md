@@ -164,3 +164,11 @@
   bold rule moved out of the Margin parenthesis, with a pointer to the margin's definition.
 - The v12 margin complaints checked against v4: coined names, unmotivated entry, borrowed mechanism and repeated
   margin analyses are gone; the margin answers RQ2 and is measured directly (Fig. 3).
+
+## 2026-11-24: v4, round 12: the two ways a backbone is used
+
+- The abstract said a backbone is "often employed frozen" and then that "each dataset often has its own fine-tuned
+  model", which read as a contradiction. Both are practices: fine-tuning per dataset, or a frozen backbone shared
+  with a classifier per dataset. The abstract now names both and says the earlier cross-dataset comparison used
+  per-dataset fine-tuned models; the introduction says the same of Özdemir et al. ("There, each dataset had its own
+  fine-tuned model").

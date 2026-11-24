@@ -26,7 +26,7 @@ In text and speech, quantization costs more accuracy on some languages than on o
 Low-resource languages are the most affected~\cite{marchisio2024how,marie2025uneven,ferraz2024efficient,rios_evaluating_2026}.
 Since these studies evaluate one quantized model on every language, the difference in the drop comes from the data.
 In vision, the drop has been shown to differ between classes~\cite{yuan2023benchmarking,liu2025unfairness} and between medical imaging datasets~\cite{ozdemir2026bridging}.
-When the drop is compared across datasets, each dataset often has its own fine-tuned model~\cite{ozdemir2026bridging,rios2026largescale}, so a difference in the drop can also come from the model.
+There, each dataset had its own fine-tuned model, so a difference in the drop can also come from the model.
 A frozen backbone removes most of the difference between the models.
 Its quantized weights are the same for every dataset, and only a small classifier differs.
 This leads us to ask \textbf{RQ1: when one quantized backbone is shared by many FGIR datasets, does its accuracy drop depend on the dataset?}

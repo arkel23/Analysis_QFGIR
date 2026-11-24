@@ -13,7 +13,6 @@ The other \V{nOther} datasets cover aircraft~\cite{maji2013fine}, cars~\cite{kra
 We quantize checkpoints from a prior FGIR study~\cite{rios2026largescale} and refer to it for the training details.
 The study used three pretrained backbones, ViT-B/16~\cite{dosovitskiy2021vit}, Swin-B~\cite{liu2021swin} and BEiTv2-B~\cite{peng2022beitv2}, at 224 pixels.
 For each backbone and dataset, it trained only a classifier on top of the frozen backbone.
-We checked that the backbone weights of every frozen checkpoint equal the pretrained weights, apart from differences below $10^{-4}$ in two weight matrices and the class token of ViT-B/16, which is trained but not quantized.
 The study also fine-tuned the whole backbone for each dataset, and we report those checkpoints in \cref{sec:finetuned}.
 
 \paragraph{Quantization.}

@@ -6,3 +6,4 @@
 | `main_v1.pdf` | 5 (3 body pages and part of page 4) | first version of this paper |
 | `main_v2.pdf` | 5 (3 body pages and part of page 4) | revised after the author's review of v1: fewer numbers in prose, Setup by topic, conclusion with future work, citations audited, full-width tables, dataset illustration |
 | `main_v3.pdf` | 6 (3 body pages and part of page 4, appendix on page 6) | revised after the author's review of v2: frozen backbones as the main study, the margin as the mechanism, fine-tuned backbones in the appendix |
+| `main_v4.pdf` | 6 (3 body pages and part of page 4, appendix on page 6) | v3 without the venue wording ("vision foundation model"); RQ1 motivated by the frozen-backbone control instead of the benchmark argument; machine-translation parallel restored in Sec. 3.2 |

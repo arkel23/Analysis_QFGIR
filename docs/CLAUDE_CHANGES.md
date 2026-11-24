@@ -52,3 +52,14 @@
   check allows the appendix and the term "margin".
 - Title changed; the author chooses among the three in `paper/main.tex`. The 20 annotations on v2 are resolved
   in `docs/sessions/V2_ANNOTATIONS.md`.
+
+## 2026-11-24: v4, venue wording removed
+
+- The author asked that the writing not mention the venue's focus. "Vision foundation model" removed from the
+  abstract, introduction and conclusion, and from the keywords.
+- RQ1 is motivated by the frozen-backbone control: the language studies evaluate one quantized model on every
+  language, while in vision each dataset usually has its own fine-tuned model; a frozen backbone gives the same
+  quantized weights for every dataset. The benchmark-choice argument derived from the venue was removed.
+- Sec. 3.2 again notes the machine-translation parallel (lower baseline, larger degradation).
+- A misread in between started a revert to v2; it was never committed and sits in `git stash` as
+  "v2-rebuild detour, not wanted".

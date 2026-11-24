@@ -7,5 +7,5 @@ The accuracy before quantization orders the drop, because datasets with low accu
 As a consequence, a bit width chosen on common FGIR benchmarks underestimates the drop on low-accuracy datasets such as leaf cultivars, which need one or two more bits.
 
 These findings come from one quantization method and three Base-size backbones, which future work should broaden.
-We will extend the evaluation to other PTQ methods, to quantized activations and to larger foundation models.
+We will extend the evaluation to other PTQ methods, to quantized activations and to larger backbones.
 We will also measure the margins at 4 bits, and separate how much the quantized backbone perturbs the features of each dataset from how close its classifier places them to the decision between classes.

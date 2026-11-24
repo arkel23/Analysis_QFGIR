@@ -2,7 +2,7 @@
 \label{sec:intro}
 
 Fine-grained image recognition (FGIR) distinguishes visually similar subcategories, such as bird species, car models or plant cultivars~\cite{wah2011cub,krause2013cars,yu2021benchmark}.
-FGIR systems employ large pretrained backbones~\cite{rios2026largescale}, and a common way to use such a vision foundation model is to keep its backbone frozen and train only a small classifier for each downstream dataset~\cite{oquab2024dinov2}.
+FGIR systems employ large pretrained backbones~\cite{rios2026largescale}, and a common way to use such a backbone is to keep it frozen and train only a small classifier for each dataset~\cite{oquab2024dinov2}.
 One backbone then serves many datasets.
 Post-training quantization (PTQ) makes this backbone cheaper to store and run by storing its weights with fewer bits, without retraining~\cite{gholami2021survey}, and the quantized backbone is again shared by every dataset.
 
@@ -23,8 +23,9 @@ Post-training quantization (PTQ) makes this backbone cheaper to store and run by
 However, the accuracy that quantization costs is not the same for all data.
 In text and speech, quantization costs more accuracy on some languages than on others, and low-resource languages are the most affected~\cite{marchisio2024how,marie2025uneven,ferraz2024efficient,rios_evaluating_2026}.
 In vision, the drop has been shown to differ between classes~\cite{yuan2023benchmarking,liu2025unfairness} and between medical imaging datasets~\cite{ozdemir2026bridging}.
-When a backbone is quantized once and shared, its bit width is usually chosen on common benchmarks.
-If the drop depends on the downstream dataset, this choice can cost much more accuracy on some datasets than the benchmarks suggest.
+In these language studies, one quantized model is evaluated on every language, so the difference in the drop comes from the data.
+In vision, each dataset is usually served by its own fine-tuned model, so a difference between datasets can also come from the model.
+A frozen backbone removes this difference, since its quantized weights are the same for every dataset.
 This leads us to ask \textbf{RQ1: when one quantized backbone is shared by many FGIR datasets, does its accuracy drop depend on the dataset?}
 
 To answer it, we quantize frozen-backbone checkpoints from a prior FGIR study~\cite{rios2026largescale}, which trained a classifier on each of three pretrained backbones for \V{nDatasets} datasets.

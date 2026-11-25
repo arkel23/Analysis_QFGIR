@@ -118,9 +118,11 @@ A run stops if any check differs from this protocol. All results are written int
   ResNet-101, ResNetV2-101, BiT-M R101x3, VAN-B3 and VGG19-BN.
 - **The bridge between quantizers.** The ViT family also runs through quanto with Linear layers only, at 2, 4 and 8
   bits.
-- **Checkpoints.** The Backbones zoo (`/mnt/hdd10tb/edwin/deprecated/backbones_zoo_20260922/results_backbones/ckpts/`,
-  9 backbones × 17 datasets per setting at 224 px). It moves to `/mnt/hdd10tb/edwin/checkpoints/backbones_zoo/`
-  before the runs, with every path that names it updated.
+- **Checkpoints.** The published FGIR-Backbones release on the Hugging Face Hub (`ERISLab/FGIR-Backbones`, cached in
+  `/mnt/hdd10tb/edwin/hf/hub/models--ERISLab--FGIR-Backbones`), indexed by the `fgir_zoo` repo's
+  `backbones/manifest.csv`: 9 backbones × 17 datasets for FZ, FT and CAL at 224 px. The pre-flight checks confirm
+  each needed checkpoint is on the Hub; the copy in `/mnt/hdd10tb/edwin/deprecated/backbones_zoo_20260922/` is
+  scratch.
 - **Serials.** One serial per backbone family and quantizer, recorded in `docs/SERIALS.md`.
 - **Where to run.** On server-3090 after its GPU driver mismatch is fixed, or on nano4 under the `sbatch_jobs/` rules.
 

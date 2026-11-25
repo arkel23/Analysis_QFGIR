@@ -14,7 +14,7 @@ Open items only, in order. The submitted version is v4 (`drafts/main_v4.pdf`, ta
      (`docs/RERUN_PROTOCOL.md` §1).
 2. **Redo the main experiments under one protocol** (`docs/RERUN_PROTOCOL.md`):
    - the full HQQ grid for ViT-B/16, Swin-B and BEiTv2-B (bits 2–8, four group sizes, FZ, FT and CAL);
-   - the six convolutional backbones of the Backbones zoo with quanto;
+   - the six convolutional backbones of the Backbones study with quanto;
    - logits saved at the headline settings, so the drops and the margins come from the same runs.
 
    It needs the merged `arkel23/TGDA` with `--save_logits`, and the GPU driver mismatch on server-3090 fixed, or
@@ -49,12 +49,12 @@ the share of correct images with a small margin.
 
 ## Items for other repos (not edited from here)
 
-7. **VegFru test size in BackbonesAnalysis.** `data/stats/stats_datasets.csv` gives 116,391; the evaluation configs
-   and the official split (160,731 − 43,800) give 116,931. The paper prints no test sizes.
-8. **TransFG reference in ILA_SAW_Analysis and ICASSP25_CLCA_Analysis.** These keep the "First MiniCon Conference"
-   venue as legacy, by the author's decision. The Zotero record is fixed.
+7. **VegFru test size in BackbonesAnalysis.** Its Tab. 1 (`paper/tables/tab_datasets.tex`, from
+   `data/stats/stats_datasets.csv`) prints 116,391 VegFru test images; the official split (160,731 − 43,800) and the
+   evaluation configs give 116,931.
 
 ## Not verified
 
-9. The fields of `rios_evaluating_2026` (OpenReview was not reachable) and the year of the Kaggle Moe source
-   (`oneill2018tagged`, taken from the Backbones bibliography).
+8. `rios_evaluating_2026` (NeurIPS 2026 AXIOM workshop, December 2026, non-archival) and `oneill2018tagged` (the
+   Kaggle "Tagged Anime Illustrations" set, 2018) are cited without a check against their source pages; the author
+   confirms the first, the Kaggle page the second.

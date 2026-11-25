@@ -43,18 +43,9 @@ the share of correct images with a small margin.
      control.
    - The gain is likely partial, since at equal margin leaf images still flip more.
 
-## Decisions for the author
-
-6. **Remote.** The repo is local on `main`. Create `github.com/arkel23/Analysis_QFGIR` (private) and push.
-
 ## Items for other repos (not edited from here)
 
-7. **VegFru test size in BackbonesAnalysis.** Its Tab. 1 (`paper/tables/tab_datasets.tex`, from
-   `data/stats/stats_datasets.csv`) prints 116,391 VegFru test images; the official split (160,731 − 43,800) and the
-   evaluation configs give 116,931.
-
-## Not verified
-
-8. `rios_evaluating_2026` (NeurIPS 2026 AXIOM workshop, December 2026, non-archival) and `oneill2018tagged` (the
-   Kaggle "Tagged Anime Illustrations" set, 2018) are cited without a check against their source pages; the author
-   confirms the first, the Kaggle page the second.
+6. **VegFru test size in BackbonesAnalysis.** Its `data/stats/stats_datasets.csv` and the Tab. 1 built from it
+   (`paper/tables/tab_datasets.tex`) print 116,391 VegFru test images. The split files used for training and evaluation
+   (`FGIR-Backbones/data/vegfru/test.csv`, `FGIR-ViT/data/vegfru/test.csv`) hold 116,931, with 43,800 in
+   `train_val.csv`, matching the published split (29,200 train, 14,600 validation, 116,931 test).

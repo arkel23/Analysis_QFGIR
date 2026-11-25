@@ -209,3 +209,12 @@
   claim that the pinned HQQ honors the scale/zero quantization flags was checked and is wrong: `HQQLinear.initialize()`
   drops them. The stored scale/zero dtype follows the optimizer's device (FP16 on CUDA, FP32 on CPU).
 - NEXT_STEPS reordered: provenance, then the rerun, then the abstract's motivation, then the head experiments.
+
+## 2026-11-25: checks closed, remote added
+
+- VegFru: the split files hold 116,931 test images, matching the published split; BackbonesAnalysis's stats CSV
+  and Tab. 1 print 116,391 (open item for that repo).
+- `rios_evaluating_2026` checked against the author's bib, publication list, PDF and the MultilingualQASR source;
+  `oneill2018tagged` against the DAF:re paper ("The moeImouto dataset was obtained from Kaggle", mylesoneill) and the
+  Backbones bib. Both hold.
+- Remote `origin` = `arkel23/Analysis_QFGIR`.
